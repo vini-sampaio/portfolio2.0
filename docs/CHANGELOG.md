@@ -3,7 +3,7 @@
 ## 2026-12-05
 
 ### Phase 3: hero centring (review)
-- Headline lines centred on the screen at every width (Figma's trailing spaces dropped; the left eye is part of its line), equal space on both sides; test from 1024 to 2560 and mobile.
+- Headline lines centred on the screen at every width (Figma's trailing spaces dropped); test from 1024 to 2560 and mobile.
 
 ### Phase 3: home My work
 - `HomeWork`: "My Work" title and the project grid (`#work`, the menu Work link), alternating wide and narrow cards, one-by-one reveal; mobile stack of open cards.

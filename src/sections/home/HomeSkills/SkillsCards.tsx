@@ -1,7 +1,6 @@
 'use client';
 
 import { Children, type ReactNode, useEffect, useRef, useState } from 'react';
-import { CarouselDots, useActiveSlide } from '@/components/CarouselDots';
 import { motion } from '@/tokens/tokens';
 import styles from './HomeSkills.module.css';
 
@@ -9,12 +8,11 @@ import styles from './HomeSkills.module.css';
  * The skill cards: a list that is a table of thrown cards on desktop and a swipe row on mobile.
  * Desktop (Figma annotation on the cards): they start stacked at the centre and are thrown out to
  * their places once the table scrolls into view (data-thrown; the movement is CSS, see the module).
- * Mobile: position dots follow the swipe.
+ * Mobile: a swipe row.
  */
 export function SkillsCards({ label, children }: { label: string; children: ReactNode }) {
   const track = useRef<HTMLUListElement>(null);
   const items = Children.toArray(children);
-  const active = useActiveSlide(track, items.length);
   const [thrown, setThrown] = useState(false);
 
   useEffect(() => {
@@ -42,7 +40,6 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
           </li>
         ))}
       </ul>
-      <CarouselDots className={styles.dots} tone="white" count={items.length} active={active} />
     </>
   );
 }

@@ -113,9 +113,6 @@
   transform: translate(-50%, -50%) translate(0, 0) rotate(var(--_r));
 }
 
-.dots {
-  display: none;
-}
 
 .art {
   width: var(--scale-112);
@@ -239,13 +236,6 @@
     transform: rotate(var(--skills-mobile-rotate-even));
   }
 
-  .dots {
-    position: absolute;
-    bottom: var(--scale-32);
-    left: 50%;
-    display: flex;
-    transform: translateX(-50%);
-  }
 
   .about {
     align-items: stretch;

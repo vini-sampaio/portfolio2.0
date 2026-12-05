@@ -98,16 +98,6 @@ test.describe('Home skills', () => {
     expect((await page.locator('[data-section="skills"]').boundingBox())!.height).toBe(1667);
   });
 
-  test('mobile: a swipe row with dots that follow', async ({ page }, info) => {
-    test.skip(!isMobile(info.project.name), 'mobile row');
-    await page.goto('/');
-    const track = page.locator('[data-section="skills"] ul');
-    await track.scrollIntoViewIfNeeded();
-    const active = () => page.locator('[data-section="skills"] [data-dots] > span').evaluateAll((els) => els.findIndex((e) => e.hasAttribute('data-active')));
-    await expect.poll(active).toBe(0);
-    await track.evaluate((ul) => ul.scrollTo({ left: ul.scrollWidth, behavior: 'instant' }));
-    await expect.poll(active).toBe(3);
-  });
 });
 
 test.describe('Home My work', () => {

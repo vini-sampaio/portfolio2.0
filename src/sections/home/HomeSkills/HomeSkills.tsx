@@ -11,8 +11,8 @@ const copy = home.skillsSection;
 /**
  * Figma: Desktop-home > Hero Image (74:1226), Mobile-home > Skills (133:265) and About (133:266).
  * Desktop: the title's four words and the four skill cards placed on a table (composition tokens
- * --skills-*), then the statement and the About button. Mobile: title, a swipe row of cards with
- * dots, the statement, a paragraph and a full-width button.
+ * --skills-*), then the statement and the About button. Mobile: title, a swipe row of cards,
+ * the statement, a paragraph and a full-width button.
  * The title is an h2 read once; its visual copies (words, lines) react to the pointer and are hidden.
  */
 export function HomeSkills() {

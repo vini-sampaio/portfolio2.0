@@ -2,6 +2,9 @@
 
 ## 2026-12-05
 
+### Phase 3: skills dots removed (review)
+- The skills section no longer has navigation dots.
+
 ### Phase 3: hero vertical centring (review)
 - The hero fills the screen; menu and headline vertically centred at any resolution (menu start computed in CSS, server-rendered). The horizontal centring changes made by mistake were reverted.
 - Tests: equal space above and below at 1920x1080, 1512x860, 1024x600 and mobile.

@@ -21,7 +21,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 | One list, two layouts | The same list is the desktop table and the mobile swipe row; the cards are server-rendered, only the throw trigger and the dots are client code. |
 | Mobile row keyboard | The cards aren't links, so the row itself is focusable (arrow keys scroll it); axe requires it. |
 | Mobile suits | Figma's mobile cards are two "Visual Design" hearts (placeholders); the build shows the four skills with their suits, as on desktop. |
-| Mobile dots | Shared `CarouselDots` (white here, blue in My work); Figma dots rebound from the primitive white to `Surface/surface-primary`. |
+| Dots removed (review) | The skills section has no navigation dots (they also showed on desktop by mistake). `CarouselDots` stays for My work. |
 | About copy | Statement and the mobile-only paragraph are Figma placeholders (FPO), including the "ears" typo. The button goes to /about (built in Phase 5). |
 | UX/UI artwork | Exported from Figma as SVG (kettle), white. |
 | Proximity | The title words use ProximityText too (the annotation planned reuse on a section title). |

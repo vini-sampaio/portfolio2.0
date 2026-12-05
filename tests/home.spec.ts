@@ -192,3 +192,16 @@ test('desktop: a tilted card keeps its size', async ({ page }, info) => {
   const scale = await tilt.evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return Math.hypot(m.m11, m.m12, m.m13); });
   expect(scale).toBeCloseTo(1, 2);
 });
+
+test('after the About button, the blue stage holds and My work slides over it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const stage = page.locator('main > div').first();
+  await expect(stage).toHaveAttribute('data-measured', '');
+  const vh = page.viewportSize()!.height;
+  const height = await stage.evaluate((e) => (e as HTMLElement).offsetHeight);
+  await page.evaluate((y) => window.scrollTo(0, y), height - vh + 400);
+  await expect.poll(async () => Math.round((await stage.boundingBox())!.y + (await stage.boundingBox())!.height)).toBe(vh);
+  const workTop = (await page.locator('#work').boundingBox())!.y;
+  expect(workTop).toBeCloseTo(vh - 400, 0);
+});

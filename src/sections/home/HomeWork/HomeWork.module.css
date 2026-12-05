@@ -5,6 +5,9 @@
  */
 
 .work {
+  /* slides over the held home stage above it */
+  position: relative;
+  z-index: var(--z-index-raised);
   display: flex;
   flex-direction: column;
   gap: var(--scale-80);

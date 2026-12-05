@@ -36,7 +36,18 @@ type ButtonAsLink = CommonProps &
     disabled?: boolean;
   };
 
-export type ButtonProps = ButtonAsButton | ButtonAsLink;
+type ButtonAsPresentational = CommonProps & {
+  /**
+   * Renders a non-interactive look-alike: a span, hidden from assistive tech. For a button drawn
+   * inside a larger link (a card), where a real button or link would nest interactive elements.
+   * It keeps the button's own hover look when the pointer is over it.
+   */
+  presentational: true;
+  href?: undefined;
+  'data-force-state'?: 'hover' | 'pressed' | 'focus';
+};
+
+export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsPresentational;
 
 const isExternal = (href: string) => /^(https?:|mailto:|tel:)/.test(href);
 
@@ -82,6 +93,15 @@ export function Button(props: ButtonProps) {
       ) : null}
     </>
   );
+
+  if ('presentational' in rest && rest.presentational) {
+    const { presentational, ...spanRest } = rest;
+    return (
+      <span {...spanRest} {...data} className={classes} aria-hidden="true" data-presentational={presentational}>
+        {content}
+      </span>
+    );
+  }
 
   if ('href' in rest && rest.href !== undefined) {
     const { href, disabled, onClick, ...anchorRest } = rest as ButtonAsLink;

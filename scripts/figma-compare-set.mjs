@@ -36,10 +36,22 @@ const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, de
 await page.goto(base + m.url, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 
+// Lazy images start loading when scrolled into view; wait until they are decoded, not the blur placeholder.
+const waitForImages = (el) =>
+  el.evaluate((node) =>
+    Promise.all(
+      [...node.querySelectorAll('img')].map((img) => {
+        img.loading = 'eager';
+        return img.decode().catch(() => undefined);
+      }),
+    ),
+  );
+
 const rows = [];
 for (const [i, item] of m.items.entries()) {
   const el = page.locator(item.selector).first();
   await el.scrollIntoViewIfNeeded();
+  await waitForImages(el);
   const box = await el.boundingBox();
   if (!box) throw new Error(`Not found on page: ${item.selector}`);
   const file = `build-${i}.png`;

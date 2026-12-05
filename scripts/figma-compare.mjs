@@ -38,6 +38,15 @@ const page = await browser.newPage({ viewport: { width, height: Math.max(figmaHe
 await page.goto(base + (args.url ?? '/'), { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 const buildPath = join(outDir, `${name}-build.png`);
+// Lazy images start loading when scrolled into view; load them all and wait until decoded (not the blur placeholder).
+await page.evaluate(() =>
+  Promise.all(
+    [...document.images].map((img) => {
+      img.loading = 'eager';
+      return img.decode().catch(() => undefined);
+    }),
+  ),
+);
 if (args.selector) await page.locator(args.selector).first().screenshot({ path: buildPath });
 else await page.screenshot({ path: buildPath, fullPage: true });
 copyFileSync(figmaPath, join(outDir, `${name}-figma.png`));

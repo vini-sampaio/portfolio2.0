@@ -14,11 +14,12 @@ export const icon = {"style":"outlined","weight":300,"grade":-25,"opticalSize":2
 
 /** Motion values for JS. Durations, delays and stagger are in seconds (Motion's unit). */
 export const motion = {
-  duration: {"instant":0.1,"fast":0.2,"base":0.35,"slow":0.6,"slower":1},
+  duration: {"instant":0.1,"fast":0.2,"base":0.35,"slow":0.6,"slower":1,"hold":2},
   ease: {"standard":[0.2,0,0,1],"out":[0.16,1,0.3,1],"in":[0.7,0,0.84,0],"overshoot":[0.34,1.56,0.64,1],"linear":[0,0,1,1]},
   spring: {"snappy":{"type":"spring","stiffness":500,"damping":34,"mass":1},"playful":{"type":"spring","stiffness":380,"damping":16,"mass":1},"gentle":{"type":"spring","stiffness":140,"damping":22,"mass":1},"land":{"type":"spring","stiffness":200,"damping":18,"mass":1.2}},
   stagger: {"tight":0.04,"base":0.08,"loose":0.14},
-  scale: {"press":0.96,"hover":1.04},
+  scale: {"press":0.96,"hover":1.04,"popFrom":0.2},
+  eye: {"travelX":0.19,"travelY":0.18,"fullTravel":1.4,"follow":0.18,"return":0.06,"idleDelay":1500,"irisIdleScale":0.7},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
 } as const;
@@ -1807,6 +1808,11 @@ export const motionTokens = {
       "name": "slower",
       "cssVar": "--duration-slower",
       "ms": 1000
+    },
+    {
+      "name": "hold",
+      "cssVar": "--duration-hold",
+      "ms": 2000
     }
   ],
   "ease": [

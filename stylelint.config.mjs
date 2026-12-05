@@ -43,6 +43,7 @@ const config = {
         disableFix: true,
       },
     ],
+    'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global', 'local'] }],
     'media-feature-name-no-unknown': null,
     'custom-media-pattern': null,
     // --_name is a private custom property scoped to one component

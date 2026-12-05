@@ -1,5 +1,16 @@
 /* Global base styles. Tokens only: no raw colors, sizes or durations here. */
 
+:root {
+  /* Space the fixed Menu covers at the top of a page: its stick offset plus its height (Menu.module.css). */
+  --menu-clearance: calc(var(--inset-lg) + var(--scale-48));
+}
+
+@media (--mobile) {
+  :root {
+    --menu-clearance: calc(var(--inset-sm) + var(--scale-48));
+  }
+}
+
 *,
 *::before,
 *::after {

@@ -1,0 +1,17 @@
+{
+ "figmaImage": "tests/figma-refs/footer-desktop.png",
+ "figmaNode": "202:9624",
+ "url": "/components",
+ "pad": 0,
+ "items": [
+  {
+   "name": "footer / desktop",
+   "node": "202:9624",
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 560,
+   "selector": "body > footer"
+  }
+ ]
+}

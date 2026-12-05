@@ -60,7 +60,8 @@
       "fast": 200,
       "base": 350,
       "slow": 600,
-      "slower": 1000
+      "slower": 1000,
+      "hold": 2000
     },
     "ease": {
       "$comment": "Cubic bezier control points.",
@@ -80,7 +81,18 @@
     "scale": {
       "$comment": "Micro-interaction scales: press shrinks, hover grows.",
       "press": 0.96,
-      "hover": 1.04
+      "hover": 1.04,
+      "pop-from": 0.2
+    },
+    "eye": {
+      "$comment": "Cursor-following eye (Figma annotation on _home_eye). Travel is a share of the eye's width and height; full travel when the pointer is full-travel eye-widths away. follow and return are the share of the remaining distance covered per 60fps frame. Idle after idle-delay ms without pointer movement: iris scales to iris-idle-scale (shrinks 30%) over duration.slower, grows back over duration.base.",
+      "travel-x": 0.19,
+      "travel-y": 0.18,
+      "full-travel": 1.4,
+      "follow": 0.18,
+      "return": 0.06,
+      "idle-delay": 1500,
+      "iris-idle-scale": 0.7
     },
     "stagger": {
       "$comment": "Seconds between children.",

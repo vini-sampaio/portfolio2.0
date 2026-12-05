@@ -190,7 +190,7 @@
   --inset-xl: var(--scale-48);
   --layout-grid-gutter: var(--scale-32);
   --layout-grid-gutter-extra: var(--scale-56);
-  --layout-grid-margin: max(var(--layout-margin-min), calc((100vw - var(--layout-content-max)) / 2));
+  --layout-grid-margin: max(var(--layout-margin-min), calc((100% - var(--layout-content-max)) / 2));
 
   /* Radius Semantics */
   --radius-none: var(--scale-0);
@@ -311,6 +311,7 @@
   --duration-base: 350ms;
   --duration-slow: 600ms;
   --duration-slower: 1000ms;
+  --duration-hold: 2000ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -321,6 +322,8 @@
   --stagger-loose: 0.14s;
   --motion-scale-press: 0.96;
   --motion-scale-hover: 1.04;
+  --motion-scale-pop-from: 0.2;
+  --eye-iris-idle-scale: 0.7;
   --reveal-distance: var(--scale-32);
 }
 

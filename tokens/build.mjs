@@ -88,7 +88,8 @@ const typeGroups = new Map(); // group -> { desktop: {...}, mobile: {...} }
 
 const OVERRIDES = {
   // Figma's 304px margin is what the centred 1312px column leaves at 1920. In code it is fluid.
-  'layout/grid-margin': `max(var(--layout-margin-min), calc((100vw - var(--layout-content-max)) / 2))`,
+  // % is the containing block's width, so it also works inside narrower containers (and ignores the scrollbar).
+  'layout/grid-margin': `max(var(--layout-margin-min), calc((100% - var(--layout-content-max)) / 2))`,
 };
 
 let lastCollection = '';
@@ -172,6 +173,7 @@ for (const [k, val] of Object.entries(strip(motion.duration))) codeCss.push([`--
 for (const [k, val] of Object.entries(strip(motion.ease))) codeCss.push([`--ease-${k}`, `cubic-bezier(${val.join(', ')})`]);
 for (const [k, val] of Object.entries(strip(motion.stagger))) codeCss.push([`--stagger-${k}`, `${val}s`]);
 for (const [k, val] of Object.entries(strip(motion.scale))) codeCss.push([`--motion-scale-${k}`, String(val)]);
+codeCss.push(['--eye-iris-idle-scale', String(motion.eye['iris-idle-scale'])]);
 codeCss.push(['--reveal-distance', refCss(motion.reveal.distance)]);
 
 const bp = code.breakpoints.desktop;
@@ -274,7 +276,8 @@ export const motion = {
   ease: ${JSON.stringify(strip(motion.ease))},
   spring: ${JSON.stringify(springs)},
   stagger: ${JSON.stringify(strip(motion.stagger))},
-  scale: ${JSON.stringify(strip(motion.scale))},
+  scale: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.scale)).map(([k, v]) => [camel(k), v])))},
+  eye: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.eye)).map(([k, v]) => [camel(k), v])))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

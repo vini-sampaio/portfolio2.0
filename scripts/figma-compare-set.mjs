@@ -2,7 +2,9 @@
 // One Figma image of the whole set at 1x, cropped per variant by its position in the set.
 //
 // Manifest (tests/figma-refs/<component>.json):
-//   { figmaImage, figmaNode, url, pad, items: [{ name, node, x, y, w, h, selector }] }
+//   { figmaImage, figmaNode, url, pad, tolerance, items: [{ name, node, x, y, w, h, selector }] }
+//   tolerance: px of size difference to accept (default 0). Use 1-2 where widths come from text,
+//   since browsers and Figma round text metrics differently.
 //   x/y/w/h: the variant's position and size inside the component set (from get_metadata)
 //   selector: the demo element on the page (e.g. [data-demo="primary-white-default"])
 //
@@ -24,6 +26,7 @@ const m = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
 const name = basename(manifestPath, '.json');
 const base = process.env.BASE_URL ?? 'http://localhost:3100';
 const pad = m.pad ?? 8;
+const tolerance = m.tolerance ?? 0;
 const outDir = join(root, 'comparisons', name);
 mkdirSync(outDir, { recursive: true });
 copyFileSync(join(root, m.figmaImage), join(outDir, 'figma.png'));
@@ -44,7 +47,7 @@ for (const [i, item] of m.items.entries()) {
     path: join(outDir, file),
     clip: { x: box.x - pad, y: box.y - pad, width: box.width + pad * 2, height: box.height + pad * 2 },
   });
-  const sizeMatch = Math.round(box.width) === Math.round(item.w) && Math.round(box.height) === Math.round(item.h);
+  const sizeMatch = Math.abs(box.width - item.w) <= tolerance + 0.5 && Math.abs(box.height - item.h) <= tolerance + 0.5;
   rows.push({ ...item, file, buildW: Math.round(box.width), buildH: Math.round(box.height), sizeMatch });
 }
 
@@ -68,5 +71,5 @@ await view.goto('file://' + join(outDir, 'index.html'));
 await view.screenshot({ path: join(root, 'comparisons', `${name}-set.png`), fullPage: true });
 await browser.close();
 const mismatched = rows.filter((r) => !r.sizeMatch);
-console.log(`figma:compare-set: ${rows.length} variants, ${mismatched.length} size mismatches. comparisons/${name}-set.png`);
+console.log(`figma:compare-set: ${rows.length} variants, ${mismatched.length} size mismatches (tolerance ${tolerance}px). comparisons/${name}-set.png`);
 if (mismatched.length) console.log(mismatched.map((r) => `  ${r.name}: Figma ${r.w}x${r.h}, build ${r.buildW}x${r.buildH}`).join('\n'));

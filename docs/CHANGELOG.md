@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+### Phase 3: My work overlaps the stage (review)
+- `HomeStage`: the blue stage holds once its end reaches the bottom of the screen and My work slides over it.
+- Test: stage bottom stays at the screen bottom while My work scrolls up.
+
 ### Phase 3: skills cards closer, tilt (review)
 - Desktop cards moved toward the centre without overlapping (composition tokens updated).
 - Cards tilt toward the mouse (`TiltCard`, `motion.tilt` tokens).

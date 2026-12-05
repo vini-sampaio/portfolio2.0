@@ -8,7 +8,7 @@ Status: `todo` · `building` · `review` · `done`
 
 Figma: Desktop-home `74:1202`, Mobile-home `133:263`
 
-Sections live in `src/sections/home/`. The hero and skills share the blue stage (`src/app/page.module.css`) and the signature curves (`HomeCurves`), which cross the section edges as in Figma. Section comparisons crop the full Figma page (`npm run figma:crop`) so the curves are included.
+Sections live in `src/sections/home/`. The hero and skills share the blue stage (`HomeStage`, which holds still while My work slides over it) and the signature curves (`HomeCurves`), which cross the section edges as in Figma. Section comparisons crop the full Figma page (`npm run figma:crop`) so the curves are included.
 
 | Section | Figma (desktop / mobile) | Desktop | Mobile |
 |---|---|---|---|

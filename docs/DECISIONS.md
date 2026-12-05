@@ -6,6 +6,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 
 | Topic | Decision |
 |---|---|
+| Overlap (review) | Once the end of the skills section (after the About button) reaches the bottom of the screen, the blue stage (hero and skills) holds still and My work slides up over it. The stage is sticky with top = screen height minus its own height (measured, `HomeStage`); until measured it scrolls normally. Not in Figma. The title has no pointer effect (tried and removed in review). |
 | Grid | Three columns, `gap/md`; the 1st and 4th card of every four span two columns, so any number of projects keeps Figma's alternating wide-narrow rows. Figma grid rows were squeezed by a fixed 1465 height (cards are 480): rows now hug, the grid is 1472 and the section 2184. |
 | Reveal | Annotation: the cards appear one by one when the section is reached. Rise and fade (`reveal` preset), `--stagger-loose` apart, once. Reduced motion: fade only. |
 | Projects | Placeholders (FPO titles, text and `/work/template` links) until the case studies exist in Phase 4; the card button label is the shared FPO "More About Me". |

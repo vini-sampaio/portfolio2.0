@@ -1,0 +1,10 @@
+{
+ "figmaImage": "tests/figma-refs/card-home-skills-set.png",
+ "figmaNode": "126:5064",
+ "url": "/components",
+ "pad": 8,
+ "items": [
+  { "name": "device=desktop", "node": "126:1860", "x": 21, "y": 21, "w": 280, "h": 320, "selector": "[data-demo=\"card-home-skills\"] > div" },
+  { "name": "device=mobile (same as desktop)", "node": "126:5065", "x": 321, "y": 21, "w": 280, "h": 320, "selector": "[data-demo=\"card-home-skills\"] > div" }
+ ]
+}

@@ -4,3 +4,6 @@ export * from './Button';
 export * from './HomeEye';
 export * from './Menu';
 export * from './Footer';
+export * from './CardHomeSkills';
+export * from './HeroScalableIcon';
+export * from './CardWork';

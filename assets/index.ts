@@ -7,8 +7,13 @@
  *
  * Naming: <page>-<section>-<subject>[-<variant>][-fpo].<ext>  (see docs/CONTENT.md)
  */
+import sharedWorkCardPhoneFpo from './shared/shared-work-card-phone-fpo.jpg';
+
 export const assets = {
-  shared: {},
+  shared: {
+    /** Placeholder project image from the Figma card-work component (2000x2000). */
+    workCardPhoneFpo: sharedWorkCardPhoneFpo,
+  },
   home: {},
   workDetail: {},
   about: {},

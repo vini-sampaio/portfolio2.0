@@ -1,0 +1,11 @@
+{
+ "figmaImage": "tests/figma-refs/hero-scalable-icon-set.png",
+ "figmaNode": "126:3174",
+ "url": "/components",
+ "pad": 8,
+ "tolerance": 2,
+ "items": [
+  { "name": "default", "node": "126:3173", "x": 20, "y": 20, "w": 118, "h": 118, "selector": "[data-demo=\"scalable-default\"]" },
+  { "name": "hover", "node": "126:3175", "x": 20, "y": 158, "w": 118, "h": 118, "selector": "[data-demo=\"scalable-hover\"]" }
+ ]
+}

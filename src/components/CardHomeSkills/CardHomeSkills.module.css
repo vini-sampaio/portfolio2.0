@@ -1,0 +1,58 @@
+/*
+ * card-home-skills (Figma 126:5064). Every value is a token.
+ * The suits sit 8px from the corners (Figma moved from 10 to scale/8); the bottom one is upside down.
+ */
+
+.card {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-lg);
+  width: var(--scale-280);
+  height: var(--scale-320);
+  padding: var(--inset-lg) var(--inset-lg) var(--scale-64);
+  border-radius: var(--radius-md);
+  background: var(--surface-surface-tertiary);
+  color: var(--body-body-inverted);
+}
+
+.slot {
+  display: grid;
+  flex: 1 0 0;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.artwork {
+  display: block;
+  width: var(--scale-144);
+  fill: var(--surface-surface-secondary);
+}
+
+.label {
+  composes: type-body-l from global;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.suitTop,
+.suitBottom {
+  position: absolute;
+  width: var(--scale-56);
+}
+
+.suitTop {
+  top: var(--scale-8);
+  left: var(--scale-8);
+}
+
+.suitBottom {
+  right: var(--scale-8);
+  bottom: var(--scale-8);
+  transform: rotate(0.5turn);
+}

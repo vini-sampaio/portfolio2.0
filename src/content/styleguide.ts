@@ -44,6 +44,31 @@ export const styleguide = {
     footer: {
       note: 'The live footer is at the bottom of this page. Copy email confirms for two seconds. Resize below 1024px for the mobile layout.',
     },
+    cardSuit: {
+      note: 'Every suit at the Figma component size. The skill cards use them at 56px.',
+      surface: 'On black',
+    },
+    scalableIcon: {
+      note: 'The first badge is live: hover it and the brackets turn a quarter, landing on the Figma hover state. The second is forced to hover.',
+      states: { default: 'Default (live)', hover: 'Hover (forced)', mobile: 'Mobile size' },
+      surface: 'On blue',
+    },
+    skills: {
+      note: 'The four skill cards from the homepage. The scroll animation that throws them on the table belongs to the homepage section.',
+      homepage: 'Homepage cards',
+      figmaDefault: { title: 'Figma default: empty image slot', label: 'Lorem Ipsum' },
+    },
+    cardWork: {
+      note: 'Desktop: the first card is live, hover or tab to it and the image lifts to show the text. The second is forced to hover, with the Figma desktop text. Below 1024px the card is always open, as in the Figma mobile variant (the first card has the Figma mobile text).',
+      states: { default: 'Default (live)', hover: 'Hover (forced)' },
+      surface: 'On white, like the My work section',
+      title: 'Lorem ipsum dolor',
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.',
+      descriptionLong:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl. Curabitur accumsan eget diam eu mollis. Ut auctor pharetra lectus.',
+      cta: 'More About Me',
+      href: '/components#component-card-work',
+    },
   },
   sections: {
     color: {

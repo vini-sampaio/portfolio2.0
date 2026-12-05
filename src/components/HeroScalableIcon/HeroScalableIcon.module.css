@@ -1,0 +1,36 @@
+/*
+ * hero-scalable-icon (Figma 126:3174). Colors: Button/Artwork/dark and light, the same artwork
+ * colors as the eye (Figma rebound from primitives).
+ * Hover: the brackets turn a quarter with overshoot (transform only). Reduced motion: they jump.
+ */
+
+.icon {
+  display: block;
+  overflow: visible;
+}
+
+.circle {
+  fill: var(--button-artwork-dark);
+}
+
+.bracket {
+  fill: none;
+  stroke: var(--button-artwork-light);
+  transform-box: view-box;
+}
+
+@media (--hover) {
+  .icon:hover .bracket {
+    transform: rotate(-0.25turn);
+  }
+}
+
+.icon[data-force-state='hover'] .bracket {
+  transform: rotate(-0.25turn);
+}
+
+@media (--motion-ok) {
+  .bracket {
+    transition: transform var(--duration-slow) var(--ease-overshoot);
+  }
+}

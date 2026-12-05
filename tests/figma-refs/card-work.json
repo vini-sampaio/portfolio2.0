@@ -1,0 +1,11 @@
+{
+ "figmaImage": "tests/figma-refs/card-work-set.png",
+ "figmaNode": "122:1728",
+ "url": "/components",
+ "pad": 8,
+ "tolerance": 1,
+ "items": [
+  { "name": "state=default, device=desktop", "node": "122:1726", "x": 20, "y": 20, "w": 799, "h": 480, "selector": "[data-demo=\"card-work-default\"]" },
+  { "name": "state=hover, device=desktop", "node": "122:1727", "x": 868, "y": 20, "w": 799, "h": 480, "selector": "[data-demo=\"card-work-hover\"]" }
+ ]
+}

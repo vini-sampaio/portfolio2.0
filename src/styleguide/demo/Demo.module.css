@@ -8,6 +8,12 @@
   color: var(--body-body-primary);
 }
 
+@media (--mobile) {
+  .surface {
+    padding: var(--inset-sm);
+  }
+}
+
 .surface[data-surface='white'] {
   border: var(--scale-2) solid var(--colors-neutral-1400);
 }
@@ -71,4 +77,59 @@
 /* lets a demo element size to its content, like in Figma */
 .fit {
   display: flex;
+}
+
+.figure {
+  display: grid;
+  gap: var(--gap-sm);
+  justify-items: start;
+  margin: 0;
+}
+
+.caption {
+  composes: type-label-s from global;
+}
+
+.suit {
+  width: var(--scale-160);
+}
+
+.scalable {
+  width: var(--scale-120);
+}
+
+.scalableSmall {
+  width: var(--scale-40);
+}
+
+/* card-work on white, like the My work section; on mobile no padding so the card gets the page width */
+.workStage {
+  display: grid;
+  gap: var(--gap-md);
+  justify-items: start;
+  padding: var(--inset-lg);
+  border: var(--scale-2) solid var(--colors-neutral-1400);
+  border-radius: var(--radius-md);
+  background: var(--background-background-primary);
+}
+
+.workStageTitle {
+  composes: type-label from global;
+}
+
+.workCard {
+  width: var(--scale-800);
+  max-width: 100%;
+}
+
+@media (--mobile) {
+  .workStage {
+    justify-items: stretch;
+    padding: 0;
+    border: 0;
+  }
+
+  .workCard {
+    width: auto;
+  }
 }

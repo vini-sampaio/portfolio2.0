@@ -1,0 +1,1 @@
+export { HeroScalableIcon } from './HeroScalableIcon';

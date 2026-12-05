@@ -1,0 +1,5 @@
+/* _card-suit (Figma 208:2124): fill bound to Background/background-secondary. */
+.suit {
+  display: block;
+  fill: var(--background-background-secondary);
+}

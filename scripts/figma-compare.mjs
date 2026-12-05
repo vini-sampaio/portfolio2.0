@@ -38,6 +38,9 @@ const page = await browser.newPage({ viewport: { width, height: Math.max(figmaHe
 await page.goto(base + (args.url ?? '/'), { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 const buildPath = join(outDir, `${name}-build.png`);
+// Fixed overlays would land on top of long elements: hide Next's dev badge, and the live menu unless it is the subject.
+const hide = ['nextjs-portal', ...(args.selector?.startsWith('body > header') ? [] : ['body > header'])];
+await page.addStyleTag({ content: hide.map((s) => `${s}{visibility:hidden!important}`).join('') });
 // Lazy images start loading when scrolled into view; load them all and wait until decoded (not the blur placeholder).
 await page.evaluate(() =>
   Promise.all(

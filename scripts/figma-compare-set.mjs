@@ -47,6 +47,10 @@ const waitForImages = (el) =>
     ),
   );
 
+// Fixed overlays would land on top of the variants: hide Next's dev badge, and the live menu unless it is the subject.
+const hide = ['nextjs-portal', ...(m.items.some((i) => i.selector.startsWith('body > header')) ? [] : ['body > header'])];
+await page.addStyleTag({ content: hide.map((s) => `${s}{visibility:hidden!important}`).join('') });
+
 const rows = [];
 for (const [i, item] of m.items.entries()) {
   const el = page.locator(item.selector).first();

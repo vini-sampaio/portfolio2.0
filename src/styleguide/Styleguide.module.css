@@ -140,6 +140,11 @@
   overflow-wrap: anywhere;
 }
 
+/* lets a child keep its own width inside a grid */
+.fit {
+  display: flex;
+}
+
 .meta {
   composes: type-body-s from global;
   color: var(--body-body-secondary);

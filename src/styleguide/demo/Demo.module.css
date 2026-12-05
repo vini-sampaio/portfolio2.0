@@ -133,3 +133,20 @@
     width: auto;
   }
 }
+
+/* section components (designed at page width) shown inside the style guide column */
+.sectionFrame {
+  overflow: hidden;
+  border: var(--scale-2) solid var(--colors-neutral-1400);
+  border-radius: var(--radius-md);
+}
+
+.sectionFigure {
+  display: grid;
+  gap: var(--gap-sm);
+  margin: 0;
+}
+
+.sectionCaption {
+  composes: type-label-s from global;
+}

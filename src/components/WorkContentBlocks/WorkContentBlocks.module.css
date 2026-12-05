@@ -1,0 +1,63 @@
+/*
+ * work-content-blocks (Figma 126:3344) and _work-content-blocks-card (126:3748). Every value is a token.
+ * Desktop: a grid of 2, 3 or 4 equal columns (columns=1 is the two-column grid with one block).
+ * Blocks are at most 600 wide and centred vertically in their row. Mobile: a stack, full width.
+ */
+
+.blocks {
+  --_columns: 2;
+
+  display: grid;
+  grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+  gap: var(--layout-grid-gutter-extra);
+  padding: var(--gap-xxl) var(--layout-grid-margin);
+}
+
+.blocks[data-columns='3'] {
+  --_columns: 3;
+}
+
+.blocks[data-columns='4'] {
+  --_columns: 4;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-lg);
+  max-width: var(--scale-600);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.eyebrow {
+  composes: type-body-s from global;
+  color: var(--body-body-secondary);
+}
+
+.title {
+  composes: type-h6 from global;
+  color: var(--titles-titles-primary);
+}
+
+.body {
+  composes: type-body-m from global;
+  color: var(--body-body-secondary);
+}
+
+@media (--mobile) {
+  .blocks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxl);
+  }
+
+  .card {
+    max-width: none;
+  }
+}

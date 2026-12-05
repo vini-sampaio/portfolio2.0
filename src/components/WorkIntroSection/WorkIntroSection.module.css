@@ -1,0 +1,36 @@
+/* work-intro-section (Figma 126:4129). Every value is a token. Blocks sit on the left of the content column. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xl);
+  padding: var(--scale-176) var(--layout-grid-margin) var(--scale-0);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+  max-width: var(--scale-600);
+}
+
+.introTitle {
+  composes: type-display-s from global;
+  color: var(--titles-titles-primary);
+}
+
+.detailTitle {
+  composes: type-h4 from global;
+  color: var(--titles-titles-primary);
+}
+
+.body {
+  composes: type-body-m from global;
+  color: var(--body-body-secondary);
+}
+
+@media (--mobile) {
+  .section {
+    padding-top: var(--scale-80);
+  }
+}

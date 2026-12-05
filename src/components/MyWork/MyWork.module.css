@@ -1,0 +1,85 @@
+/*
+ * My work (Figma 208:2195), "Other Projects". Every value is a token.
+ * Desktop: title, then a three-column grid of CardWork. Mobile: a scroll-snap row, one card per
+ * view, dots below (active dot is a pill; Motion animates the width change as a transform).
+ */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-80);
+  padding: var(--scale-176) var(--layout-grid-margin) var(--scale-256);
+  background: var(--background-background-primary);
+}
+
+.title {
+  composes: type-display-xl from global;
+  color: var(--titles-titles-secondary);
+  overflow-wrap: break-word;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-md);
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dots {
+  display: none;
+}
+
+@media (--mobile) {
+  .section {
+    padding: var(--scale-80) var(--layout-grid-margin) var(--inset-xl);
+  }
+
+  .track {
+    grid-template-columns: none;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide {
+    scroll-snap-align: start;
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+  }
+
+  .dot {
+    width: var(--scale-8);
+    height: var(--scale-8);
+    background: var(--surface-surface-secondary);
+  }
+
+  .dot[data-active] {
+    width: var(--scale-32);
+  }
+}
+
+@media (--mobile) and (--motion-ok) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,100 @@
+/*
+ * Work-Hero (Figma 126:4149). Every value is a token.
+ * The dots between the details are drawn after each item but the last, so on mobile a wrapped line
+ * ends with a dot, as in Figma.
+ */
+
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: var(--scale-200) var(--layout-grid-margin) var(--scale-160);
+}
+
+.intro {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-40);
+  min-width: 0;
+}
+
+.title {
+  composes: type-display-xl from global;
+  width: 100%;
+  color: var(--titles-titles-secondary);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-lg);
+  width: var(--scale-632);
+  max-width: 100%;
+}
+
+.summary {
+  composes: type-body-m from global;
+  width: 100%;
+  color: var(--body-body-primary);
+  text-align: center;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-lg);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.metaItem {
+  composes: type-body-l from global;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  color: var(--body-body-primary);
+  white-space: nowrap;
+}
+
+.metaItem:not(:last-child)::after {
+  content: '';
+  flex: none;
+  width: var(--scale-8);
+  height: var(--scale-8);
+  border-radius: var(--radius-xl);
+  background: var(--titles-titles-primary);
+}
+
+@media (--mobile) {
+  .hero {
+    padding: var(--gap-xxl) var(--layout-grid-margin);
+  }
+
+  .intro {
+    max-width: var(--scale-600);
+  }
+
+  .description {
+    width: 100%;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+    gap: var(--gap-sm);
+  }
+
+  .metaItem {
+    gap: var(--gap-sm);
+  }
+
+  .metaItem:not(:last-child)::after {
+    width: var(--scale-4);
+    height: var(--scale-4);
+  }
+}

@@ -25,6 +25,11 @@ export const styleguide = {
     reset: 'Reset',
     replay: 'Play again',
     reducedMotion: 'Reduced motion is on, so the demos jump to their end state.',
+    fullWidth: 'Open the full-width preview',
+  },
+  preview: {
+    title: 'Section previews',
+    description: 'Section components at full page width, for review and Figma comparison.',
   },
   demos: {
     button: {
@@ -57,6 +62,42 @@ export const styleguide = {
       note: 'The four skill cards from the homepage. The scroll animation that throws them on the table belongs to the homepage section.',
       homepage: 'Homepage cards',
       figmaDefault: { title: 'Figma default: empty image slot', label: 'Lorem Ipsum' },
+    },
+    workHero: {
+      note: 'Section components are designed at 1920px. Here they fit the column; open the full-width preview to see them as on a page.',
+      title: 'Audi Vehicle Detail Page',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque volutpat auctor cursus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque volutpat',
+      meta: ['2026', 'Design Engineer', 'UX/UI'],
+    },
+    workIntro: {
+      note: 'Both blocks, then the intro title alone (as the second chapter on the Figma project page).',
+      intro: {
+        title: 'Lorem ipsum dolor sit amet, consectetur',
+        body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,',
+      },
+      detail: {
+        title: 'Lorem ipsum dolor sit amet, consectetur',
+        body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat',
+      },
+    },
+    contentBlocks: {
+      note: 'Columns 1 to 4 with the eyebrow, then 3 columns without it. Below 1024px the blocks stack.',
+      columns: 'columns',
+      noEyebrow: '3 columns, no eyebrow',
+      block: {
+        eyebrow: 'Lix is a personal project I developed together',
+        title: 'Lix is a personal project I developed together',
+        body: 'We first built it in 2019 as the final project for a course. Seven years later, I came back to Lix as an MVP experiment: how far can one designer take an idea when AI is part of the team? It turned into an exercise in building and scaling a design system from scratch with AI tools, and it ended with a working prototype.',
+      },
+    },
+    myWork: {
+      note: 'Desktop: three cards, the first forced to hover as in Figma (the others are live). Below 1024px: swipe the cards; the dots follow.',
+      projects: [
+        { title: 'Lorem ipsum dolor', href: '/components/preview#component-my-work' },
+        { title: 'Dolor sit amet', href: '/components/preview#component-my-work' },
+        { title: 'Consectetur adipiscing', href: '/components/preview#component-my-work' },
+      ],
     },
     cardWork: {
       note: 'Desktop: the first card is live, hover or tab to it and the image lifts to show the text. The second is forced to hover, with the Figma desktop text. Below 1024px the card is always open, as in the Figma mobile variant (the first card has the Figma mobile text).',

@@ -2,6 +2,9 @@
 
 ## 2026-12-05
 
+### Home skills: card illustrations
+- Design System (components) and Design Engineer (code brackets) artwork from Figma, upright so they turn with the cards.
+
 ### Phase 4: work images appear on scroll (review)
 - Work detail images after the first rise and fade in as they scroll into view.
 

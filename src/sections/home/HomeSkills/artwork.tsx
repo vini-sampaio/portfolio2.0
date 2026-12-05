@@ -10,3 +10,26 @@ export function KettleArtwork({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Design System card artwork from Figma ("components icons", 126:1877 image-slot), upright. */
+export function ComponentsArtwork({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 158 157" aria-hidden="true" focusable="false">
+      <path d="M157.676 77.598L123.482 112.323L92.6562 77.598L123.482 47.6575L157.676 77.598ZM106.12 80.7865L124.899 98.1488L144.742 78.6605L124.899 60.7669L106.12 80.7865Z" />
+      <path d="M108.957 31.8896L78.1299 66.2588L45 31.8896L75.6494 0L108.957 31.8896ZM58.4648 34.0146L78.4844 52.085L95.1377 32.2432L78.4844 14.5264L58.4648 34.0146Z" />
+      <path d="M110.726 125.564L79.8994 92.4806L46.7695 125.564L77.4189 156.259L110.726 125.564ZM60.2344 123.518L80.2539 106.123L96.9072 125.223L80.2539 142.276L60.2344 123.518Z" />
+      <path d="M66.9678 78.3073L32.2432 111.968L0 78.3073L35.7871 46.2399L66.9678 78.3073ZM12.7559 77.2439L33.6611 97.7956L54.9209 79.3698L33.6611 60.4138L12.7559 77.2439Z" />
+    </svg>
+  );
+}
+
+/** Design Engineer card artwork from Figma (code brackets, 126:1881 image-slot), upright. */
+export function CodeArtwork({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 161 113" aria-hidden="true" focusable="false">
+      <path d="M47.8247 27.8063L38.9133 16.5654L0 54.1335L31.7841 92.589L44.8542 83.7147L19.3081 55.6126L47.8247 27.8063Z" />
+      <path d="M104.858 5.32461L91.7878 0L79.3118 51.767L55.845 109.746L70.1033 113L104.858 5.32461Z" />
+      <path d="M115.255 19.5236L123.275 16.5654L161 58.8665L123.275 97.322L117.334 81.0524L144.959 55.6126L112.878 27.8063L115.255 19.5236Z" />
+    </svg>
+  );
+}

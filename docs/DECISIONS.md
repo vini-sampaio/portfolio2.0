@@ -38,7 +38,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 | Title words (review) | The skills title words no longer react to the pointer (plain text, hidden from assistive tech; the h2 is read once). |
 | Dots removed (review) | The skills section has no navigation dots (they also showed on desktop by mistake). `CarouselDots` stays for My work. |
 | About copy | Statement and the mobile-only paragraph are Figma placeholders (FPO), including the "ears" typo. The button goes to /about (built in Phase 5). |
-| UX/UI artwork | Exported from Figma as SVG (kettle), white. |
+| Card artwork | Exported from Figma as SVG, upright (the card rotates it), white: UX/UI kettle, Design System components, Design Engineer code brackets. Visual Design keeps the default slot artwork. |
 | Proximity | The title words use ProximityText too (the annotation planned reuse on a section title). |
 
 ## 2026-12-05 (Phase 3: home hero)

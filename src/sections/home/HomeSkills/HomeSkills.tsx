@@ -1,11 +1,18 @@
 import { Button } from '@/components/Button';
 import { CardHomeSkills } from '@/components/CardHomeSkills';
 import { home } from '@/content/home';
-import { KettleArtwork } from './artwork';
+import { CodeArtwork, ComponentsArtwork, KettleArtwork } from './artwork';
 import styles from './HomeSkills.module.css';
 import { SkillsCards } from './SkillsCards';
 
 const copy = home.skillsSection;
+
+/** The image-slot artwork per card (Figma); cards without one show the default artwork. */
+function Artwork({ art }: { art: 'kettle' | 'components' | 'code' }) {
+  if (art === 'components') return <ComponentsArtwork className={styles.artWide} />;
+  if (art === 'code') return <CodeArtwork className={styles.artWide} />;
+  return <KettleArtwork className={styles.art} />;
+}
 
 /**
  * Figma: Desktop-home > Hero Image (74:1226), Mobile-home > Skills (133:265) and About (133:266).
@@ -37,7 +44,7 @@ export function HomeSkills() {
         <SkillsCards label={copy.listLabel}>
           {home.skills.map((skill) => (
             <CardHomeSkills key={skill.label} label={skill.label} suit={skill.suit}>
-              {'art' in skill ? <KettleArtwork className={styles.art} /> : undefined}
+              {'art' in skill && skill.art ? <Artwork art={skill.art} /> : undefined}
             </CardHomeSkills>
           ))}
         </SkillsCards>

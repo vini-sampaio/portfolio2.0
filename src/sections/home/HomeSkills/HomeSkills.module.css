@@ -123,9 +123,15 @@
   z-index: var(--z-index-raised);
 }
 
-.art {
+.art,
+.artWide {
   width: var(--scale-112);
   fill: var(--body-body-inverted);
+}
+
+/* the components and code artwork are 158 and 161 wide in Figma */
+.artWide {
+  width: var(--scale-160);
 }
 
 /* ---------- statement and About button ---------- */

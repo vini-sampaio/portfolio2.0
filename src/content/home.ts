@@ -36,9 +36,9 @@ export const home = {
   skills: [
     { label: 'Visual Design', suit: 'spades' },
     { label: 'UX/UI', suit: 'hearts', art: 'kettle' },
-    { label: 'Design System', suit: 'clubs' },
-    { label: 'Design Engineer', suit: 'diamonds' },
-  ] satisfies { label: string; suit: Suit; art?: 'kettle' }[],
+    { label: 'Design System', suit: 'clubs', art: 'components' },
+    { label: 'Design Engineer', suit: 'diamonds', art: 'code' },
+  ] satisfies { label: string; suit: Suit; art?: 'kettle' | 'components' | 'code' }[],
   skillsSection: {
     /** The h2 as read by screen readers. */
     title: 'The cards in my hand',

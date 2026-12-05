@@ -2,6 +2,13 @@
 
 ## 2026-12-05
 
+### Phase 3: home My work
+- `HomeWork`: "My Work" title and the project grid (`#work`, the menu Work link), alternating wide and narrow cards, one-by-one reveal; mobile stack of open cards.
+- Placeholder projects in `home.work`.
+- Figma: homepage My work grid rows hug the 480 cards.
+- figma:compare scrolls through the element so reveals run.
+- Tests: list and menu link, wide-narrow pattern, reveal.
+
 ### Phase 3: home skills
 - `HomeSkills`: title words and the four skill cards on a table with the throw animation, statement and About button; mobile swipe row with dots, statement, paragraph, full-width button.
 - `CarouselDots` and `useActiveSlide` extracted from MyWork and shared.

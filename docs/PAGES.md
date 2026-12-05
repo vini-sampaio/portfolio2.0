@@ -14,7 +14,7 @@ Sections live in `src/sections/home/`. The hero and skills share the blue stage 
 |---|---|---|---|
 | Hero (proximity headline, eyes, scalable badge, curves; sets `--menu-start`) | 74:1203 / 133:264 | review | review |
 | Skills, "The cards in my hand" (card throw) | 74:1226 / 133:265 + 133:266 | review | review |
-| My work (staggered reveal) | 74:1248 / 133:267 | todo | todo |
+| My work (staggered reveal) | 74:1248 / 133:267 | review | review |
 | Footer (component in the layout) | 202:9625 / 202:9805 | done | done |
 
 ## 2. Work Detail template `/work/template`

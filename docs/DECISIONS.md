@@ -2,6 +2,16 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 3: home My work)
+
+| Topic | Decision |
+|---|---|
+| Grid | Three columns, `gap/md`; the 1st and 4th card of every four span two columns, so any number of projects keeps Figma's alternating wide-narrow rows. Figma grid rows were squeezed by a fixed 1465 height (cards are 480): rows now hug, the grid is 1472 and the section 2184. |
+| Reveal | Annotation: the cards appear one by one when the section is reached. Rise and fade (`reveal` preset), `--stagger-loose` apart, once. Reduced motion: fade only. |
+| Projects | Placeholders (FPO titles, text and `/work/template` links) until the case studies exist in Phase 4; the card button label is the shared FPO "More About Me". |
+| Mobile text | Figma mobile cards have a longer description; the placeholders use the desktop text, so mobile is 288 shorter in the comparison (48 per card). |
+| Comparisons | figma:compare now scrolls through the element like a visitor, so scroll-triggered reveals have run before the capture. |
+
 ## 2026-12-05 (Phase 3: home skills)
 
 | Topic | Decision |

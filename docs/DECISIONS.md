@@ -6,6 +6,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 
 | Topic | Decision |
 |---|---|
+| Title effect (review) | "My Work" uses the hero's proximity effect (ProximityText); resting values come from its own Display XL style. |
 | Grid | Three columns, `gap/md`; the 1st and 4th card of every four span two columns, so any number of projects keeps Figma's alternating wide-narrow rows. Figma grid rows were squeezed by a fixed 1465 height (cards are 480): rows now hug, the grid is 1472 and the section 2184. |
 | Reveal | Annotation: the cards appear one by one when the section is reached. Rise and fade (`reveal` preset), `--stagger-loose` apart, once. Reduced motion: fade only. |
 | Projects | Placeholders (FPO titles, text and `/work/template` links) until the case studies exist in Phase 4; the card button label is the shared FPO "More About Me". |

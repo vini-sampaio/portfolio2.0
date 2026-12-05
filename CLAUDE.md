@@ -29,7 +29,7 @@ Next.js specifics for the installed version: read `AGENTS.md` and `node_modules/
 - `npm run tokens` generates `src/styles/tokens.css`, `media.css`, `typography.css` and `src/tokens/tokens.ts`. **Never edit generated files.**
 - CSS variable name = Figma name lowercased, `/` and spaces to `-`: `Button/Primary/background/hover` → `--button-primary-background-hover`, `gap/xl` → `--gap-xl`.
 - Use semantic tokens in components (`--titles-titles-secondary`), not primitives (`--colors-primary-primary`). Only the style guide chrome may use primitives.
-- Text styles: `composes: type-h2 from global;` in a CSS module. Never set font-size or weight by hand.
+- Text styles: `composes: type-h2 from global;` in a CSS module. Never set font-size or weight by hand. When a text style changes at the breakpoint, `composes` can't go inside the media query: set font-size, font-weight, letter-spacing and line-height from the other style's tokens (`var(--label-font-size)` etc.).
 - Breakpoints in CSS: `@media (--desktop)`, `@media (--mobile)`, `@media (--hover)`, `@media (--motion-ok)`.
 - Missing a value? Add it to `code-tokens.json` (or ask for a Figma variable), run `npm run tokens`, then use it. Say which token you added.
 
@@ -63,6 +63,8 @@ Build each section at 1920 first, then adapt from the mobile frame. One breakpoi
 - Animate transform and opacity only. Documented exceptions in `docs/MOTION.md` (hero proximity headline).
 - All durations, easings, springs, stagger and behaviour values come from motion tokens (`@/motion`). Never inline.
 - Per-frame effects use `useFrameLoop` (Motion's shared frame loop), read layout first then write, and stop when settled.
+- Scroll programmatically through Lenis (`useLenis`), never `window.scrollTo`.
+- Never render different markup on server and client for reduced motion (hydration mismatch): branch in CSS with `@media (--reduced-motion)`.
 - Respect `prefers-reduced-motion`: `MotionConfig reducedMotion="user"` keeps fades and drops movement; Lenis is off; CSS transitions on transform go inside `@media (--motion-ok)`.
 - 3D: lazy-loaded through `SceneSlot`, never blocks first paint.
 
@@ -71,7 +73,7 @@ Build each section at 1920 first, then adapt from the mobile frame. One breakpoi
 - Semantic HTML, real `<button>` and `<a>`, one `<h1>` per page, landmarks, skip link.
 - Full keyboard navigation and a visible focus ring (`:focus-visible` token ring; never remove it without a replacement).
 - Alt text from content; decorative graphics `aria-hidden`.
-- WCAG AA contrast. Known accepted exception: blue on black ("Say hi!" in the footer, black words on blue in About), see `docs/DECISIONS.md`.
+- WCAG AA contrast. Known accepted exception: blue on black ("Say hi!" in the footer, black words on blue in About), see `docs/DECISIONS.md`. Mark such elements with `data-contrast-exception="<reason>"`; axe skips only those.
 
 ## Performance
 

@@ -32,7 +32,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         <ReactLenis
           root
           ref={lenisRef}
-          options={{ autoRaf: false, lerp: m.smoothScroll.lerp, wheelMultiplier: m.smoothScroll.wheelMultiplier }}
+          options={{ autoRaf: false, anchors: true, lerp: m.smoothScroll.lerp, wheelMultiplier: m.smoothScroll.wheelMultiplier }}
         >
           {children}
         </ReactLenis>

@@ -2,6 +2,7 @@
 // Material Symbols outlined, weight 300, grade -25, optical size 24, fill 0.
 
 export const iconPaths = {
+  check: { viewBox: '0 -960 960 960', d: 'M382.81-258.69 175.08-466.42l40.04-40.04 167.69 167.88 362.27-362.27 39.84 40.04-402.11 402.12Z' },
   chevron_right: { viewBox: '0 -960 960 960', d: 'M519.46-480 337.89-661.58l38.92-39.73L598.11-480l-221.3 221.31-38.92-39.73L519.46-480Z' },
 } as const;
 

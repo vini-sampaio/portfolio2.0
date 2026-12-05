@@ -42,7 +42,15 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 
 | Component | Interaction |
 |---|---|
+| Menu | Rides up with the page until stuck (transform). Compact: name fades and lifts out (`--duration-base`), eye pops from `motion.scale.popFrom` with the overshoot ease, the pill resizes with a Motion layout animation (`gentle` spring). |
+| MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
+| HomeEye | Pupils follow the pointer (`motion.eye`, `damp`), irises shrink 30% after 1.5s idle (`--duration-slower`), grow back in `--duration-base`. |
+| Copy email | Label and icon swap to Copied and a check for `--duration-hold`. |
 | Button | Hover fill fades in (`--duration-fast`). Press scales to `--motion-scale-press` and returns with `--ease-overshoot`. Trailing icon nudges `--gap-xs` forward on hover with overshoot. Loading spinner rotates once per `--duration-slower`. |
+
+## Programmatic scrolling
+
+Lenis drives scrolling, so `window.scrollTo` is overridden by Lenis. Use `useLenis()` from `lenis/react` and `lenis.scrollTo(target)`. Anchor links (`/#work`) are handled by Lenis (`anchors: true`).
 
 ## Reduced motion
 
@@ -61,7 +69,7 @@ The Menu resize uses a transform-based layout animation, not width.
 
 ## Behaviour decisions (from annotations, values from Figma)
 
-- Eye idle: after 1.5s without pointer movement the iris shrinks 30% (scales to 0.7) and the pupils recentre. Tokens added in Phase 2.
+- Eye idle: after 1.5s without pointer movement the iris shrinks 30% (scales to 0.7) and the pupils recentre. Tokens in `motion.eye`.
 - Annotation distances are scaled to the Figma sizes (e.g. proximity radius relative to font size).
 
 ## 3D (later)

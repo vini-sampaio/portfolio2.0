@@ -1,6 +1,6 @@
 'use client';
 
-import { motion as Motion, useReducedMotion } from 'motion/react';
+import { motion as Motion } from 'motion/react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { styleguide as copy } from '@/content/styleguide';
 import { transitions } from '@/motion/presets';
@@ -141,10 +141,10 @@ function StaggerRow({ name, cssVar, seconds }: { name: string; cssVar: string; s
 }
 
 export function MotionSection() {
-  const reduce = useReducedMotion();
   return (
     <>
-      {reduce ? <p className={styles.meta}>{l.reducedMotion}</p> : null}
+      {/* shown by CSS under reduced motion, so server and client render the same markup */}
+      <p className={styles.reducedMotionNote}>{l.reducedMotion}</p>
       <Subsection title={m.duration}>
         <ul className={styles.motionList}>
           {motionTokens.duration.map((d) => (

@@ -1,5 +1,6 @@
 .surface {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-md);
   padding: var(--inset-lg);
   border-radius: var(--radius-md);
@@ -46,4 +47,28 @@
 
 .note {
   composes: type-body-s from global;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xxl);
+}
+
+.eyeHero {
+  width: var(--scale-200);
+}
+
+.eyeMenu {
+  height: var(--scale-32);
+}
+
+.bleed {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+/* lets a demo element size to its content, like in Figma */
+.fit {
+  display: flex;
 }

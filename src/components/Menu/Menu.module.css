@@ -1,0 +1,118 @@
+/*
+ * Menu (190:7729). The bar is a 48px blue pill with a 2px white stroke that Figma counts in the
+ * layout, so paddings add the stroke width. The stroke itself is a box-shadow set in MenuBar
+ * (Motion scale-corrects it during the resize).
+ */
+
+.root {
+  /* where the menu sticks; read by Menu.tsx (as px) */
+  --menu-stick: var(--inset-lg);
+  --menu-stick-px: var(--menu-stick);
+
+  position: fixed;
+  z-index: var(--z-index-menu);
+  top: var(--menu-start, var(--menu-stick));
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--layout-grid-margin);
+  pointer-events: none;
+}
+
+.bar {
+  /* Figma counts the 2px stroke in the layout */
+  --_pad-start: calc(var(--scale-16) + var(--scale-2));
+  --_pad-end: calc(var(--scale-4) + var(--scale-2));
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scale-32);
+  width: var(--scale-480);
+  max-width: 100%;
+  height: var(--scale-48);
+  padding: 0 var(--_pad-end) 0 var(--_pad-start);
+  background: var(--surface-surface-secondary);
+  pointer-events: auto;
+}
+
+.bar[data-state='compact'] {
+  --_pad-start: calc(var(--scale-12) + var(--scale-2));
+  --_pad-end: var(--scale-2);
+
+  justify-content: flex-start;
+  gap: var(--gap-sm);
+  width: fit-content;
+}
+
+.homeWrap {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bar[data-state='compact'] .homeWrap {
+  flex: none;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  color: var(--titles-titles-inverted);
+  text-decoration: none;
+}
+
+.home:focus-visible {
+  outline-color: var(--button-focus-ring-inverse);
+}
+
+.name {
+  composes: type-h6 from global;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eye {
+  display: block;
+  height: var(--scale-32);
+}
+
+.eye svg {
+  height: 100%;
+  width: auto;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+
+.spacer {
+  height: var(--menu-clearance);
+}
+
+@media (--mobile) {
+  .root {
+    --menu-stick: var(--inset-sm);
+  }
+
+  .bar {
+    width: 100%;
+  }
+
+  /* Typography/Label on mobile (composes can't be used inside media queries) */
+  .name {
+    font-size: var(--label-font-size);
+    font-weight: var(--label-font-weight);
+    letter-spacing: var(--label-letter-spacing);
+    line-height: var(--label-line-height);
+  }
+
+}

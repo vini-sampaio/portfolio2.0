@@ -7,9 +7,11 @@
 
 /* ---------- header ---------- */
 .header {
+  --_pt: max(var(--gap-xxl), calc(var(--menu-clearance) + var(--gap-lg)));
+
   display: grid;
   gap: var(--gap-lg);
-  padding: var(--gap-xxl) var(--layout-margin-min);
+  padding: var(--_pt) var(--layout-margin-min) var(--gap-xxl);
   background: var(--background-background-secondary);
   color: var(--titles-titles-inverted);
 }
@@ -32,6 +34,7 @@
 /* ---------- layout ---------- */
 .body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-xl);
   padding: var(--gap-xxl) var(--layout-margin-min);
 }
@@ -92,6 +95,7 @@
 
 .main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-xxl);
   min-width: 0;
 }
@@ -99,6 +103,7 @@
 /* ---------- sections ---------- */
 .section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-lg);
   scroll-margin-top: var(--inset-lg);
 }
@@ -116,6 +121,7 @@
 
 .subsection {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-md);
   padding-top: var(--gap-lg);
   border-top: var(--scale-2) solid var(--colors-neutral-1400);
@@ -416,5 +422,17 @@
   .otherRow {
     grid-template-columns: var(--scale-160) var(--scale-280) minmax(0, 1fr);
     align-items: baseline;
+  }
+}
+
+.reducedMotionNote {
+  composes: type-body-s from global;
+  display: none;
+  color: var(--body-body-secondary);
+}
+
+@media (--reduced-motion) {
+  .reducedMotionNote {
+    display: block;
   }
 }

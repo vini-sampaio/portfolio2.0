@@ -2,6 +2,15 @@
 
 ## 2026-12-05
 
+### Phase 2, batch 2: eye, Menu, Footer
+- `HomeEye` with cursor follow and idle iris, one shared controller and frame loop. Tokens `motion.eye`, `--eye-iris-idle-scale`.
+- `Menu` (sticky, compact on scroll, Motion layout resize), `MenuBar`, `MenuButton`, `MenuSpacer`, `--menu-clearance`. In the root layout.
+- `Footer` with Copy email (clipboard, Copied state, status announcement). In the root layout. Icon `check` added.
+- Figma: compact desktop Menu label fixed (Work to Lab).
+- Fixes: tertiary Button min width, style guide grids on mobile, hydration of the reduced-motion note, grid margin relative to the container.
+- Tests: menu states and position, menu focus ring, eye follow and idle, footer copy, no console errors with and without reduced motion. Axe skips only marked contrast exceptions.
+- `figma:compare-set` tolerance option.
+
 ### Phase 2, batch 1: Button
 - `Button` with every Figma variant: variant, surface, state, icon, size; link and button rendering; loading and disabled states.
 - Demo on `/components` (all 54 variant, surface and state combinations, plus icon and size), forced states via `data-force-state`.

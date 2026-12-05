@@ -2,6 +2,21 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 2, batch 2: eye, Menu, Footer)
+
+| Topic | Decision |
+|---|---|
+| Order | The eye was built in batch 2 because the compact Menu uses it. |
+| Menu stick offset | 32px desktop, 16px mobile, from the Figma page frames (the annotation said 40). |
+| Menu start | Pages set `--menu-start`; server-rendered at the right spot, so no jump on load. Default is the stuck position. |
+| Menu resize | Motion layout animation (transform). Stroke as box-shadow and radius via Motion so both are scale-corrected. |
+| Eye numbers | Not in Figma, so the annotation's behaviour values became `motion.eye` tokens, as ratios of the eye size (36/190 and 18/101 of the old export). |
+| Figma fix | Compact desktop Menu read Work, About, Work; fixed to Lab in Figma. |
+| Tertiary buttons | No min width (only primary and secondary have it in Figma). |
+| Contrast exception | Marked in code with `data-contrast-exception`; axe skips only those elements. |
+| Grid margin | Now `max(min, (100% - 1312px) / 2)`: relative to the container, so it works in demos and ignores the scrollbar. |
+| Text widths | Figma rounds text boxes up; browser labels are under 1px narrower. Set comparisons allow a 2px tolerance where widths come from text. |
+
 ## 2026-12-05 (unlinked Figma values)
 
 | Topic | Decision |

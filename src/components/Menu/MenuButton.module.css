@@ -1,0 +1,59 @@
+/* _button-menu (190:7865): white label on the blue menu; hover fills black, focus shows a white ring 1px outside. */
+
+.button {
+  composes: type-label from global;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--inset-xs) var(--scale-12);
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+  color: var(--button-primary-label-default);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-index-below);
+  inset: 0;
+  border-radius: inherit;
+  background: var(--button-primary-background-default);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.button:focus-visible,
+.button[data-force-state='focus'] {
+  outline: var(--focus-ring-width) solid var(--button-focus-ring-inverse);
+  outline-offset: var(--scale-1);
+}
+
+@media (--hover) {
+  .button:hover::before {
+    opacity: 1;
+  }
+}
+
+.button[data-force-state='hover']::before,
+.button:active::before {
+  opacity: 1;
+}
+
+@media (--motion-ok) {
+  .button {
+    transition: transform var(--duration-fast) var(--ease-overshoot);
+  }
+
+  .button::before {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .button:active {
+    transform: scale(var(--motion-scale-press));
+    transition-duration: var(--duration-instant);
+  }
+}

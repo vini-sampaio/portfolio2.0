@@ -8,11 +8,11 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 |---|---|---|---|---|
 | Icon | Icon / chevron-right | 199:1319 | name (Material Symbols) | done |
 | Button | Button | 111:607 | variant, surface, state, icon, size, label | review |
-| ButtonMenu | _button-menu | 190:7865 | state | todo |
-| Menu | Menu | 190:7729 | state (default, compact), device | todo |
-| Footer | Footer | 202:9685 | device | todo |
+| MenuButton | _button-menu | 190:7865 | state (CSS) | review |
+| Menu, MenuBar | Menu | 190:7729 | state (default, compact), device | review |
+| Footer | Footer | 202:9685 | device | review |
 | CardSuit | _card-suit | 208:2124 | suit | todo |
-| HomeEye | _home_eye | 52:208 | none (animated) | todo |
+| HomeEye | _home_eye | 52:208 | none (animated) | review |
 | HeroScalableIcon | hero-scalable-icon | 126:3174 | state | todo |
 | CardHomeSkills | card-home-skills | 126:5064 | device, image-slot | todo |
 | CardWork | card-work | 122:1728 | state, device | todo |
@@ -59,3 +59,31 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 - Spinner = icon size (24 default, 16 small), a 3/4 ring as in Figma.
 - Motion: hover fill fades in (opacity), press shrinks to `--motion-scale-press` and springs back with the overshoot ease, the trailing icon nudges forward by `--gap-xs`. Reduced motion: no nudge and no press scale.
 - Compared with Figma: 69 variants via `npm run figma:compare-set -- tests/figma-refs/button.json`, all sizes match.
+
+## HomeEye
+
+`<HomeEye className />`, sized by CSS (width or height; the viewBox keeps the Figma proportions). Always decorative (`aria-hidden`).
+
+- Geometry exported from Figma 52:208 (mask, white, pupil, iris); colors are `--button-artwork-light/dark`.
+- One controller (`eyeController.ts`) drives every eye on the page: one pointer listener, one frame loop, reads all rects then writes all transforms, stops when settled.
+- Behaviour from the annotation, values in `motion.eye` tokens: each pupil aims from its own eye (they cross), elliptical travel (19% of the width, 18% of the height), full travel at 1.4 eye-widths, smoothing 0.18 per frame. After 1.5s still the iris shrinks 30% and the pupils recentre (0.06 per frame); `data-eye-idle` on `<html>`.
+- Reduced motion: snaps, no iris transition.
+
+## Menu, MenuBar, MenuButton
+
+- `<Menu />` lives in the root layout: fixed, centred, rides up with the page from `--menu-start` until it sticks (32px desktop, 16px mobile, from the Figma page frames), then turns compact. Back at the top it returns to default. Movement is a transform.
+- A page sets where the menu starts with `--menu-start` on `body` (the home hero does this in Phase 3). Pages without a hero under the menu put `<MenuSpacer />` at the top (`--menu-clearance`).
+- `<MenuBar state="default" | "compact" items? />` is the visible pill, used by Menu and the style guide. Compact swaps the name for the eye (eye pops in with overshoot, name slides out) and the pill shrinks with a Motion layout animation. The 2px stroke is a box-shadow and the radius is set through Motion so both are scale-corrected.
+- `<MenuButton href label current />`: hover fills black, focus ring white 1px outside, press shrinks.
+- The live menu hides Lab until the page exists (`enabled` in `src/content/site.ts`); the demo shows every item to match Figma.
+- Compared with Figma: default 480x48 exact; compact 272 vs 274 (text metrics, 2px tolerance).
+
+## Footer
+
+`<Footer />` in the root layout. Copy from `site.contact`.
+
+- Email is a `mailto:` link that wraps before the @ on mobile.
+- `CopyEmailButton`: copies, shows "Copied" with a check for `--duration-hold`, announces it in a status region.
+- Links are tertiary Buttons on black (FPO URLs in content).
+- "Say hi!" carries `data-contrast-exception`: blue on black is an accepted exception (DECISIONS.md), excluded from axe only for that element.
+- Compared with Figma: desktop 1920x560 exact, mobile matches.

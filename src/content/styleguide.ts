@@ -33,6 +33,17 @@ export const styleguide = {
       surfaces: { white: 'On white', blue: 'On blue', black: 'On black' },
       iconAndSize: 'Icon and size',
     },
+    eye: {
+      note: 'Move the pointer around: each pupil aims from its own eye, so they cross when the pointer is between them. Stay still for 1.5 seconds and the irises shrink.',
+      sizes: { hero: 'Hero size', menu: 'Menu size' },
+    },
+    menu: {
+      note: 'The live menu is at the top of this page: scroll to see it stick and turn compact. Below are both states with every item, Lab included, as in Figma (the live menu hides Lab until the page exists), and the button states forced for review.',
+      states: { default: 'Default', compact: 'Compact', hover: 'Button hover', focus: 'Button focus' },
+    },
+    footer: {
+      note: 'The live footer is at the bottom of this page. Copy email confirms for two seconds. Resize below 1024px for the mobile layout.',
+    },
   },
   sections: {
     color: {

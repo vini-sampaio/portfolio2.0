@@ -109,6 +109,9 @@
   --_label: var(--button-tertiary-label-default);
   --_bg-hover: var(--button-tertiary-background-on-white-hover);
   --_bg-pressed: var(--button-tertiary-background-on-white-pressed);
+
+  /* Figma: only primary and secondary have the 160px min width */
+  min-width: 0;
 }
 
 .button[data-variant='tertiary'][data-surface='blue'] {

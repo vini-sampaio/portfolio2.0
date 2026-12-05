@@ -44,7 +44,7 @@ Aliases stay aliases: `--titles-titles-secondary: var(--colors-primary-primary)`
   `clamp(mobile, calc(var(--fluid) * desktop), desktop)`. `--fluid` is 1px when the content column is full width,
   so the exact Figma values apply from about 1424px up and type scales down smoothly to 1024px.
 - **Grid margin:** Figma's `layout/grid-margin` is 304px at 1920, which is what a centred 1312px column leaves.
-  In code it is fluid: `max(--layout-margin-min, (100vw - 1312px) / 2)`, so it is exactly 304px at 1920.
+  In code it is fluid: `max(--layout-margin-min, (100% - 1312px) / 2)`, so it is exactly 304px in a 1920px page. `100%` is the containing block, so it works inside narrower containers too (as padding).
 - **Content column:** `--layout-content-max` (1312px) is derived from the Figma Desktop grid: 12 columns of 80px, 32px gutters.
 
 ## Typography

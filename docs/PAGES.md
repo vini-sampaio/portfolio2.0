@@ -10,10 +10,10 @@ Figma: Desktop-home `74:1202`, Mobile-home `133:263`
 
 | Section | Figma (desktop / mobile) | Desktop | Mobile |
 |---|---|---|---|
-| Hero (proximity headline, eyes, scalable badge, curves, Menu) | 74:1203 / 133:264 | todo | todo |
+| Hero (proximity headline, eyes, scalable badge, curves; sets `--menu-start`) | 74:1203 / 133:264 | todo | todo |
 | Skills, "The cards in my hand" (card throw) | 74:1226 / 133:265 + 133:266 | todo | todo |
 | My work (staggered reveal) | 74:1248 / 133:267 | todo | todo |
-| Footer | 202:9625 / 202:9805 | todo | todo |
+| Footer (component in the layout) | 202:9625 / 202:9805 | done | done |
 
 ## 2. Work Detail template `/work/template`
 

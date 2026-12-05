@@ -21,7 +21,7 @@ Sections live in `src/sections/home/`. The hero and skills share the blue stage 
 
 Figma: Desktop-project `126:3931`, Mobile-project `126:4322`. FPO content, noindex. Duplicated into real case studies later (docs/CONTENT.md).
 
-Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroSection`, `WorkContentBlocks` (3), image, `WorkContentBlocks` (2), image, `WorkIntroSection` (intro only), `WorkContentBlocks` (3, no eyebrow), `MyWork`, footer. The section components are built (Phase 2, batch 4); the images and the page are Phase 4.
+Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroSection`, `WorkContentBlocks` (3), image, `WorkContentBlocks` (2), image, `WorkIntroSection` (intro only), `WorkContentBlocks` (3, no eyebrow), `MyWork`, footer. Built in Phase 4 (status: review). Route `src/app/work/[slug]/page.tsx`, statically generated for every case study plus `template` (noindex, never listed). The page renders the study's `sections` in order with `WorkImage`, `WorkIntroSection` and `WorkContentBlocks`; Other Projects lists every other case study (the template shows three FPO cards). Compared with Figma: desktop 1920x7141 vs 7140, every section height equal; mobile 47 shorter (the My work card text, as in Phase 2).
 
 ## 3. About `/about`
 

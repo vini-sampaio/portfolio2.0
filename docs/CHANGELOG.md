@@ -2,6 +2,12 @@
 
 ## 2026-12-05
 
+### Phase 4: Work Detail template
+- `/work/[slug]` with the case study model (`src/content/work/types.ts`) and `_template.ts` (Figma copy, FPO) at `/work/template`, noindex.
+- `WorkImage` (`src/sections/work/`), FPO gallery image.
+- Docs: how to duplicate the template into a case study (CONTENT.md).
+- Tests: section order, noindex and 404, image inset and proportions, homepage cards link to the template; axe and console checks on the page.
+
 ### Phase 3: My work overlaps the stage (review)
 - `HomeStage`: the blue stage holds once its end reaches the bottom of the screen and My work slides over it.
 - Test: stage bottom stays at the screen bottom while My work scrolls up.

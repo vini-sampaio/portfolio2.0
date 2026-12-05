@@ -42,4 +42,15 @@ Artwork that takes token colors or moves (eye, card suits, scalable badge) is no
 
 ## Duplicating the Work Detail template into a case study
 
-(Filled in Phase 4.) A case study is one content file, `src/content/work/<slug>.ts`, plus one asset folder, `assets/work-detail/<slug>/`. Copy `_template.ts`, change the slug, replace the FPO copy and assets, add it to `src/content/work/index.ts`.
+A case study is one content file, `src/content/work/<slug>.ts`, plus one asset folder, `assets/work-detail/<slug>/`. It is published at `/work/<slug>` and listed in My work (homepage) and Other Projects (every other study).
+
+1. Copy `src/content/work/_template.ts` to `src/content/work/<slug>.ts`; rename the export and set `slug`. Remove `noindex`.
+2. Fill `title`, `summary` and `meta` (year, role, discipline) for the hero, and `card` (description and image) for project lists. No `fpo()` once the copy is final.
+3. Put the images in `assets/work-detail/<slug>/` (`work-detail-<section>-<nn>.jpg`, at 2x), register them in `assets/index.ts` under `workDetail.<slug>`, and write alt text (decorative images: `''`).
+4. Edit `sections` in page order. Each is one of:
+   - `{ type: 'image', image, alt }`: full-width image, any proportion (it keeps its own)
+   - `{ type: 'intro', intro: { title, body? }, detail?: { title, body? } }`: chapter opening
+   - `{ type: 'blocks', columns: 1 | 2 | 3 | 4, blocks: [{ eyebrow?, title, body }] }`: text columns
+5. Add the study to `caseStudies` in `src/content/work/index.ts` (newest first), run `npm run fpo` and `npm run check`.
+
+The homepage cards point at `/work/template` until the first case studies exist; then `home.work.projects` is replaced by `caseStudies`.

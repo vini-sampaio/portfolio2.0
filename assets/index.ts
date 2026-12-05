@@ -8,6 +8,7 @@
  * Naming: <page>-<section>-<subject>[-<variant>][-fpo].<ext>  (see docs/CONTENT.md)
  */
 import sharedWorkCardPhoneFpo from './shared/shared-work-card-phone-fpo.jpg';
+import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
   shared: {
@@ -15,7 +16,12 @@ export const assets = {
     workCardPhoneFpo: sharedWorkCardPhoneFpo,
   },
   home: {},
-  workDetail: {},
+  workDetail: {
+    template: {
+      /** Placeholder gallery image from the Figma project page (2752x1536). */
+      gallery01: workDetailTemplateGallery01Fpo,
+    },
+  },
   about: {},
   lab: {},
 } as const;

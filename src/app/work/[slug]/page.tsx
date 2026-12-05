@@ -1,0 +1,66 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { CardWork } from '@/components/CardWork';
+import { MenuSpacer } from '@/components/Menu';
+import { MyWork, myWorkCardSizes } from '@/components/MyWork';
+import { WorkContentBlocks } from '@/components/WorkContentBlocks';
+import { WorkHero } from '@/components/WorkHero';
+import { WorkIntroSection } from '@/components/WorkIntroSection';
+import { type CaseStudySection, caseStudies, workDetail, workPages } from '@/content/work';
+import { WorkImage } from '@/sections/work/WorkImage';
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return workPages.map((study) => ({ slug: study.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const study = workPages.find((s) => s.slug === slug);
+  if (!study) return {};
+  return { title: study.title, description: study.summary, robots: study.noindex ? { index: false, follow: false } : undefined };
+}
+
+function Section({ section, first }: { section: CaseStudySection; first: boolean }) {
+  if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} />;
+  if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} />;
+  return <WorkContentBlocks columns={section.columns} blocks={section.blocks} />;
+}
+
+/**
+ * Work Detail (Figma Desktop-project 126:3931, Mobile-project 126:4322): hero, the study's
+ * sections in order, then Other Projects (every other case study; the template shows FPO cards).
+ */
+export default async function WorkPage({ params }: Props) {
+  const { slug } = await params;
+  const study = workPages.find((s) => s.slug === slug);
+  if (!study) notFound();
+  const others = caseStudies.filter((s) => s.slug !== slug);
+  const cards = others.length > 0 ? others : study.noindex ? [study, study, study] : [];
+
+  return (
+    <main id="main">
+      <MenuSpacer />
+      <WorkHero title={study.title} description={study.summary} meta={study.meta} metaLabel={workDetail.metaLabel} />
+      {study.sections.map((section, i) => (
+        <Section key={i} section={section} first={i === 0} />
+      ))}
+      {cards.length > 0 ? (
+        <MyWork title={workDetail.otherProjects}>
+          {cards.map((other, i) => (
+            <CardWork
+              key={i}
+              href={`/work/${other.slug}`}
+              title={other.title}
+              description={other.card.description}
+              image={other.card.image}
+              cta={workDetail.cardCta}
+              sizes={myWorkCardSizes}
+            />
+          ))}
+        </MyWork>
+      ) : null}
+    </main>
+  );
+}

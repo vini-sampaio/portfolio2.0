@@ -1,0 +1,13 @@
+/* Work image (Figma "image" frame): inset by layout/grid-gutter, radius/xl. */
+
+.frame {
+  padding-inline: var(--layout-grid-gutter);
+  margin: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+}

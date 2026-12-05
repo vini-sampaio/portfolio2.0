@@ -1,0 +1,37 @@
+.eye {
+  display: block;
+  overflow: visible;
+}
+
+.maskShape {
+  fill: var(--button-artwork-light);
+}
+
+.white {
+  fill: var(--button-artwork-light);
+}
+
+.pupil {
+  fill: var(--button-artwork-dark);
+}
+
+.iris {
+  fill: var(--button-artwork-light);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Idle (no pointer movement for motion.eye.idleDelay): the iris shrinks 30% slowly, and grows back quickly. */
+:global([data-eye-idle]) .iris {
+  transform: scale(var(--eye-iris-idle-scale));
+}
+
+@media (--motion-ok) {
+  .iris {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  :global([data-eye-idle]) .iris {
+    transition-duration: var(--duration-slower);
+  }
+}

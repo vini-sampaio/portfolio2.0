@@ -32,9 +32,10 @@ test.describe('Home hero', () => {
       const offsets = await page.evaluate(() => {
         const mid = document.documentElement.clientWidth / 2;
         const lines = [...document.querySelectorAll('[data-section="hero"] [data-proximity] > span')].filter((l) => l.getBoundingClientRect().width > 0);
+        // everything drawn on each line: letters and the badge or eyes in it
         const text = lines.map((l) => {
-          const letters = l.querySelectorAll('[data-letter]');
-          return (letters[0].getBoundingClientRect().left + letters[letters.length - 1].getBoundingClientRect().right) / 2 - mid;
+          const boxes = [...l.querySelectorAll('[data-letter], svg')].map((e) => e.getBoundingClientRect());
+          return (Math.min(...boxes.map((b) => b.left)) + Math.max(...boxes.map((b) => b.right))) / 2 - mid;
         });
         const menu = document.querySelector('body > header nav')!.getBoundingClientRect();
         return [...text, menu.left + menu.width / 2 - mid];

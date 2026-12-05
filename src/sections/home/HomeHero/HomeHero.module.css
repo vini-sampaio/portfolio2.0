@@ -79,14 +79,15 @@
   width: var(--hero-eye-width);
 }
 
+/* the eye before "eye" takes up its width in the line, so the whole line (eye included) is centred on the screen */
 .leadSlot {
-  width: 0;
+  width: calc(var(--hero-eye-width) + var(--hero-eye-lead-gap));
 }
 
 .eyeLead {
   position: absolute;
   top: var(--hero-eye-lead-top);
-  right: var(--hero-eye-lead-gap);
+  left: 0;
   width: var(--hero-eye-width);
 }
 

@@ -1,0 +1,10 @@
+/* Letters for the proximity effect. inline-block so scale applies; the transform grows from the baseline centre. */
+
+.word {
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}

@@ -11,3 +11,4 @@ export * from './WorkHero';
 export * from './WorkIntroSection';
 export * from './WorkContentBlocks';
 export * from './MyWork';
+export * from './ProximityText';

@@ -94,6 +94,11 @@
   width: var(--scale-160);
 }
 
+.proximityTitle {
+  composes: type-display-l from global;
+  color: var(--titles-titles-inverted);
+}
+
 .scalable {
   width: var(--scale-120);
 }

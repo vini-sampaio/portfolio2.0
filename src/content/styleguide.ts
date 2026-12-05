@@ -63,6 +63,11 @@ export const styleguide = {
       homepage: 'Homepage cards',
       figmaDefault: { title: 'Figma default: empty image slot', label: 'Lorem Ipsum' },
     },
+    proximity: {
+      note: 'Move the pointer over the letters: the closest grow heavier and wider, then settle back. The same effect runs on the homepage headline. Not a Figma component: it comes from the annotation on the hero title.',
+      surface: 'Display L on blue',
+      sample: 'The cards in my hand',
+    },
     workHero: {
       note: 'Section components are designed at 1920px. Here they fit the column; open the full-width preview to see them as on a page.',
       title: 'Audi Vehicle Detail Page',

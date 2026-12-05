@@ -52,3 +52,40 @@ test('the menu rides up from the hero, sticks and turns compact', async ({ page 
   await expect(bar).toHaveAttribute('data-state', 'compact');
   await expect.poll(async () => Math.round((await bar.boundingBox())!.y)).toBe(32);
 });
+
+test.describe('Home skills', () => {
+  test('one h2 read as the title, a labelled list of the four skills', async ({ page }) => {
+    await page.goto('/');
+    const section = page.locator('[data-section="skills"]');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveAccessibleName('The cards in my hand');
+    await expect(section.getByRole('list', { name: 'Skills' }).getByRole('listitem')).toHaveCount(4);
+    await expect(section.getByRole('link', { name: 'More About Me' })).toHaveCount(1);
+  });
+
+  test('desktop: the cards are thrown from the stack to their Figma places', async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), 'desktop table');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const list = page.locator('[data-section="skills"] ul');
+    await expect(list).not.toHaveAttribute('data-thrown');
+    await list.scrollIntoViewIfNeeded();
+    await expect(list).toHaveAttribute('data-thrown', 'true');
+    const section = (await page.locator('[data-section="skills"]').boundingBox())!;
+    const card = (await list.locator('li > div').first().boundingBox())!;
+    // Visual Design: centre 120.6 right of the section centre, 282.6 from its top
+    expect(card.x + card.width / 2 - (section.x + section.width / 2)).toBeCloseTo(120.6, 0);
+    expect(card.y + card.height / 2 - section.y).toBeCloseTo(282.6, 0);
+    expect((await page.locator('[data-section="skills"]').boundingBox())!.height).toBe(1667);
+  });
+
+  test('mobile: a swipe row with dots that follow', async ({ page }, info) => {
+    test.skip(!isMobile(info.project.name), 'mobile row');
+    await page.goto('/');
+    const track = page.locator('[data-section="skills"] ul');
+    await track.scrollIntoViewIfNeeded();
+    const active = () => page.locator('[data-section="skills"] [data-dots] > span').evaluateAll((els) => els.findIndex((e) => e.hasAttribute('data-active')));
+    await expect.poll(active).toBe(0);
+    await track.evaluate((ul) => ul.scrollTo({ left: ul.scrollWidth, behavior: 'instant' }));
+    await expect.poll(active).toBe(3);
+  });
+});

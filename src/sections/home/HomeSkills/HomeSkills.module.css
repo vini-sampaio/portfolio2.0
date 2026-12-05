@@ -1,0 +1,278 @@
+/*
+ * Home skills (Figma 74:1226 desktop; 133:265 and 133:266 mobile). Every value is a token; the
+ * hand-placed cards and words are composition tokens (--skills-*).
+ *
+ * Desktop table: each card is anchored at its Figma centre (x from the section centre, y from the
+ * top). Before the throw, .throw moves every card onto the stack (the centre of the four) with a
+ * slight tilt; data-thrown slides them to their places, top card first. Transform only.
+ */
+
+.skills {
+  position: relative;
+  padding-inline: var(--layout-margin-min);
+  padding-bottom: var(--skills-bottom);
+}
+
+.titleLines {
+  display: none;
+}
+
+.table {
+  position: relative;
+  height: var(--skills-table-height);
+}
+
+/* ---------- title words (desktop) ---------- */
+
+.word {
+  composes: type-display-s from global;
+  position: absolute;
+  z-index: var(--z-index-raised);
+  top: var(--_y);
+  left: calc(50% + var(--_x));
+  color: var(--titles-titles-inverted);
+  white-space: nowrap;
+}
+
+.word[data-word='1'] {
+  --_x: var(--skills-word-1-x);
+  --_y: var(--skills-word-1-y);
+}
+
+.word[data-word='2'] {
+  --_x: var(--skills-word-2-x);
+  --_y: var(--skills-word-2-y);
+}
+
+.word[data-word='3'] {
+  --_x: var(--skills-word-3-x);
+  --_y: var(--skills-word-3-y);
+}
+
+.word[data-word='4'] {
+  --_x: var(--skills-word-4-x);
+  --_y: var(--skills-word-4-y);
+}
+
+/* ---------- cards (desktop table) ---------- */
+
+.cards {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.slide {
+  position: absolute;
+  top: var(--_y);
+  left: calc(50% + var(--_x));
+}
+
+.slide:nth-child(1) {
+  --_x: var(--skills-card-1-x);
+  --_y: var(--skills-card-1-y);
+  --_r: var(--skills-card-1-rotate);
+  --_order: 3;
+}
+
+.slide:nth-child(2) {
+  --_x: var(--skills-card-2-x);
+  --_y: var(--skills-card-2-y);
+  --_r: var(--skills-card-2-rotate);
+  --_order: 2;
+}
+
+.slide:nth-child(3) {
+  --_x: var(--skills-card-3-x);
+  --_y: var(--skills-card-3-y);
+  --_r: var(--skills-card-3-rotate);
+  --_order: 1;
+}
+
+.slide:nth-child(4) {
+  --_x: var(--skills-card-4-x);
+  --_y: var(--skills-card-4-y);
+  --_r: var(--skills-card-4-rotate);
+  --_order: 0;
+}
+
+.throw {
+  --_stack-x: calc(var(--skills-stack-x) - var(--_x));
+  --_stack-y: calc(var(--skills-stack-y) - var(--_y));
+  --_stack-r: calc(var(--_r) * 0.2);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%) translate(var(--_stack-x), var(--_stack-y)) rotate(var(--_stack-r));
+}
+
+.cards[data-thrown] .throw {
+  transform: translate(-50%, -50%) translate(0, 0) rotate(var(--_r));
+}
+
+.dots {
+  display: none;
+}
+
+.art {
+  width: var(--scale-168);
+  fill: var(--body-body-inverted);
+}
+
+/* ---------- statement and About button ---------- */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-xl);
+  width: var(--skills-statement-width);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.statement {
+  composes: type-h2 from global;
+  color: var(--titles-titles-inverted);
+  text-align: center;
+}
+
+.body {
+  display: none;
+}
+
+.about .ctaMobile {
+  display: none;
+}
+
+@media (--motion-ok) {
+  .throw {
+    transition: transform var(--duration-slower) var(--ease-out);
+    transition-delay: calc(var(--stagger-loose) * var(--_order));
+  }
+}
+
+/* ---------- mobile ---------- */
+
+@media (--mobile) {
+  .skills {
+    --_bleed: calc(var(--inset-md) * -1);
+    --_track-inset: calc(var(--inset-md) + var(--skills-mobile-inset));
+    --_overflow: var(--scale-24);
+    --_overflow-back: calc(var(--scale-24) * -1);
+
+    padding-inline: var(--inset-md);
+  }
+
+  .title {
+    display: flex;
+    justify-content: center;
+    color: var(--titles-titles-inverted);
+    font-size: var(--display-s-font-size);
+    font-weight: var(--display-s-font-weight);
+    line-height: var(--display-s-line-height);
+    letter-spacing: var(--display-s-letter-spacing);
+    text-align: center;
+  }
+
+  .titleLines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .titleLine {
+    display: block;
+  }
+
+  .word {
+    display: none;
+  }
+
+  .table {
+    height: auto;
+    margin-top: var(--gap-xl);
+  }
+
+  .cards {
+    position: static;
+    display: grid;
+    grid-auto-columns: var(--scale-280);
+    grid-auto-flow: column;
+    gap: var(--skills-mobile-gap);
+    padding-top: var(--skills-mobile-inset);
+    padding-bottom: var(--_overflow);
+    padding-inline: var(--_track-inset);
+    margin-inline: var(--_bleed);
+    margin-bottom: var(--_overflow-back);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--_track-inset);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide {
+    position: static;
+    scroll-snap-align: start;
+  }
+
+  .slide:nth-child(even) {
+    margin-top: var(--skills-mobile-even-drop);
+  }
+
+  .throw,
+  .cards[data-thrown] .throw {
+    position: static;
+    transform: rotate(var(--skills-mobile-rotate-odd));
+    transition: none;
+  }
+
+  .slide:nth-child(even) .throw {
+    transform: rotate(var(--skills-mobile-rotate-even));
+  }
+
+  .dots {
+    position: absolute;
+    bottom: var(--scale-32);
+    left: 50%;
+    display: flex;
+    transform: translateX(-50%);
+  }
+
+  .about {
+    align-items: stretch;
+    gap: var(--gap-lg);
+    width: auto;
+    margin-top: var(--scale-64);
+  }
+
+  .statement {
+    text-align: left;
+  }
+
+  .body {
+    display: block;
+    color: var(--body-body-inverted);
+    font-size: var(--body-m-font-size);
+    font-weight: var(--body-m-font-weight);
+    line-height: var(--body-m-line-height);
+    letter-spacing: var(--body-m-letter-spacing);
+  }
+
+  .about .ctaDesktop {
+    display: none;
+  }
+
+  .about .ctaMobile {
+    display: inline-flex;
+    width: 100%;
+  }
+}

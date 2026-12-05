@@ -1,12 +1,15 @@
-import { MenuSpacer } from '@/components/Menu';
-import { home } from '@/content/home';
+import { HomeCurves } from '@/sections/home/HomeCurves';
+import { HomeHero } from '@/sections/home/HomeHero';
+import styles from './page.module.css';
 
-// Homepage sections are built in Phase 3.
+// Homepage, built section by section (docs/PAGES.md).
 export default function HomePage() {
   return (
     <main id="main">
-      <MenuSpacer />
-      <p className="type-body-l">{home.placeholder}</p>
+      <div className={styles.stage}>
+        <HomeCurves />
+        <HomeHero />
+      </div>
     </main>
   );
 }

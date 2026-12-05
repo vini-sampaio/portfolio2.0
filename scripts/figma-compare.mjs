@@ -7,6 +7,7 @@
 //
 // Options: --figma <png> (required)  --url <path> (default /)  --selector <css> (default: full page)
 //          --width <px> (default: width of the Figma image)  --base <url> (default http://localhost:3100)
+//          --keep-menu yes (keep the live menu, hidden by default; use when the Figma frame includes it)
 // Output in comparisons/ (gitignored): <name>-build.png, <name>.html (interactive overlay slider) and <name>.png (side by side).
 
 import { chromium } from '@playwright/test';
@@ -39,7 +40,8 @@ await page.goto(base + (args.url ?? '/'), { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 const buildPath = join(outDir, `${name}-build.png`);
 // Fixed overlays would land on top of long elements: hide Next's dev badge, and the live menu unless it is the subject.
-const hide = ['nextjs-portal', ...(args.selector?.startsWith('body > header') ? [] : ['body > header'])];
+const keepMenu = args['keep-menu'] === 'yes' || args.selector?.startsWith('body > header');
+const hide = ['nextjs-portal', ...(keepMenu ? [] : ['body > header'])];
 await page.addStyleTag({ content: hide.map((s) => `${s}{visibility:hidden!important}`).join('') });
 // Lazy images start loading when scrolled into view; load them all and wait until decoded (not the blur placeholder).
 await page.evaluate(() =>

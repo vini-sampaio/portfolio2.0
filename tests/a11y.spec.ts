@@ -15,7 +15,7 @@ for (const path of pages) {
   });
 }
 
-for (const path of ['/components', '/components/preview']) {
+for (const path of ['/', '/components', '/components/preview']) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     test(`no console errors or hydration mismatches on ${path} (${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });

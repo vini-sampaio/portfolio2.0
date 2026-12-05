@@ -1,0 +1,114 @@
+/*
+ * Home hero (Figma 74:1203 desktop, 133:264 mobile). Every value is a token; the hand-placed
+ * layers (menu start, badge and eye slots) are composition tokens (--hero-*).
+ * Desktop: Display XL, scales with the content column below 1424px (fluid type), so everything
+ * in the headline is in em. Mobile: Display S, as in Figma.
+ */
+
+/* the menu starts where the hero places it (server-rendered, no jump) */
+:global(body):has(.hero) {
+  --menu-start: var(--hero-menu-start);
+}
+
+.hero {
+  --_top: calc(var(--hero-menu-start) + var(--scale-48) + var(--hero-menu-gap));
+
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--_top);
+  padding-bottom: var(--hero-bottom);
+  padding-inline: var(--layout-margin-min);
+}
+
+.headline {
+  composes: type-display-xl from global;
+  color: var(--titles-titles-inverted);
+  text-align: center;
+}
+
+.desktop,
+.lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mobile {
+  display: none;
+}
+
+.line {
+  display: block;
+  white-space: pre;
+}
+
+/* slots: inline boxes the width of the gap Figma left between the words, hanging from the line top */
+.slot {
+  position: relative;
+  display: inline-block;
+  height: 0;
+  vertical-align: top;
+  white-space: normal;
+}
+
+/* the reset caps svg at its container width; the slots are narrower than the eye on purpose */
+.slot > svg {
+  max-width: none;
+}
+
+.badgeSlot {
+  width: var(--hero-badge-slot);
+}
+
+.badge {
+  position: absolute;
+  top: var(--hero-badge-top);
+  left: var(--hero-badge-inset);
+  width: var(--hero-badge-size);
+}
+
+.eyeSlot {
+  width: var(--hero-eye-slot);
+}
+
+.eye {
+  position: absolute;
+  top: var(--hero-eye-top);
+  left: var(--hero-eye-inset);
+  width: var(--hero-eye-width);
+}
+
+.leadSlot {
+  width: 0;
+}
+
+.eyeLead {
+  position: absolute;
+  top: var(--hero-eye-lead-top);
+  right: var(--hero-eye-lead-gap);
+  width: var(--hero-eye-width);
+}
+
+@media (--mobile) {
+  .hero {
+    padding-inline: var(--inset-md);
+  }
+
+  .headline {
+    font-size: var(--display-s-font-size);
+    font-weight: var(--display-s-font-weight);
+    line-height: var(--display-s-line-height);
+    letter-spacing: var(--display-s-letter-spacing);
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * Signature curves (Figma page-level vectors). --_top and --_width are Figma page-frame pixels,
+ * times --frame-unit (one frame pixel at this viewport width): page-edge decoration keeps its place
+ * relative to the page at any width.
+ * Color: Stroke/stroke-primary.
+ */
+
+.layer {
+  position: absolute;
+  z-index: var(--z-index-below);
+  inset: 0;
+  pointer-events: none;
+}
+
+.curve {
+  --_y: calc(var(--_top) * var(--frame-unit));
+  --_w: calc(var(--_width) * var(--frame-unit));
+
+  position: absolute;
+  top: var(--_y);
+  display: block;
+  width: var(--_w);
+  overflow: hidden;
+}
+
+.curve[data-edge='left'] {
+  left: 0;
+}
+
+.curve[data-edge='right'] {
+  right: 0;
+}
+
+.curve [data-paint='fill'] {
+  fill: var(--stroke-stroke-primary);
+}
+
+.curve [data-paint='stroke'] {
+  fill: none;
+  stroke: var(--stroke-stroke-primary);
+}
+
+.curve[data-device='mobile'] {
+  display: none;
+}
+
+@media (--mobile) {
+  .curve[data-device='desktop'] {
+    display: none;
+  }
+
+  .curve[data-device='mobile'] {
+    display: block;
+  }
+}

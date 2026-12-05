@@ -19,6 +19,19 @@ export const home = {
       mobile: [['Designer'], ['who ships'], ['scalable', { slot: 'badge' }, 'and '], ['eye', { slot: 'eye' }, 'catching'], ['experiences']],
     } satisfies Record<'desktop' | 'mobile', HeroLinePart[][]>,
   },
+  /** My work (Figma Desktop-home 74:1248, Mobile-home 133:267). Projects are placeholders until the case studies exist (Phase 4). */
+  work: {
+    id: 'work',
+    title: 'My Work',
+    projects: [
+      { title: fpo('Lorem ipsum dolor'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: fpo('Dolor sit amet'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: fpo('Consectetur adipiscing'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: fpo('Cras libero orci'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: fpo('Facilisis non tristique'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: fpo('Tincidunt eu nisl'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+    ],
+  },
   /** Skill cards (Figma Desktop-home > Hero Image, card-home-skills). Order as in Figma, back to front. art: the image-slot artwork when it isn't the default. */
   skills: [
     { label: 'Visual Design', suit: 'spades' },

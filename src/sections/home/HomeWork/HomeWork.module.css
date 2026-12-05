@@ -1,0 +1,53 @@
+/*
+ * Home My work (Figma 74:1248 desktop, 133:267 mobile). Every value is a token.
+ * Desktop: three columns, gap/md; the 1st and 4th card of every four span two columns, so rows
+ * alternate wide-narrow and narrow-wide as in Figma. Mobile: a stack, gap/xxl.
+ */
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-80);
+  padding: var(--scale-256) var(--layout-grid-margin);
+  background: var(--background-background-primary);
+  scroll-margin-top: var(--menu-clearance);
+}
+
+.title {
+  composes: type-display-xl from global;
+  color: var(--titles-titles-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-md);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item:nth-child(4n + 1),
+.item:nth-child(4n + 4) {
+  grid-column: span 2;
+}
+
+@media (--mobile) {
+  .work {
+    gap: var(--gap-xl);
+    padding: var(--scale-64) var(--inset-md);
+  }
+
+  .title {
+    font-size: var(--display-l-font-size);
+    font-weight: var(--display-l-font-weight);
+    line-height: var(--display-l-line-height);
+    letter-spacing: var(--display-l-letter-spacing);
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxl);
+  }
+}

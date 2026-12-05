@@ -52,6 +52,17 @@ await page.evaluate(() =>
     }),
   ),
 );
+// Scroll through the element like a visitor, so scroll-triggered reveals run, then let them finish.
+if (args.selector) {
+  await page.locator(args.selector).first().evaluate(async (el) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    for (let y = top - window.innerHeight; y < top + el.offsetHeight; y += window.innerHeight / 2) {
+      window.scrollTo(0, Math.max(0, y));
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  });
+  await page.waitForTimeout(1200);
+}
 if (args.selector) await page.locator(args.selector).first().screenshot({ path: buildPath });
 else await page.screenshot({ path: buildPath, fullPage: true });
 copyFileSync(figmaPath, join(outDir, `${name}-figma.png`));

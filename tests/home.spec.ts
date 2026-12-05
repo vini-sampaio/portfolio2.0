@@ -89,3 +89,28 @@ test.describe('Home skills', () => {
     await expect.poll(active).toBe(3);
   });
 });
+
+test.describe('Home My work', () => {
+  test('a labelled list of project cards under the h2, reached by the Work menu link', async ({ page }) => {
+    await page.goto('/');
+    const section = page.locator('#work');
+    await expect(section.getByRole('heading', { level: 2, name: 'My Work' })).toBeVisible();
+    await expect(section.getByRole('list', { name: 'My Work' }).getByRole('listitem')).toHaveCount(6);
+    await expect(page.locator('body > header nav a[href="/#work"]')).toHaveCount(1);
+  });
+
+  test('desktop: rows alternate wide and narrow cards, as in Figma', async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), 'desktop grid');
+    await page.goto('/');
+    const widths = await page.locator('#work li').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    expect(widths).toEqual([869, 427, 427, 869, 869, 427]);
+  });
+
+  test('cards appear one by one once the section is reached', async ({ page }) => {
+    await page.goto('/');
+    const items = page.locator('#work li');
+    expect(Number(await items.first().evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
+    await page.locator('#work ul').scrollIntoViewIfNeeded();
+    await expect.poll(() => items.last().evaluate((e) => getComputedStyle(e).opacity), { timeout: 5000 }).toBe('1');
+  });
+});

@@ -26,6 +26,14 @@ export const styleguide = {
     replay: 'Play again',
     reducedMotion: 'Reduced motion is on, so the demos jump to their end state.',
   },
+  demos: {
+    button: {
+      label: 'More About Me',
+      note: 'The default column is live: hover, press and tab to it. Hover, pressed and focus columns are forced for review.',
+      surfaces: { white: 'On white', blue: 'On blue', black: 'On black' },
+      iconAndSize: 'Icon and size',
+    },
+  },
   sections: {
     color: {
       id: 'color',

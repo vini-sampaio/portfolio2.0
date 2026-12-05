@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { ButtonDemo } from '@/components/Button/Button.demo';
 
 /**
  * Every component's demo, rendered on /components. Adding a component means adding its
@@ -13,4 +14,4 @@ export type Demo = {
   Demo: ComponentType;
 };
 
-export const demos: Demo[] = [];
+export const demos: Demo[] = [{ id: 'button', figmaName: 'Button', figmaNode: '111:607', Demo: ButtonDemo }];

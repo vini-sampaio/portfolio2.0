@@ -2,6 +2,14 @@
 
 ## 2026-12-05
 
+### Phase 2, batch 1: Button
+- `Button` with every Figma variant: variant, surface, state, icon, size; link and button rendering; loading and disabled states.
+- Demo on `/components` (all 54 variant, surface and state combinations, plus icon and size), forced states via `data-force-state`.
+- Tokens: `--motion-scale-press`, `--motion-scale-hover`, `--ease-linear`, `--z-index-below`.
+- `npm run figma:compare-set`: compares every variant of a component set against the demo. Button: 69 variants, all sizes match Figma.
+- Tests: focus ring, inverse ring, icon-only name, loading, disabled.
+- Style guide uses the minimum page margin so wide demos fit.
+
 ### Figma: unlinked values
 - Linked every unlinked spacing, size, radius, stroke and color value in Figma to the nearest existing variable (547 layers). New primitive `scale/1`.
 - Code: `--scale-1`, `--icon-size-small`, focus ring offset 4px. Re-exported Primitives.

@@ -1,0 +1,250 @@
+/*
+ * Button (Figma 111:607). Every value is a token.
+ * Colors are set per variant and surface as private custom properties (--_*), states swap them.
+ * Motion: hover and press layers fade (opacity), press shrinks and springs back (transform),
+ * the trailing icon nudges forward with overshoot. Nothing animates layout.
+ * [data-force-state] lets the style guide show hover, pressed and focus without a pointer.
+ */
+
+.button {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-pressed: transparent;
+  --_label: var(--button-primary-label-default);
+  --_label-active: var(--_label);
+  --_ring: var(--button-focus-ring-default);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--scale-56);
+  min-width: var(--scale-160);
+  padding: var(--inset-sm) var(--inset-md);
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+  background: var(--_bg);
+  color: var(--_label);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hover and pressed fill, faded with opacity; sits inside the border */
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-index-below);
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_bg-hover);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.label {
+  composes: type-label from global;
+}
+
+.labelSmall {
+  composes: type-label-s from global;
+}
+
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* ---------- colors: variant x surface ---------- */
+
+.button[data-variant='primary'] {
+  --_bg: var(--button-primary-background-default);
+  --_bg-hover: var(--button-primary-background-hover);
+  --_bg-pressed: var(--button-primary-background-pressed);
+  --_label: var(--button-primary-label-default);
+}
+
+.button[data-variant='primary'][data-surface='black'] {
+  --_bg: var(--button-primary-background-inverse-default);
+  --_bg-hover: var(--button-primary-background-inverse-hover);
+  --_bg-pressed: var(--button-primary-background-inverse-pressed);
+  --_label: var(--button-primary-label-inverse);
+}
+
+.button[data-variant='secondary'] {
+  --_border: var(--button-secondary-border-default);
+  --_label: var(--button-secondary-label-default);
+  --_bg-hover: var(--button-secondary-background-on-white-hover);
+  --_bg-pressed: var(--button-secondary-background-on-white-pressed);
+
+  /* Figma counts the 1px stroke in the layout (secondary is 2px wider than primary) */
+  border: var(--scale-1) solid var(--_border);
+}
+
+.button[data-variant='secondary'][data-surface='blue'] {
+  --_border: var(--button-secondary-border-inverse);
+  --_label: var(--button-secondary-label-inverse);
+  --_label-active: var(--button-secondary-label-on-blue-active);
+  --_bg-hover: var(--button-secondary-background-on-blue-hover);
+  --_bg-pressed: var(--button-secondary-background-on-blue-pressed);
+}
+
+.button[data-variant='secondary'][data-surface='black'] {
+  --_border: var(--button-secondary-border-inverse);
+  --_label: var(--button-secondary-label-inverse);
+  --_bg-hover: var(--button-secondary-background-on-black-hover);
+  --_bg-pressed: var(--button-secondary-background-on-black-pressed);
+}
+
+.button[data-variant='tertiary'] {
+  --_label: var(--button-tertiary-label-default);
+  --_bg-hover: var(--button-tertiary-background-on-white-hover);
+  --_bg-pressed: var(--button-tertiary-background-on-white-pressed);
+}
+
+.button[data-variant='tertiary'][data-surface='blue'] {
+  --_label: var(--button-tertiary-label-inverse);
+  --_label-active: var(--button-tertiary-label-on-blue-active);
+  --_bg-hover: var(--button-tertiary-background-on-blue-hover);
+  --_bg-pressed: var(--button-tertiary-background-on-blue-pressed);
+}
+
+.button[data-variant='tertiary'][data-surface='black'] {
+  --_label: var(--button-tertiary-label-inverse);
+  --_bg-hover: var(--button-tertiary-background-on-black-hover);
+  --_bg-pressed: var(--button-tertiary-background-on-black-pressed);
+}
+
+.button[data-surface='blue'],
+.button[data-surface='black'] {
+  --_ring: var(--button-focus-ring-inverse);
+}
+
+/* ---------- size and icon ---------- */
+
+.button[data-size='small'] {
+  --icon-size: var(--icon-size-small);
+
+  height: var(--scale-40);
+  min-width: 0;
+  padding: var(--inset-xs) var(--inset-sm);
+}
+
+.button[data-size='small'] .content {
+  gap: var(--gap-xs);
+}
+
+.button[data-icon='only'] {
+  width: var(--scale-56);
+  min-width: 0;
+  padding: var(--inset-sm);
+}
+
+.button[data-icon='only'][data-size='small'] {
+  width: var(--scale-40);
+  padding: var(--inset-xs);
+}
+
+/* ---------- states ---------- */
+
+.button:disabled,
+.button[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.button:focus-visible,
+.button[data-force-state='focus'] {
+  outline: var(--focus-ring-width) solid var(--_ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (--hover) {
+  .button:not(:disabled, [aria-disabled='true']):hover {
+    color: var(--_label-active);
+  }
+
+  .button:not(:disabled, [aria-disabled='true']):hover::before {
+    opacity: 1;
+  }
+}
+
+.button[data-force-state='hover'] {
+  color: var(--_label-active);
+}
+
+.button[data-force-state='hover']::before {
+  opacity: 1;
+}
+
+.button:not(:disabled, [aria-disabled='true']):active,
+.button[data-force-state='pressed'] {
+  color: var(--_label-active);
+}
+
+.button:not(:disabled, [aria-disabled='true']):active::before,
+.button[data-force-state='pressed']::before {
+  background: var(--_bg-pressed);
+  opacity: 1;
+}
+
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.button[aria-busy='true'] .content {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin: auto;
+  fill: none;
+  stroke: currentcolor;
+  animation: spin var(--duration-slower) var(--ease-linear) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- motion (transform and opacity only) ---------- */
+
+@media (--motion-ok) {
+  .button {
+    transition: transform var(--duration-fast) var(--ease-overshoot);
+  }
+
+  .button::before {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .icon {
+    transition: transform var(--duration-base) var(--ease-overshoot);
+  }
+
+  .button:not(:disabled, [aria-disabled='true']):active {
+    transform: scale(var(--motion-scale-press));
+    transition-duration: var(--duration-instant);
+  }
+}
+
+@media (--hover) and (--motion-ok) {
+  .button:not(:disabled, [aria-disabled='true']):hover .icon {
+    transform: translateX(var(--gap-xs));
+  }
+}

@@ -9,7 +9,7 @@
 .header {
   display: grid;
   gap: var(--gap-lg);
-  padding: var(--gap-xxl) var(--layout-grid-margin);
+  padding: var(--gap-xxl) var(--layout-margin-min);
   background: var(--background-background-secondary);
   color: var(--titles-titles-inverted);
 }
@@ -33,7 +33,7 @@
 .body {
   display: grid;
   gap: var(--gap-xl);
-  padding: var(--gap-xxl) var(--layout-grid-margin);
+  padding: var(--gap-xxl) var(--layout-margin-min);
 }
 
 @media (--desktop) {

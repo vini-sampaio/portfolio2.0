@@ -1,0 +1,49 @@
+.surface {
+  display: grid;
+  gap: var(--gap-md);
+  padding: var(--inset-lg);
+  border-radius: var(--radius-md);
+  background: var(--background-background-primary);
+  color: var(--body-body-primary);
+}
+
+.surface[data-surface='white'] {
+  border: var(--scale-2) solid var(--colors-neutral-1400);
+}
+
+.surface[data-surface='blue'] {
+  background: var(--background-background-secondary);
+  color: var(--body-body-inverted);
+}
+
+.surface[data-surface='black'] {
+  background: var(--background-background-tertiary);
+  color: var(--body-body-inverted);
+}
+
+.surfaceTitle {
+  composes: type-label from global;
+}
+
+.gridScroll {
+  overflow-x: auto;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: var(--gap-lg) var(--gap-md);
+}
+
+.head {
+  composes: type-label-s from global;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cell {
+  vertical-align: middle;
+}
+
+.note {
+  composes: type-body-s from global;
+}

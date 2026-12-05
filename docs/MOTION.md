@@ -17,6 +17,7 @@
 | Ease | standard, out, in, overshoot `cubic-bezier(0.34, 1.56, 0.64, 1)` | CSS `var(--ease-*)`, JS `motion.ease.*` |
 | Spring | snappy (UI state), playful (hover and pops, visible overshoot), gentle (large moves, reveals), land (things thrown into place) | `transitions.*` from `@/motion` |
 | Stagger | tight 0.04s, base 0.08s, loose 0.14s | `stagger('base')` variants |
+| Scale | press 0.96, hover 1.04 | `--motion-scale-*`, `motion.scale.*`, `pop` preset |
 | Reveal | distance 32px, amount 0.2 | `reveal` variants with `inView` |
 | Smooth scroll | Lenis lerp 0.12 | MotionProvider |
 
@@ -36,6 +37,12 @@ import { reveal, stagger, inView, pop } from '@/motion';
 ```
 
 Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(current, target, factor, delta)` for frame-rate independent smoothing.
+
+## Component micro-interactions
+
+| Component | Interaction |
+|---|---|
+| Button | Hover fill fades in (`--duration-fast`). Press scales to `--motion-scale-press` and returns with `--ease-overshoot`. Trailing icon nudges `--gap-xs` forward on hover with overshoot. Loading spinner rotates once per `--duration-slower`. |
 
 ## Reduced motion
 

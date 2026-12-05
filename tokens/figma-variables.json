@@ -26,7 +26,7 @@
         "colors/neutral/1300": ["C", "#dddddd"],
         "colors/neutral/1400": ["C", "#eeeeee"],
         "colors/neutral/1500": ["C", "#ffffff"],
-        "scale/0": ["F", 0], "scale/2": ["F", 2], "scale/4": ["F", 4], "scale/8": ["F", 8], "scale/12": ["F", 12],
+        "scale/0": ["F", 0], "scale/1": ["F", 1], "scale/2": ["F", 2], "scale/4": ["F", 4], "scale/8": ["F", 8], "scale/12": ["F", 12],
         "scale/16": ["F", 16], "scale/24": ["F", 24], "scale/32": ["F", 32], "scale/40": ["F", 40], "scale/48": ["F", 48],
         "scale/56": ["F", 56], "scale/64": ["F", 64], "scale/72": ["F", 72], "scale/80": ["F", 80], "scale/88": ["F", 88],
         "scale/96": ["F", 96], "scale/104": ["F", 104], "scale/112": ["F", 112], "scale/120": ["F", 120], "scale/128": ["F", 128],

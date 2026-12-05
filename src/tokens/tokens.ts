@@ -10,7 +10,7 @@ export const zIndex = {"base":0,"raised":1,"decoration":2,"menu":100,"overlay":2
 
 export const opacity = {"disabled":0.45} as const;
 
-export const icon = {"style":"outlined","weight":300,"grade":-25,"opticalSize":24,"fill":0,"size":24} as const;
+export const icon = {"style":"outlined","weight":300,"grade":-25,"opticalSize":24,"fill":0,"size":24,"sizeSmall":16} as const;
 
 /** Motion values for JS. Durations, delays and stagger are in seconds (Motion's unit). */
 export const motion = {
@@ -480,6 +480,13 @@ export const dimensionTokens = [
     "cssVar": "--scale-0",
     "collection": "Primitives",
     "desktop": 0,
+    "alias": null
+  },
+  {
+    "name": "scale/1",
+    "cssVar": "--scale-1",
+    "collection": "Primitives",
+    "desktop": 1,
     "alias": null
   },
   {

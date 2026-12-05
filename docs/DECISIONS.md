@@ -2,6 +2,16 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (unlinked Figma values)
+
+| Topic | Decision |
+|---|---|
+| Unlinked values | All linked in Figma to the nearest existing variable (table in DESIGN-TOKENS.md). |
+| 1px borders | New primitive `scale/1` instead of rounding to 2px, which would double the secondary button border. |
+| Button spinner | 20px became `scale/24` on default buttons, so spinner size = icon size (24 default, 16 small). |
+| Focus ring | 2px ring, 4px outside the element (`--focus-ring-offset` corrected from 2 to 4 to match Figma). |
+| About headline | Not linked yet; handled in the About phase. |
+
 ## 2026-12-05 (kickoff and Phase 0)
 
 | Topic | Decision |

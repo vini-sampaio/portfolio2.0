@@ -165,6 +165,7 @@ codeCss.push(['--fluid', `min(1px, calc((100vw - 2 * var(--layout-margin-min)) /
 for (const [k, val] of Object.entries(strip(code['z-index']))) codeCss.push([`--z-index-${k}`, String(val)]);
 for (const [k, val] of Object.entries(strip(code.opacity))) codeCss.push([`--opacity-${k}`, String(val)]);
 codeCss.push(['--icon-size', refCss(code.icon.size)]);
+codeCss.push(['--icon-size-small', refCss(code.icon['size-small'])]);
 for (const [k, val] of Object.entries(strip(code.focus))) codeCss.push([`--focus-${k}`, refCss(val)]);
 const motion = code.motion;
 for (const [k, val] of Object.entries(strip(motion.duration))) codeCss.push([`--duration-${k}`, `${val}ms`]);

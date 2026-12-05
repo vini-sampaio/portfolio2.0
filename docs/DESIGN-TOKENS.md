@@ -75,16 +75,41 @@ Aliases stay aliases: `--titles-titles-secondary: var(--colors-primary-primary)`
 - `Accent/accent-orange (Option B proposal)`: a proposal, left out until decided (`exclude` in code-tokens.json).
 - Effect styles: Figma has none, so there are no shadow tokens yet.
 
-## Values in Figma not bound to a variable
+## Values linked in Figma (2026-12-05)
 
-Bind these in Figma, or confirm the token to use. Until then components use the token in the right column.
+Every unlinked design value on the Components page and in the page frames was linked to the nearest existing variable. Rule: round to the nearest value on the scale (ties round down), then use a semantic variable if one has that value in both modes, otherwise the `scale/*` primitive.
 
-| Where | Figma value | Token used |
+| Where | Was | Now |
 |---|---|---|
-| My work: gap between title and grid | 79px | `--scale-80` |
-| My work: grid gap | 16px | `--gap-md` |
-| card-work: image padding | 40px | `--scale-40` |
-| card-work: image radius | 24px | `--radius-lg` |
-| card-work: outer radius | bound to `scale/32` | `--radius-xl` |
-| Button: min width | 164px | (to confirm in Phase 2) |
-| Menu: width | 480px | (to confirm in Phase 2) |
+| Button focus ring | stroke 2, radius 38 | `scale/2`, `scale/40` (ring sits 4px outside the button: `--focus-ring-offset`) |
+| Secondary button border | 1px | `scale/1` (new primitive: rounding to 2 would double every border) |
+| Button min width | 164 | `scale/160` |
+| Button spinner (default size) | 20 | `scale/24`, same as the icon (small stays `scale/16`) |
+| card-work image padding and gap | 40 | `scale/40` |
+| card-work image radius | 24 | `radius/lg` |
+| card-work text gap | 10 | `gap/sm` |
+| Radii linked to `scale/*` (card-work outer radius and others) | `scale/32` etc. | the `radius/*` with the same value |
+| Menu height limit | 50 | `scale/48` |
+| Menu gap, cards container gap | 32 | `scale/32` |
+| Menu name text | no text style | `Typography/Label`, color `Titles/titles-inverted` |
+| My work title to grid gap | 79 | `scale/80` |
+| My work grid gap (homepage) | 16 | `gap/md` |
+| Footer contact links gap, menu containers | 10 | `gap/sm` |
+| work-content-blocks-card max width | 600 | `scale/600` |
+| Work-Hero metadata gap | 8 | `gap/sm` |
+| Mobile-home section padding | 64 | `scale/64` |
+| Eye artwork (white, iris, pupil) | #fff, #000 | `Button/Artwork/light`, `Button/Artwork/dark` |
+| Card pupils | #1a00ff | `Surface/surface-secondary` (#0000ff) |
+| Chevron icon | #1f1f1f | `Titles/titles-primary` |
+| Homepage curves | white stroke | `Stroke/stroke-primary` |
+| About pupils, About card copies, About content block frame | various | `Button/Artwork/dark`, `inset/*`, `gap/sm`, `radius/xs`, `Surface/surface-primary` |
+
+### Left as is, on purpose
+
+| What | Why |
+|---|---|
+| Disabled opacity 0.45 | Figma has no opacity variables; code token `--opacity-disabled`. |
+| Illustration geometry (scalable badge arrow stroke 7, curve strokes 100 and 42) | Artwork, exported as SVG. Colors are linked. |
+| About expressive headline (260px and 70.5px, line height 80%) and Mobile-about statement | No text style comes close. Handled in the About phase, probably as a new Display XXL style. |
+| Loading label opacity 0 | A state, not a design value. |
+| Component set frames (purple dashed border, radius 5, padding 20) | Figma's component set chrome, not part of any component. |

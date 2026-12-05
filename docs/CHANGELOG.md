@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+### Figma: unlinked values
+- Linked every unlinked spacing, size, radius, stroke and color value in Figma to the nearest existing variable (547 layers). New primitive `scale/1`.
+- Code: `--scale-1`, `--icon-size-small`, focus ring offset 4px. Re-exported Primitives.
+
 ### Phase 1: setup
 - Next.js 16 (App Router), React 19, TypeScript, CSS Modules. Motion 15, Lenis 1.3.
 - Token pipeline: Figma variables exported to `tokens/figma-variables.json`, code-only tokens in `tokens/code-tokens.json`, generator `npm run tokens` (CSS variables with Desktop and Mobile modes, fluid display type, custom media breakpoints, type classes, typed TS).

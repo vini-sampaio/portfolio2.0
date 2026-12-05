@@ -20,6 +20,7 @@
   --colors-neutral-1400: #eeeeee;
   --colors-neutral-1500: #ffffff;
   --scale-0: 0px;
+  --scale-1: 1px;
   --scale-2: 2px;
   --scale-4: 4px;
   --scale-8: 8px;
@@ -301,8 +302,9 @@
   --z-index-skip-link: 300;
   --opacity-disabled: 0.45;
   --icon-size: var(--scale-24);
+  --icon-size-small: var(--scale-16);
   --focus-ring-width: var(--scale-2);
-  --focus-ring-offset: var(--scale-2);
+  --focus-ring-offset: var(--scale-4);
   --duration-instant: 100ms;
   --duration-fast: 200ms;
   --duration-base: 350ms;

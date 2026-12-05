@@ -34,7 +34,7 @@
   list-style: none;
 }
 
-.dots {
+.cards .dots {
   display: none;
 }
 
@@ -61,20 +61,8 @@
     scroll-snap-align: start;
   }
 
-  .dots {
+  .cards .dots {
     display: flex;
-    align-items: center;
-    gap: var(--gap-sm);
-  }
-
-  .dot {
-    width: var(--scale-8);
-    height: var(--scale-8);
-    background: var(--surface-surface-secondary);
-  }
-
-  .dot[data-active] {
-    width: var(--scale-32);
   }
 }
 

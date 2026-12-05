@@ -1,0 +1,21 @@
+/* Carousel dots (Figma navigation): 8px dots, gap/sm, the active one scale/32 wide. */
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.dot {
+  width: var(--scale-8);
+  height: var(--scale-8);
+  background: var(--surface-surface-secondary);
+}
+
+.dots[data-tone='white'] .dot {
+  background: var(--surface-surface-primary);
+}
+
+.dot[data-active] {
+  width: var(--scale-32);
+}

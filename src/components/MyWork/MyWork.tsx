@@ -1,10 +1,8 @@
 'use client';
 
-import { motion } from 'motion/react';
-import { Children, type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { transitions } from '@/motion/presets';
+import { Children, type ReactNode, useId, useRef } from 'react';
 import { breakpoints } from '@/tokens/tokens';
-import { px } from '@/tokens/lookup';
+import { CarouselDots, useActiveSlide } from '../CarouselDots';
 import styles from './MyWork.module.css';
 
 /** next/image sizes for a CardWork inside MyWork: one column on mobile, a third of the content column on desktop. */
@@ -26,23 +24,8 @@ export type MyWorkProps = {
 export function MyWork({ title, children, className }: MyWorkProps) {
   const titleId = useId();
   const track = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
   const items = Children.toArray(children);
-
-  useEffect(() => {
-    const list = track.current;
-    if (!list) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
-        }
-      },
-      { root: list, threshold: 0.6 },
-    );
-    for (const slide of list.children) observer.observe(slide);
-    return () => observer.disconnect();
-  }, [items.length]);
+  const active = useActiveSlide(track, items.length);
 
   return (
     <section className={className ? `${styles.section} ${className}` : styles.section} aria-labelledby={titleId}>
@@ -57,18 +40,7 @@ export function MyWork({ title, children, className }: MyWorkProps) {
             </li>
           ))}
         </ul>
-        <div className={styles.dots} aria-hidden="true" data-dots>
-          {items.map((_, i) => (
-            <motion.span
-              key={i}
-              layout
-              className={styles.dot}
-              data-active={i === active || undefined}
-              style={{ borderRadius: px('radius/lg') }}
-              transition={transitions.snappy}
-            />
-          ))}
-        </div>
+        <CarouselDots className={styles.dots} count={items.length} active={active} />
       </div>
     </section>
   );

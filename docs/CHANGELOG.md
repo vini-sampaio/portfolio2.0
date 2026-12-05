@@ -2,6 +2,15 @@
 
 ## 2026-12-05
 
+### Phase 3: home hero
+- `HomeHero` (`src/sections/home/`): proximity headline with the scalable badge and the eyes in slots between the words, desktop and mobile line breaks, sets `--menu-start`.
+- `ProximityText` and `Letters` with a shared proximity controller; `motion.proximity` tokens.
+- `HomeCurves`: the signature curves from Figma on a blue stage, placed with `--frame-unit`.
+- Tokens: `composition` group in code-tokens.json (generator emits shared and mobile values), `--frame-unit`, `layout.frame-desktop` and `frame-mobile`.
+- Figma: hero layers aligned to tokens (menu 224, headline 288 and centred, hero 968; mobile headline frame 240, hero 552).
+- Scripts: `figma:crop`; `figma:compare --keep-menu yes`.
+- Tests: h1 and hidden copies, Figma framing at both sizes, graphics in place, proximity on hover and release, menu from the hero to stuck and compact; console checks on the homepage.
+
 ### Phase 2, batch 4: work detail sections
 - `WorkHero`, `WorkIntroSection`, `WorkContentBlocks` with `WorkContentBlocksCard`, `MyWork` (grid on desktop, swipe row with dots on mobile).
 - `workDetail` copy in `src/content/work/index.ts` (details label, Other Projects, card CTA as FPO).

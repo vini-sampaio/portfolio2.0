@@ -44,6 +44,7 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 |---|---|
 | Menu | Rides up with the page until stuck (transform). Compact: name fades and lifts out (`--duration-base`), eye pops from `motion.scale.popFrom` with the overshoot ease, the pill resizes with a Motion layout animation (`gentle` spring). |
 | MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
+| ProximityText (home hero headline) | Letters near the pointer grow heavier and wider (`wght` to `motion.proximity.weightMax`, `wdth` to `widthMax`), scale to `scaleMax` and tighten by `tracking` em; linear falloff to `radius` em of the text size; `follow` smoothing per frame. One controller, reads then writes, stops when settled; releases on touch end and when the pointer leaves the window. Reduced motion: no easing. |
 | HomeEye | Pupils follow the pointer (`motion.eye`, `damp`), irises shrink 30% after 1.5s idle (`--duration-slower`), grow back in `--duration-base`. |
 | Copy email | Label and icon swap to Copied and a check for `--duration-hold`. |
 | HeroScalableIcon | On hover each bracket turns a quarter about its own pivot (`--duration-slow`, `--ease-overshoot`) and lands on the Figma hover state. Reduced motion: jumps. |
@@ -66,7 +67,7 @@ Lenis drives scrolling, so `window.scrollTo` is overridden by Lenis. Use `useLen
 
 | Where | What animates | Why it's OK |
 |---|---|---|
-| Hero headline proximity effect | font weight, width (`wght`, `wdth`), letter spacing | It is the effect. Reads and writes are batched once per frame, and the loop stops when settled. |
+| Hero headline proximity effect | font weight, width (`wght`, `wdth`), letter spacing | It is the effect. Reads and writes are batched once per frame, and the loop stops when settled. Lines are laid out so a growing line overflows evenly and never re-centres the others. |
 
 The Menu resize uses a transform-based layout animation, not width.
 

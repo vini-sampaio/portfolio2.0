@@ -180,3 +180,18 @@ Designed at page width. Each has a demo on `/components` (fitted to the column) 
 - Desktop: three equal columns, gap `gap/md`, cards 480 tall.
 - Mobile: a scroll-snap row, one card per view; dots below (`Surface/surface-secondary`, active dot a `scale/32` pill, Motion animates the change). The dots are decorative; the list is named by the title, and tabbing to a card scrolls it into view.
 - Compared with Figma: 1920x1112 exact (first card forced to hover, as in Figma). Mobile 390x768 vs 816: the Figma mobile card has a longer description.
+
+## ProximityText, Letters
+
+Not a Figma component: the variable-font proximity effect from the hero title annotation, reusable for any title (the skills section title is next).
+
+```tsx
+<h1>
+  <span className="visually-hidden">{copy.headline}</span>
+  <ProximityText className={styles.lines}><Letters text="Designer who ships" /></ProximityText>
+</h1>
+```
+
+- `Letters` splits text into letter spans (`[data-letter]`), spaces stay text. `ProximityText` is `aria-hidden` and registers its letters with one shared controller (`proximityController.ts`).
+- Resting weight, width and letter spacing are read from the text's own CSS; targets and falloff from `motion.proximity`.
+- Anything else inside (slots with graphics) is left alone.

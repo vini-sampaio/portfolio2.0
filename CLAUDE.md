@@ -36,6 +36,7 @@ Next.js specifics for the installed version: read `AGENTS.md` and `node_modules/
 ## Naming
 
 - Components: one folder per Figma component, Figma name in PascalCase: `card-work` → `CardWork`, `_home_eye` → `HomeEye`, `Work-Hero` → `WorkHero`. A leading `_` in Figma means internal; it lives inside its parent's folder unless reused.
+- Page sections that are Figma frames, not components (homepage hero, skills): `src/sections/<page>/<Section>/`. They compose components; hand-placed Figma layers become `composition` tokens (`--<section>-*`).
 - Props mirror Figma variant properties (all lowercase in Figma): `variant`, `surface`, `size`, `icon`, `label`.
   - `device` variants are breakpoints, not props.
   - `state` hover, pressed and focus are CSS states, not props. Only `disabled` and `loading` are props.
@@ -100,4 +101,4 @@ Update the relevant doc whenever something changes, in the same commit:
 
 ## Scripts
 
-`npm run dev` · `tokens` · `icons` / `icon:add -- <name>` · `fpo` · `lint` · `typecheck` · `test` · `figma:compare -- --figma tests/figma-refs/<name>.png --url / --selector "<css>"` · `check`
+`npm run dev` · `tokens` · `icons` / `icon:add -- <name>` · `fpo` · `lint` · `typecheck` · `test` · `figma:compare -- --figma tests/figma-refs/<name>.png --url / --selector "<css>"` (`--keep-menu yes` when the frame includes the menu) · `figma:crop` (cut a section out of a full-page Figma screenshot) · `check`

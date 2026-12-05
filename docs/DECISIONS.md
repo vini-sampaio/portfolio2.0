@@ -2,6 +2,21 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 3: home hero)
+
+| Topic | Decision |
+|---|---|
+| Hero height | Figma frame is 970 (the annotation said 1050). Figma wins; layers aligned to tokens in Figma: menu 225 to 224 (`scale/224`), headline 16 below the menu (`gap/md`) and 200 above the section end (`scale/200`), so the hero is 968. Mobile headline frame 243 to 240 (`scale/240`, its five lines), hero 552. |
+| Headline centring | The Figma headline sat 4px left of the page centre (hand placement); centred in Figma. |
+| Menu stick | 32px from the top (Figma frames), not the annotation's 40. Unchanged from Phase 2. |
+| Headline lines | Desktop and mobile break differently in Figma (4 and 5 lines, the mobile copy has no left eye), so both are rendered and one is shown per breakpoint; a single screen-reader copy of the sentence. Trailing spaces from Figma are kept (they shift two lines by half a space, as in Figma). |
+| Slots | Badge and eyes sit in em-sized slots replacing Figma's runs of spaces, measured from Figma at 1920 and 390 (`composition.hero` tokens). Word positions match Figma within 1px, except line 1 (about 3px narrower: letters are separate boxes for the effect, so kerning between them is lost). |
+| Proximity numbers | The annotation was written for a 77.69px title with -2px spacing. Figma's title is Display XL (120px, -4px). The radius scales with the text (1.416 em); the tightening is a delta in em (-0.0772em), applied to each title's own resting spacing; weight and width targets 700 and 125 as annotated. Tokens in `motion.proximity`. |
+| Eye idle | The annotation says 80%; the iris shrinks 30% (to 70%) as decided at kickoff. |
+| Curves | Exported from Figma, clipped to the page frame, drawn behind the content on a blue stage shared with the next section. Placed in Figma page pixels times `--frame-unit` (100vw / 1920, or / 390 on mobile), so they keep their place relative to the page edges; at 1024 the right curve just touches the end of "catching". In Figma they are above the sections; in code they are behind, so they never cover text at narrower widths. |
+| Hero scaling | The annotation's design-pixel unit is the existing `--fluid`: Display XL scales below 1424px wide and everything in the headline is in em, so the composition scales with it. |
+| Live menu in comparisons | Figma shows Lab in the menu; the live menu hides it until the Lab page exists. |
+
 ## 2026-12-05 (Phase 2, batch 4: work detail sections)
 
 | Topic | Decision |

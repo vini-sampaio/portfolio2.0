@@ -8,9 +8,11 @@ Status: `todo` · `building` · `review` · `done`
 
 Figma: Desktop-home `74:1202`, Mobile-home `133:263`
 
+Sections live in `src/sections/home/`. The hero and skills share the blue stage (`src/app/page.module.css`) and the signature curves (`HomeCurves`), which cross the section edges as in Figma. Section comparisons crop the full Figma page (`npm run figma:crop`) so the curves are included.
+
 | Section | Figma (desktop / mobile) | Desktop | Mobile |
 |---|---|---|---|
-| Hero (proximity headline, eyes, scalable badge, curves; sets `--menu-start`) | 74:1203 / 133:264 | todo | todo |
+| Hero (proximity headline, eyes, scalable badge, curves; sets `--menu-start`) | 74:1203 / 133:264 | review | review |
 | Skills, "The cards in my hand" (card throw) | 74:1226 / 133:265 + 133:266 | todo | todo |
 | My work (staggered reveal) | 74:1248 / 133:267 | todo | todo |
 | Footer (component in the layout) | 202:9625 / 202:9805 | done | done |

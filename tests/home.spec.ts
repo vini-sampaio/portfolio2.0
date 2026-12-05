@@ -192,15 +192,3 @@ test('desktop: a tilted card keeps its size', async ({ page }, info) => {
   const scale = await tilt.evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return Math.hypot(m.m11, m.m12, m.m13); });
   expect(scale).toBeCloseTo(1, 2);
 });
-
-test('the My Work title reacts to the pointer and keeps its accessible name', async ({ page }, info) => {
-  await page.goto('/');
-  const title = page.locator('#work h2');
-  await expect(title).toHaveAccessibleName('My Work');
-  test.skip(isMobile(info.project.name), 'pointer hover');
-  const letter = title.locator('[data-letter]').first();
-  await letter.scrollIntoViewIfNeeded();
-  const b = (await letter.boundingBox())!;
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
-  await expect.poll(() => letter.evaluate((e) => getComputedStyle(e).fontVariationSettings)).toMatch(/"wght" (5|6|7)\d\d/);
-});

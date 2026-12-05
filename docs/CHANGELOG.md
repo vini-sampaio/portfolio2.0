@@ -2,9 +2,6 @@
 
 ## 2026-12-05
 
-### Phase 3: My Work title proximity (review)
-- The "My Work" title reacts to the pointer like the hero headline.
-
 ### Phase 3: skills cards closer, tilt (review)
 - Desktop cards moved toward the centre without overlapping (composition tokens updated).
 - Cards tilt toward the mouse (`TiltCard`, `motion.tilt` tokens).

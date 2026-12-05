@@ -177,3 +177,18 @@ test.describe('Home skills cards', () => {
     await expect(page.locator('[data-section="skills"] [data-letter]')).toHaveCount(0);
   });
 });
+
+test('desktop: a tilted card keeps its size', async ({ page }, info) => {
+  test.skip(isMobile(info.project.name), 'pointer hover');
+  await page.goto('/');
+  const list = page.locator('[data-section="skills"] ul');
+  await list.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1600);
+  const tilt = list.locator('li').nth(2).locator('> div > div');
+  const box = (await tilt.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.2, { steps: 5 });
+  await page.waitForTimeout(600);
+  // no scale in the transform: the X axis keeps unit length apart from the tilt
+  const scale = await tilt.evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return Math.hypot(m.m11, m.m12, m.m13); });
+  expect(scale).toBeCloseTo(1, 2);
+});

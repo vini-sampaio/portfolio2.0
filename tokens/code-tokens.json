@@ -146,7 +146,7 @@
       "follow": 0.2
     },
     "tilt": {
-      "$comment": "Card tilt under the pointer (home skill cards): the card leans toward the pointer up to max degrees on each axis, seen through perspective px, and lifts to scale.hover. Springs: snappy to follow, playful to settle back.",
+      "$comment": "Card tilt under the pointer (home skill cards): the card leans toward the pointer up to max degrees on each axis, seen through perspective px, without changing size. Spring: snappy.",
       "max": 12,
       "perspective": 900
     },

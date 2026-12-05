@@ -16,10 +16,12 @@
   },
 
   "layout": {
-    "$comment": "content-max is derived from the Figma Desktop grid (12 x 80 + 11 x 32). margin-min is the smallest desktop side margin; grid-margin grows from it to 304px at 1920.",
+    "$comment": "content-max is derived from the Figma Desktop grid (12 x 80 + 11 x 32). margin-min is the smallest desktop side margin; grid-margin grows from it to 304px at 1920. frame-desktop and frame-mobile are the Figma page frame widths, for decoration that scales with the page (--frame-unit: one Figma pixel).",
     "content-max": "derived:grid",
     "margin-min": "{layout/grid-gutter-extra}",
-    "fluid-reference": 1312
+    "fluid-reference": 1312,
+    "frame-desktop": 1920,
+    "frame-mobile": 390
   },
 
   "z-index": {
@@ -51,6 +53,26 @@
   "focus": {
     "ring-width": "{scale/2}",
     "ring-offset": "{scale/4}"
+  },
+
+  "composition": {
+    "$comment": "Layers that Figma places by hand (no auto layout), measured in the Figma frames at 1920 (desktop) and 390 (mobile). Sizes inside text are em of that text, so they scale with it. Emitted as --<group>-<name>.",
+    "hero": {
+      "$comment": "Home hero. menu-start, menu-gap and bottom frame the headline (Figma: menu at 224, headline 16 below it, 200 to the section end; mobile auto layout). The badge and eyes sit in slots inside the headline lines: slot = the gap between the words, inset = from the slot start, top = from the line top. eye-lead hangs left of the word eye (desktop only).",
+      "menu-start": { "desktop": "{scale/224}", "mobile": "{scale/96}" },
+      "menu-gap": { "desktop": "{gap/md}", "mobile": "{gap/xl}" },
+      "bottom": { "desktop": "{scale/200}", "mobile": "{scale/136}" },
+      "badge-slot": { "desktop": "1.4042em", "mobile": "1.1542em" },
+      "badge-inset": { "desktop": "0.2183em", "mobile": "0.1563em" },
+      "badge-top": { "desktop": "0.1167em", "mobile": "0.1458em" },
+      "badge-size": { "desktop": "0.9833em", "mobile": "0.8333em" },
+      "eye-slot": { "desktop": "2.005em", "mobile": "1.3458em" },
+      "eye-inset": { "desktop": "0.1733em", "mobile": "0.1479em" },
+      "eye-top": { "desktop": "0.2083em", "mobile": "0.2917em" },
+      "eye-width": { "desktop": "1.5833em", "mobile": "1.1em" },
+      "eye-lead-gap": "0.1217em",
+      "eye-lead-top": "0.175em"
+    }
   },
 
   "motion": {
@@ -93,6 +115,15 @@
       "return": 0.06,
       "idle-delay": 1500,
       "iris-idle-scale": 0.7
+    },
+    "proximity": {
+      "$comment": "Variable-font proximity headline (Figma annotation on the home hero title). radius is in em of the text size (the annotation's 110px at 77.69px). At full proximity a letter reaches weight-max and width-max (wght and wdth axes), scale-max, and its letter spacing tightens by tracking em from its resting value. follow: share of the remaining distance covered per 60fps frame.",
+      "radius": 1.416,
+      "weight-max": 700,
+      "width-max": 125,
+      "scale-max": 1.06,
+      "tracking": -0.0772,
+      "follow": 0.2
     },
     "stagger": {
       "$comment": "Seconds between children.",

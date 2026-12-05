@@ -294,6 +294,7 @@
   --layout-content-max: 1312px;
   --layout-margin-min: var(--layout-grid-gutter-extra);
   --fluid: min(1px, calc((100vw - 2 * var(--layout-margin-min)) / 1312));
+  --frame-unit: calc(100vw / 1920);
   --z-index-below: -1;
   --z-index-base: 0;
   --z-index-raised: 1;
@@ -325,6 +326,21 @@
   --motion-scale-pop-from: 0.2;
   --eye-iris-idle-scale: 0.7;
   --reveal-distance: var(--scale-32);
+
+  /* Composition (hand-placed Figma layers) */
+  --hero-menu-start: var(--scale-224);
+  --hero-menu-gap: var(--gap-md);
+  --hero-bottom: var(--scale-200);
+  --hero-badge-slot: 1.4042em;
+  --hero-badge-inset: 0.2183em;
+  --hero-badge-top: 0.1167em;
+  --hero-badge-size: 0.9833em;
+  --hero-eye-slot: 2.005em;
+  --hero-eye-inset: 0.1733em;
+  --hero-eye-top: 0.2083em;
+  --hero-eye-width: 1.5833em;
+  --hero-eye-lead-gap: 0.1217em;
+  --hero-eye-lead-top: 0.175em;
 }
 
 /* Mobile mode */
@@ -356,5 +372,17 @@
     --h4-line-height: var(--scale-32);
     --body-s-font-size: var(--scale-12);
     --body-s-line-height: var(--scale-16);
+    --frame-unit: calc(100vw / 390);
+    --hero-menu-start: var(--scale-96);
+    --hero-menu-gap: var(--gap-xl);
+    --hero-bottom: var(--scale-136);
+    --hero-badge-slot: 1.1542em;
+    --hero-badge-inset: 0.1563em;
+    --hero-badge-top: 0.1458em;
+    --hero-badge-size: 0.8333em;
+    --hero-eye-slot: 1.3458em;
+    --hero-eye-inset: 0.1479em;
+    --hero-eye-top: 0.2917em;
+    --hero-eye-width: 1.1em;
   }
 }

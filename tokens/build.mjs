@@ -163,6 +163,9 @@ for (const [k, val] of Object.entries(strip(code.font))) codeCss.push([`--font-$
 codeCss.push(['--layout-content-max', `${contentMax}px`]);
 codeCss.push(['--layout-margin-min', refCss(code.layout['margin-min'])]);
 codeCss.push(['--fluid', `min(1px, calc((100vw - 2 * var(--layout-margin-min)) / ${fluidRef}))`]);
+// One Figma page-frame pixel at the current viewport width (desktop frame; the Mobile block overrides it).
+codeCss.push(['--frame-unit', `calc(100vw / ${code.layout['frame-desktop']})`]);
+mobile.push(['--frame-unit', `calc(100vw / ${code.layout['frame-mobile']})`]);
 for (const [k, val] of Object.entries(strip(code['z-index']))) codeCss.push([`--z-index-${k}`, String(val)]);
 for (const [k, val] of Object.entries(strip(code.opacity))) codeCss.push([`--opacity-${k}`, String(val)]);
 codeCss.push(['--icon-size', refCss(code.icon.size)]);
@@ -175,6 +178,18 @@ for (const [k, val] of Object.entries(strip(motion.stagger))) codeCss.push([`--s
 for (const [k, val] of Object.entries(strip(motion.scale))) codeCss.push([`--motion-scale-${k}`, String(val)]);
 codeCss.push(['--eye-iris-idle-scale', String(motion.eye['iris-idle-scale'])]);
 codeCss.push(['--reveal-distance', refCss(motion.reveal.distance)]);
+
+// Composition: hand-placed Figma layers. A value is shared, or { desktop, mobile } (mobile goes in the Mobile block).
+codeCss.push([null, null, 'Composition (hand-placed Figma layers)']);
+for (const [group, values] of Object.entries(strip(code.composition ?? {}))) {
+  for (const [k, val] of Object.entries(strip(values))) {
+    const name = `--${group}-${k}`;
+    if (val && typeof val === 'object') {
+      codeCss.push([name, refCss(val.desktop)]);
+      if (val.mobile !== undefined && val.mobile !== val.desktop) mobile.push([name, refCss(val.mobile)]);
+    } else codeCss.push([name, refCss(val)]);
+  }
+}
 
 const bp = code.breakpoints.desktop;
 const fmt = (rows, indent) =>
@@ -278,6 +293,7 @@ export const motion = {
   stagger: ${JSON.stringify(strip(motion.stagger))},
   scale: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.scale)).map(([k, v]) => [camel(k), v])))},
   eye: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.eye)).map(([k, v]) => [camel(k), v])))},
+  proximity: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.proximity)).map(([k, v]) => [camel(k), v])))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

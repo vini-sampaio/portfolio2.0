@@ -20,6 +20,7 @@ export const motion = {
   stagger: {"tight":0.04,"base":0.08,"loose":0.14},
   scale: {"press":0.96,"hover":1.04,"popFrom":0.2},
   eye: {"travelX":0.19,"travelY":0.18,"fullTravel":1.4,"follow":0.18,"return":0.06,"idleDelay":1500,"irisIdleScale":0.7},
+  proximity: {"radius":1.416,"weightMax":700,"widthMax":125,"scaleMax":1.06,"tracking":-0.0772,"follow":0.2},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
 } as const;

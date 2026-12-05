@@ -30,6 +30,7 @@ npm run dev                       # http://localhost:3000
 | `npm run typecheck` | TypeScript |
 | `npm run test` | Playwright: tokens vs Figma at 1920 and 390, axe accessibility |
 | `npm run figma:compare -- --figma <png> --url <path> --selector <css>` | Figma vs build, side by side and overlay, in `comparisons/` |
+| `npm run figma:compare-set -- tests/figma-refs/<component>.json` | Every variant of a Figma component set vs its demo, with size check |
 | `npm run check` | typecheck + lint + test |
 
 `npm run test` and `figma:compare` use a dev server on port 3100 (tests start it automatically).

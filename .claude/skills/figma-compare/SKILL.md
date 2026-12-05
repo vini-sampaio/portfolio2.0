@@ -14,3 +14,9 @@ description: Compare a built component or section against its Figma frame and pr
 5. Open `comparisons/<name>.png` (side by side) and look at it. Use `comparisons/<name>.html` (overlay slider) for alignment.
 6. Fix real mismatches. Expected differences: live text rendering, animation start states (the script runs with reduced motion so things sit at their final position), FPO content.
 7. Show the user the side-by-side image, list any deliberate differences, and wait for review. Update the status in docs/PAGES.md or docs/COMPONENTS.md to `review`.
+
+## Component sets (many variants)
+
+1. `get_screenshot` of the component set with `maxDimension` = its width (1x), saved as `tests/figma-refs/<component>-set.png`.
+2. Write `tests/figma-refs/<component>.json`: one item per variant with its x, y, w, h inside the set (from `get_metadata`) and the demo selector (`[data-demo="..."]`).
+3. `npm run figma:compare-set -- tests/figma-refs/<component>.json`. It reports size mismatches and writes `comparisons/<component>-set.png` (variant, Figma crop, build crop).

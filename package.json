@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "figma:compare": "node scripts/figma-compare.mjs",
-    "check": "npm run typecheck && npm run lint && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "figma:compare-set": "node scripts/figma-compare-set.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.30",

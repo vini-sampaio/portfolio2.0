@@ -114,6 +114,15 @@
 }
 
 
+.tilt {
+  transform-style: preserve-3d;
+}
+
+/* the card under the pointer comes to the front so its tilt is never hidden by a neighbour */
+.slide:hover {
+  z-index: var(--z-index-raised);
+}
+
 .art {
   width: var(--scale-112);
   fill: var(--body-body-inverted);

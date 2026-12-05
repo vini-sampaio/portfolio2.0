@@ -1,6 +1,5 @@
 import { Button } from '@/components/Button';
 import { CardHomeSkills } from '@/components/CardHomeSkills';
-import { Letters, ProximityText } from '@/components/ProximityText';
 import { home } from '@/content/home';
 import { KettleArtwork } from './artwork';
 import styles from './HomeSkills.module.css';
@@ -13,27 +12,26 @@ const copy = home.skillsSection;
  * Desktop: the title's four words and the four skill cards placed on a table (composition tokens
  * --skills-*), then the statement and the About button. Mobile: title, a swipe row of cards,
  * the statement, a paragraph and a full-width button.
- * The title is an h2 read once; its visual copies (words, lines) react to the pointer and are hidden.
+ * The title is an h2 read once; its visual copies (words, lines) are hidden from assistive tech.
+ * Each card tilts toward the pointer (TiltCard).
  */
 export function HomeSkills() {
   return (
     <section className={styles.skills} data-section="skills" aria-labelledby="skills-title">
       <h2 id="skills-title" className={styles.title}>
         <span className="visually-hidden">{copy.title}</span>
-        <ProximityText className={styles.titleLines}>
+        <span className={styles.titleLines} aria-hidden="true">
           {copy.lines.map((line) => (
             <span key={line} className={styles.titleLine}>
-              <Letters text={line} />
+              {line}
             </span>
           ))}
-        </ProximityText>
+        </span>
       </h2>
       <div className={styles.table}>
         {copy.words.map((word, i) => (
-          <span key={word} className={styles.word} data-word={i + 1}>
-            <ProximityText>
-              <Letters text={word} />
-            </ProximityText>
+          <span key={word} className={styles.word} data-word={i + 1} aria-hidden="true">
+            {word}
           </span>
         ))}
         <SkillsCards label={copy.listLabel}>

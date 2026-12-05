@@ -294,6 +294,7 @@ export const motion = {
   scale: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.scale)).map(([k, v]) => [camel(k), v])))},
   eye: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.eye)).map(([k, v]) => [camel(k), v])))},
   proximity: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.proximity)).map(([k, v]) => [camel(k), v])))},
+  tilt: ${JSON.stringify(strip(motion.tilt))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

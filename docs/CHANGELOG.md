@@ -2,6 +2,12 @@
 
 ## 2026-12-05
 
+### Phase 3: skills cards closer, tilt (review)
+- Desktop cards moved toward the centre without overlapping (composition tokens updated).
+- Cards tilt toward the mouse (`TiltCard`, `motion.tilt` tokens).
+- Skills title words no longer react to the pointer.
+- Tests: no overlap, tilt and settle, no proximity letters in the section.
+
 ### Phase 3: skills dots removed (review)
 - The skills section no longer has navigation dots.
 

@@ -92,9 +92,9 @@ test.describe('Home skills', () => {
     await expect(list).toHaveAttribute('data-thrown', 'true');
     const section = (await page.locator('[data-section="skills"]').boundingBox())!;
     const card = (await list.locator('li > div').first().boundingBox())!;
-    // Visual Design: centre 120.6 right of the section centre, 282.6 from its top
-    expect(card.x + card.width / 2 - (section.x + section.width / 2)).toBeCloseTo(120.6, 0);
-    expect(card.y + card.height / 2 - section.y).toBeCloseTo(282.6, 0);
+    // Visual Design: centre 113 right of the section centre, 307.5 from its top (--skills-card-1-*)
+    expect(card.x + card.width / 2 - (section.x + section.width / 2)).toBeCloseTo(113, 0);
+    expect(card.y + card.height / 2 - section.y).toBeCloseTo(307.5, 0);
     expect((await page.locator('[data-section="skills"]').boundingBox())!.height).toBe(1667);
   });
 
@@ -122,5 +122,58 @@ test.describe('Home My work', () => {
     expect(Number(await items.first().evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
     await page.locator('#work ul').scrollIntoViewIfNeeded();
     await expect.poll(() => items.last().evaluate((e) => getComputedStyle(e).opacity), { timeout: 5000 }).toBe('1');
+  });
+});
+
+test.describe('Home skills cards', () => {
+  test('desktop: no two cards overlap', async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), 'desktop table');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const list = page.locator('[data-section="skills"] ul');
+    await list.scrollIntoViewIfNeeded();
+    await expect(list).toHaveAttribute('data-thrown', 'true');
+    // each card's corners on the page: the .throw transform applied to the card box, from its anchor
+    const quads = await list.locator('li').evaluateAll((items) =>
+      items.map((li) => {
+        const throwEl = li.firstElementChild as HTMLElement;
+        const card = throwEl.firstElementChild as HTMLElement;
+        const m = new DOMMatrix(getComputedStyle(throwEl).transform);
+        const anchor = li.getBoundingClientRect();
+        const w = card.offsetWidth, h = card.offsetHeight;
+        return [[0, 0], [w, 0], [w, h], [0, h]].map(([x, y]) => [anchor.left + m.a * x + m.c * y + m.e, anchor.top + m.b * x + m.d * y + m.f]);
+      }),
+    );
+    const axes = (p: number[][]) => p.map((q, i) => { const n = p[(i + 1) % p.length]; return [q[1] - n[1], n[0] - q[0]]; });
+    const overlap = (A: number[][], B: number[][]) =>
+      [...axes(A), ...axes(B)].every((ax) => {
+        const pa = A.map((p) => p[0] * ax[0] + p[1] * ax[1]);
+        const pb = B.map((p) => p[0] * ax[0] + p[1] * ax[1]);
+        return !(Math.max(...pa) < Math.min(...pb) || Math.max(...pb) < Math.min(...pa));
+      });
+    for (let i = 0; i < quads.length; i++) for (let j = i + 1; j < quads.length; j++) expect(overlap(quads[i], quads[j]), `cards ${i + 1} and ${j + 1}`).toBe(false);
+  });
+
+  test('desktop: a card tilts toward the pointer and settles back', async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), 'pointer hover');
+    await page.goto('/');
+    const list = page.locator('[data-section="skills"] ul');
+    await list.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1600);
+    const tilt = list.locator('li').nth(2).locator('> div > div'); // Design System: clear of the fixed menu
+    const box = (await tilt.boundingBox())!;
+    // rotation around Y shows in the matrix as m13 (the perspective alone keeps it a matrix3d at rest)
+    const rotationY = () => tilt.evaluate((e) => Math.abs(new DOMMatrix(getComputedStyle(e).transform).m13));
+    expect(await rotationY()).toBeLessThan(0.001);
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+    await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.2, { steps: 5 });
+    await expect.poll(rotationY).toBeGreaterThan(0.05);
+    await page.mouse.move(5, 5, { steps: 5 });
+    await expect.poll(rotationY, { timeout: 4000 }).toBeLessThan(0.005);
+  });
+
+  test('the title words have no pointer effect', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-section="skills"] [data-letter]')).toHaveCount(0);
   });
 });

@@ -3,6 +3,7 @@
 import { Children, type ReactNode, useEffect, useRef, useState } from 'react';
 import { motion } from '@/tokens/tokens';
 import styles from './HomeSkills.module.css';
+import { TiltCard } from './TiltCard';
 
 /**
  * The skill cards: a list that is a table of thrown cards on desktop and a swipe row on mobile.
@@ -36,7 +37,9 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
       <ul ref={track} className={styles.cards} aria-label={label} data-thrown={thrown || undefined} tabIndex={0}>
         {items.map((item, i) => (
           <li key={i} className={styles.slide}>
-            <div className={styles.throw}>{item}</div>
+            <div className={styles.throw}>
+              <TiltCard>{item}</TiltCard>
+            </div>
           </li>
         ))}
       </ul>

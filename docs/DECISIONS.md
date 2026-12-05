@@ -21,6 +21,9 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 | One list, two layouts | The same list is the desktop table and the mobile swipe row; the cards are server-rendered, only the throw trigger and the dots are client code. |
 | Mobile row keyboard | The cards aren't links, so the row itself is focusable (arrow keys scroll it); axe requires it. |
 | Mobile suits | Figma's mobile cards are two "Visual Design" hearts (placeholders); the build shows the four skills with their suits, as on desktop. |
+| Cards closer (review) | Each desktop card moved toward the centre of the four as far as it goes without touching another card (16px apart) or a title word: UX/UI 43px, Visual Design 26px, Design System 9px, Design Engineer 8px (the last two nearly touched already). Figma still has the original positions. A test checks no two cards overlap. |
+| Card tilt (review) | Each card leans toward the mouse, up to 12 degrees per axis with 900px perspective, and lifts to `scale.hover`; snappy spring to follow, playful to settle. Mouse only; reduced motion drops it. The hovered card comes to the front. Tokens `motion.tilt`. |
+| Title words (review) | The skills title words no longer react to the pointer (plain text, hidden from assistive tech; the h2 is read once). |
 | Dots removed (review) | The skills section has no navigation dots (they also showed on desktop by mistake). `CarouselDots` stays for My work. |
 | About copy | Statement and the mobile-only paragraph are Figma placeholders (FPO), including the "ears" typo. The button goes to /about (built in Phase 5). |
 | UX/UI artwork | Exported from Figma as SVG (kettle), white. |

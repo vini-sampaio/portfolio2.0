@@ -183,7 +183,7 @@ Designed at page width. Each has a demo on `/components` (fitted to the column) 
 
 ## ProximityText, Letters
 
-Not a Figma component: the variable-font proximity effect from the hero title annotation, reusable for any title (the skills section title is next).
+Not a Figma component: the variable-font proximity effect from the hero title annotation, reusable for any title (used by the home hero).
 
 ```tsx
 <h1>

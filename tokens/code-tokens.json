@@ -74,15 +74,15 @@
       "eye-lead-top": "0.175em"
     },
     "skills": {
-      "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
+      "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
       "table-height": "1059px",
       "statement-width": "{scale/776}",
       "bottom": { "desktop": "{scale/288}", "mobile": "{scale/120}" },
-      "card-1-x": "120.6px", "card-1-y": "282.6px", "card-1-rotate": "-15.49deg",
-      "card-2-x": "-281.3px", "card-2-y": "496.9px", "card-2-rotate": "30.41deg",
-      "card-3-x": "326.7px", "card-3-y": "615.9px", "card-3-rotate": "-10deg",
-      "card-4-x": "-7.1px", "card-4-y": "790.4px", "card-4-rotate": "11.86deg",
-      "stack-x": "39.7px", "stack-y": "546.5px",
+      "card-1-x": "113px", "card-1-y": "307.5px", "card-1-rotate": "-15.49deg",
+      "card-2-x": "-238.8px", "card-2-y": "503.5px", "card-2-rotate": "30.41deg",
+      "card-3-x": "318px", "card-3-y": "613.8px", "card-3-rotate": "-10deg",
+      "card-4-x": "-5.6px", "card-4-y": "782.5px", "card-4-rotate": "11.86deg",
+      "stack-x": "46.7px", "stack-y": "551.8px",
       "word-1-x": "-215px", "word-1-y": "251px",
       "word-2-x": "-63px", "word-2-y": "507px",
       "word-3-x": "-376px", "word-3-y": "733px",
@@ -144,6 +144,11 @@
       "scale-max": 1.06,
       "tracking": -0.0772,
       "follow": 0.2
+    },
+    "tilt": {
+      "$comment": "Card tilt under the pointer (home skill cards): the card leans toward the pointer up to max degrees on each axis, seen through perspective px, and lifts to scale.hover. Springs: snappy to follow, playful to settle back.",
+      "max": 12,
+      "perspective": 900
     },
     "stagger": {
       "$comment": "Seconds between children.",

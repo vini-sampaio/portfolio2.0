@@ -44,6 +44,7 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 |---|---|
 | Menu | Rides up with the page until stuck (transform). Compact: name fades and lifts out (`--duration-base`), eye pops from `motion.scale.popFrom` with the overshoot ease, the pill resizes with a Motion layout animation (`gentle` spring). |
 | MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
+| Home skills cards | Thrown from a stack at the table centre to their places when the table scrolls into view: transform transition `--duration-slower` `--ease-out`, top card first, `--stagger-loose` apart, once. Reduced motion: in place. |
 | ProximityText (home hero headline) | Letters near the pointer grow heavier and wider (`wght` to `motion.proximity.weightMax`, `wdth` to `widthMax`), scale to `scaleMax` and tighten by `tracking` em; linear falloff to `radius` em of the text size; `follow` smoothing per frame. One controller, reads then writes, stops when settled; releases on touch end and when the pointer leaves the window. Reduced motion: no easing. |
 | HomeEye | Pupils follow the pointer (`motion.eye`, `damp`), irises shrink 30% after 1.5s idle (`--duration-slower`), grow back in `--duration-base`. |
 | Copy email | Label and icon swap to Copied and a check for `--duration-hold`. |

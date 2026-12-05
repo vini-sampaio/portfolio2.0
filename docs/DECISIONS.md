@@ -2,6 +2,20 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 3: home skills)
+
+| Topic | Decision |
+|---|---|
+| Placement | Cards and title words keep their Figma places (composition tokens `--skills-*`: card centre and rotation, word position, from the section centre and top). Fixed size: the table fits from 1024 up. |
+| Throw | Annotation: cards start stacked at the centre and are thrown out when the table is reached. They start on the centre of the four with a slight tilt, then slide to their places (`--duration-slower`, `--ease-out`), top card first, `--stagger-loose` apart. "Ease in" in the annotation read as easing into place: a thrown card is fastest at release and settles. Once per visit. Reduced motion: shown in place. |
+| One list, two layouts | The same list is the desktop table and the mobile swipe row; the cards are server-rendered, only the throw trigger and the dots are client code. |
+| Mobile row keyboard | The cards aren't links, so the row itself is focusable (arrow keys scroll it); axe requires it. |
+| Mobile suits | Figma's mobile cards are two "Visual Design" hearts (placeholders); the build shows the four skills with their suits, as on desktop. |
+| Mobile dots | Shared `CarouselDots` (white here, blue in My work); Figma dots rebound from the primitive white to `Surface/surface-primary`. |
+| About copy | Statement and the mobile-only paragraph are Figma placeholders (FPO), including the "ears" typo. The button goes to /about (built in Phase 5). |
+| UX/UI artwork | Exported from Figma as SVG (kettle), white. |
+| Proximity | The title words use ProximityText too (the annotation planned reuse on a section title). |
+
 ## 2026-12-05 (Phase 3: home hero)
 
 | Topic | Decision |

@@ -76,6 +76,7 @@ Layers Figma places by hand (no auto layout) are measured in the Figma frames at
 
 | Group | Tokens |
 |---|---|
+| `skills` | `table-height`, `statement-width`, `bottom`; per card `card-N-x`, `-y`, `-rotate`; `stack-x`, `stack-y`; per word `word-N-x`, `-y`; mobile row `mobile-rotate-odd`, `-even`, `mobile-even-drop`, `mobile-inset`, `mobile-gap` |
 | `hero` | `menu-start` (`scale/224`, mobile `scale/96`), `menu-gap` (`gap/md`, mobile `gap/xl`), `bottom` (`scale/200`, mobile `scale/136`), badge and eye slots: `badge-slot`, `badge-inset`, `badge-top`, `badge-size`, `eye-slot`, `eye-inset`, `eye-top`, `eye-width`, `eye-lead-gap`, `eye-lead-top` |
 
 `--frame-unit` is one Figma page-frame pixel at the current width (`100vw / 1920`, mobile `100vw / 390`, from `layout.frame-desktop` and `frame-mobile`), for decoration placed relative to the page edges (the homepage curves).

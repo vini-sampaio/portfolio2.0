@@ -195,3 +195,7 @@ Not a Figma component: the variable-font proximity effect from the hero title an
 - `Letters` splits text into letter spans (`[data-letter]`), spaces stay text. `ProximityText` is `aria-hidden` and registers its letters with one shared controller (`proximityController.ts`).
 - Resting weight, width and letter spacing are read from the text's own CSS; targets and falloff from `motion.proximity`.
 - Anything else inside (slots with graphics) is left alone.
+
+## CarouselDots, useActiveSlide
+
+`<CarouselDots count active tone="blue" | "white" />` with `useActiveSlide(trackRef, count)`: position dots under a scroll-snap row (My work, home skills). Decorative; the active dot is a `scale/32` pill animated by Motion.

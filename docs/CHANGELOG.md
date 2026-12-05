@@ -2,6 +2,13 @@
 
 ## 2026-12-05
 
+### Phase 3: home skills
+- `HomeSkills`: title words and the four skill cards on a table with the throw animation, statement and About button; mobile swipe row with dots, statement, paragraph, full-width button.
+- `CarouselDots` and `useActiveSlide` extracted from MyWork and shared.
+- `composition.skills` tokens; lower-left signature curve; UX/UI card artwork.
+- Figma: mobile skills dots linked to `Surface/surface-primary`.
+- Tests: skills heading and list, throw lands on the Figma place, mobile dots follow.
+
 ### Phase 3: home hero
 - `HomeHero` (`src/sections/home/`): proximity headline with the scalable badge and the eyes in slots between the words, desktop and mobile line breaks, sets `--menu-start`.
 - `ProximityText` and `Letters` with a shared proximity controller; `motion.proximity` tokens.

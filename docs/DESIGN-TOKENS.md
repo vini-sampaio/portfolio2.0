@@ -103,6 +103,11 @@ Every unlinked design value on the Components page and in the page frames was li
 | card-work height (batch 3) | 478 | `scale/480` |
 | card-home-skills size (batch 3) | 278 x 320 | `scale/280` x `scale/320` |
 | card suits in card-home-skills (batch 3) | 56, 10 from the corners | `scale/56`, moved to 8 (positions can't take variables) |
+| Work-Hero desktop side padding (batch 4) | `scale/304` | `layout/grid-margin` |
+| Work-Hero dots (batch 4) | 8 and 4, primitive neutral/000 | `scale/8`, `scale/4`, `Titles/titles-primary` |
+| My work cards grid (batch 4) | gaps 16, height 477.67 | `gap/md`, hugs the 480 cards |
+| My work mobile dots (batch 4) | primitive colors/primary/primary | `Surface/surface-secondary` |
+| work-content-blocks columns 1 and 2 (batch 4) | height 372 | hug (same 372) |
 | Card pupils | #1a00ff | `Surface/surface-secondary` (#0000ff) |
 | Chevron icon | #1f1f1f | `Titles/titles-primary` |
 | Homepage curves | white stroke | `Stroke/stroke-primary` |
@@ -115,6 +120,7 @@ Every unlinked design value on the Components page and in the page frames was li
 | Disabled opacity 0.45 | Figma has no opacity variables; code token `--opacity-disabled`. |
 | Illustration geometry (scalable badge arrow stroke 7, curve strokes 100 and 42) | Artwork, exported as SVG. Colors are linked. |
 | hero-scalable-icon size 118 | Artwork; the hero sets the displayed size (Phase 3). |
+| Component default widths (content block card 400, variant frames 1920 and 390) | Instances fill their containers; linking the main component's width overrides that (tried and reverted in batch 4). |
 | About expressive headline (260px and 70.5px, line height 80%) and Mobile-about statement | No text style comes close. Handled in the About phase, probably as a new Display XXL style. |
 | Loading label opacity 0 | A state, not a design value. |
 | Component set frames (purple dashed border, radius 5, padding 20) | Figma's component set chrome, not part of any component. |

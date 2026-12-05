@@ -16,11 +16,11 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 | HeroScalableIcon | hero-scalable-icon | 126:3174 | state (CSS) | review |
 | CardHomeSkills | card-home-skills | 126:5064 | device (identical), image-slot | review |
 | CardWork | card-work | 122:1728 | state (CSS), device | review |
-| WorkHero | Work-Hero | 126:4149 | device | todo |
-| WorkIntroSection | work-intro-section | 126:4129 | device | todo |
-| WorkContentBlocks | work-content-blocks | 126:3344 | columns, device | todo |
-| WorkContentBlocksCard | _work-content-blocks-card | 126:3748 | device, eyebrow | todo |
-| MyWork | My work | 208:2195 | device | todo |
+| WorkHero | Work-Hero | 126:4149 | device | review |
+| WorkIntroSection | work-intro-section | 126:4129 | device | review |
+| WorkContentBlocks | work-content-blocks | 126:3344 | columns, device | review |
+| WorkContentBlocksCard (in WorkContentBlocks/) | _work-content-blocks-card | 126:3748 | device, eyebrow | review |
+| MyWork | My work | 208:2195 | device | review |
 
 ## Props mapping
 
@@ -133,4 +133,50 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 - Desktop (Figma state=default): the image covers the card, 480px tall. Hover or keyboard focus (state=hover): the image lifts to uncover title, description and an icon-only small secondary button. Transform only; the card measures its content height and the zoom that reproduces Figma's re-crop.
 - Mobile (Figma has only state=hover): always open, image `scale/200` tall with `radius/md`, full-width small secondary button with the label. Touch devices at desktop width are also always open.
 - One empty link covers the card (focus ring on the card shape). The buttons are `presentational`.
-- Compared with Figma: default and hover 800x480 vs 799x480 (the demo column is `scale/800`); mobile 342x472 vs the Mobile-home card, image crop identical.
+- The photo is sized to its object-fit cover size (from the image aspect, `--_aspect`) and centred, so the hover zoom never uncovers the card edges (fixed in batch 4; narrow cards showed square corners).
+- Compared with Figma: default and hover 800x480 vs 799x480 (the demo column is `scale/800`); mobile 342x472 vs the Mobile-home card, image crop identical; the hovered 427px card in My work matches.
+
+## Section components
+
+Designed at page width. Each has a demo on `/components` (fitted to the column) and on `/components/preview` at full width, where the Figma comparisons run.
+
+## WorkHero
+
+```tsx
+<WorkHero title={study.title} description={study.summary} meta={[study.year, study.role, study.discipline]} metaLabel={workDetail.metaLabel} />
+```
+
+- Title Display XL in `Titles/titles-secondary` (h1; `headingLevel="h2"` only in the style guide), summary Body M at most `scale/632` wide, details Body L in a list named by `metaLabel`.
+- Dots between details: 8px desktop, 4px mobile, `Titles/titles-primary`, drawn after each item but the last so a wrapped line ends with a dot (Figma mobile).
+- Padding `scale/200` / `scale/160` and the grid margin; mobile `gap/xxl` and the grid margin, content at most `scale/600`.
+- Compared with Figma: 1920x624 and 390x456 exact.
+
+## WorkIntroSection
+
+`<WorkIntroSection intro={{ title, body? }} detail={{ title, body? }} />`: the intro (Display S, h2) and an optional detail block (H4, h3), each at most `scale/600`, bodies Body M in `Body/body-secondary`. Top padding `scale/176` (mobile `scale/80`), no bottom padding.
+
+- Compared with Figma: 1920x616 and 390x656 exact; intro only 1920x304 as on the project page.
+
+## WorkContentBlocks, WorkContentBlocksCard
+
+```tsx
+<WorkContentBlocks columns={3} blocks={[{ eyebrow?, title, body }, ...]} />
+```
+
+- Desktop: grid of 2, 3 or 4 equal columns, gap `layout/grid-gutter-extra`; `columns={1}` is the two-column grid with one block, as in Figma. More blocks than columns wrap to a new row.
+- Block: eyebrow Body S (optional) and title H6 grouped in an `<hgroup>`, body Body M; at most `scale/600`, centred vertically in its row.
+- Mobile: a stack, `gap/xxl`, blocks full width.
+- Compared with Figma: columns 1 to 4 at 1920 (372, 372, 452, 548 tall) and columns 3 at 390 (1092) exact.
+
+## MyWork
+
+```tsx
+<MyWork title={workDetail.otherProjects}>
+  {others.map((p) => <CardWork key={p.slug} {...p} cta={workDetail.cardCta} sizes={myWorkCardSizes} />)}
+</MyWork>
+```
+
+- "Other Projects" at the end of a case study. Title Display XL in `Titles/titles-secondary`, background `Background/background-primary`.
+- Desktop: three equal columns, gap `gap/md`, cards 480 tall.
+- Mobile: a scroll-snap row, one card per view; dots below (`Surface/surface-secondary`, active dot a `scale/32` pill, Motion animates the change). The dots are decorative; the list is named by the title, and tabbing to a card scrolls it into view.
+- Compared with Figma: 1920x1112 exact (first card forced to hover, as in Figma). Mobile 390x768 vs 816: the Figma mobile card has a longer description.

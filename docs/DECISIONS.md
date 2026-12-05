@@ -2,6 +2,26 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 2, batch 4: work detail sections)
+
+| Topic | Decision |
+|---|---|
+| Figma: hero padding | Work-Hero desktop side padding was `scale/304`; rebound to `layout/grid-margin` (same 304 at 1920, fluid below). |
+| Figma: hero dots | 8px and 4px linked to `scale/8` and `scale/4`; color from the primitive neutral/000 to `Titles/titles-primary` (same black). |
+| Figma: fixed heights | work-content-blocks columns 1 and 2 (372) and the My work cards grid (477.67, cards are 480) now hug their content; no visual change. |
+| Figma: My work | Grid gaps 16 linked to `gap/md`; mobile dots from the primitive primary to `Surface/surface-secondary`. |
+| Figma: mobile intro variant | Was 648 wide; now 390 like every mobile frame, its frames hug, and the component set grew so it isn't clipped. |
+| Figma: content block card width | Linking its default width (400) to `scale/400` made every instance 400 wide; reverted the same minute and the instances fill their columns again. Component default widths stay unlinked when instances stretch. |
+| columns=1 | Kept as Figma: the two-column grid with one block (left half), not a full-width block. |
+| Content block headings | Eyebrow and title in an `<hgroup>`, title h3 (the intro section above is h2). |
+| Intro section blocks | Detail block and both bodies optional: the project page uses the intro title alone for its second chapter. |
+| Hero heading | h1 on a case study. The style guide renders it as h2 to keep one h1 per page. |
+| My work dots | Figma shows 4 dots for 3 cards; code draws one dot per card. The dots are decorative (8px is below the touch target size); swipe, or tab through the card links. |
+| My work mobile card text | Figma's mobile card has a longer description than desktop; the demo uses the desktop text, so mobile is 48px shorter in the comparison. |
+| Section previews | `/components/preview` renders page-width sections at full width (noindex), for review and Figma comparison. |
+| Work card zoom bug | The hover zoom scaled the photo's box, so on cards narrower than 480 the photo stopped covering the sides. The photo is now sized to its cover size and scaled as a whole. |
+| Card CTA label | "More About Me" (Figma text) kept as FPO in `workDetail.cardCta` until the real label is decided. |
+
 ## 2026-12-05 (Phase 2, batch 3: cards and hero badge)
 
 | Topic | Decision |

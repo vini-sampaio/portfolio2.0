@@ -2,6 +2,15 @@
 
 ## 2026-12-05
 
+### Phase 2, batch 4: work detail sections
+- `WorkHero`, `WorkIntroSection`, `WorkContentBlocks` with `WorkContentBlocksCard`, `MyWork` (grid on desktop, swipe row with dots on mobile).
+- `workDetail` copy in `src/content/work/index.ts` (details label, Other Projects, card CTA as FPO).
+- `/components/preview`: page-width sections at full width; style guide links to it. Registry `section` flag.
+- CardWork: the photo is sized to its cover size so the hover zoom keeps covering narrow cards.
+- Compare scripts hide the live menu and Next's dev badge.
+- Figma: hero padding, dots, grid gaps and heights linked; mobile intro variant fixed (width 390, hugging, set enlarged); content block card width binding tried and reverted.
+- Tests: hero details and dots, intro blocks, content block columns and stacking, My work list, columns, zoom coverage and swipe dots; axe and console checks on the preview page.
+
 ### Phase 2, batch 3: cards and hero badge
 - `CardSuit` and `CardHomeSkills` (in `src/components/CardHomeSkills/`), skill labels and suits in `home.skills`.
 - `HeroScalableIcon` with the quarter-turn hover.

@@ -48,6 +48,7 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 | Copy email | Label and icon swap to Copied and a check for `--duration-hold`. |
 | HeroScalableIcon | On hover each bracket turns a quarter about its own pivot (`--duration-slow`, `--ease-overshoot`) and lands on the Figma hover state. Reduced motion: jumps. |
 | CardWork | Desktop hover or keyboard focus: the image lifts by the content height and settles on Figma's crop (`--duration-base`, `--ease-out`); the white surface and content fade in (`--duration-fast`); title, description and button rise `--reveal-distance` with overshoot (`--duration-slow`), the button `--stagger-base` later. Reduced motion: fades only. |
+| MyWork (mobile) | Swipe between cards (scroll snap, smooth only without reduced motion). The active dot stretches into a pill with a Motion layout animation (`snappy` spring, transform). |
 | Button | Hover fill fades in (`--duration-fast`). Press scales to `--motion-scale-press` and returns with `--ease-overshoot`. Trailing icon nudges `--gap-xs` forward on hover with overshoot. Loading spinner rotates once per `--duration-slower`. |
 
 ## Programmatic scrolling

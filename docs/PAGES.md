@@ -19,6 +19,8 @@ Figma: Desktop-home `74:1202`, Mobile-home `133:263`
 
 Figma: Desktop-project `126:3931`, Mobile-project `126:4322`. FPO content, noindex. Duplicated into real case studies later (docs/CONTENT.md).
 
+Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroSection`, `WorkContentBlocks` (3), image, `WorkContentBlocks` (2), image, `WorkIntroSection` (intro only), `WorkContentBlocks` (3, no eyebrow), `MyWork`, footer. The section components are built (Phase 2, batch 4); the images and the page are Phase 4.
+
 ## 3. About `/about`
 
 Figma: Desktop-about `148:6090`, Mobile-about `165:995`.
@@ -32,4 +34,5 @@ Later. Route reserved in `src/content/site.ts` (menu link hidden until it exists
 | Route | Status |
 |---|---|
 | `/components` style guide | foundations done (Phase 1), components added in Phase 2 |
+| `/components/preview` | page-width section demos at full width, noindex (Phase 2, batch 4) |
 | 404, sitemap, robots, OG images | Launch phase |

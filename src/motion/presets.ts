@@ -1,0 +1,34 @@
+import type { Transition, Variants } from 'motion/react';
+import { motion as m } from './tokens';
+
+/** Springs and tweens built from tokens. Use these in components instead of inline transitions. */
+export const transitions = {
+  snappy: m.spring.snappy,
+  playful: m.spring.playful,
+  gentle: m.spring.gentle,
+  land: m.spring.land,
+  fade: { duration: m.duration.base, ease: m.ease.standard },
+  fadeOut: { duration: m.duration.fast, ease: m.ease.in },
+} satisfies Record<string, Transition>;
+
+/** Scroll reveal: rise and fade in. Under reduced motion MotionConfig drops the movement and keeps the fade. */
+export const reveal: Variants = {
+  hidden: { opacity: 0, y: m.reveal.distance },
+  visible: { opacity: 1, y: 0, transition: transitions.gentle },
+};
+
+/** Parent for staggered children. */
+export const stagger = (gap: keyof typeof m.stagger = 'base'): Variants => ({
+  hidden: {},
+  visible: { transition: { staggerChildren: m.stagger[gap] } },
+});
+
+/** Default whileInView options for reveals. */
+export const inView = { once: true, amount: m.reveal.amount } as const;
+
+/** Hover and press micro-interaction with a touch of overshoot. */
+export const pop = {
+  whileHover: { scale: 1.04 },
+  whileTap: { scale: 0.96 },
+  transition: transitions.playful,
+} as const;

@@ -1,0 +1,89 @@
+/** Copy for the /components style guide. */
+export const styleguide = {
+  meta: {
+    title: 'Components',
+    description: 'Living style guide: every foundation and component, rendered from the real code.',
+  },
+  title: 'Components',
+  intro:
+    'Every foundation and component on the site, rendered from the real code. Tokens are generated from the Figma variables, so this page always shows what the site uses.',
+  source: 'Source: Figma file Portfolio Homepage, exported',
+  navLabel: 'Style guide sections',
+  groups: { foundations: 'Foundations', components: 'Components' },
+  labels: {
+    desktop: 'Desktop',
+    mobile: 'Mobile',
+    value: 'Value',
+    alias: 'Alias',
+    token: 'Token',
+    size: 'Size',
+    lineHeight: 'Line height',
+    weight: 'Weight',
+    letterSpacing: 'Letter spacing',
+    italic: 'italic',
+    play: 'Play',
+    reset: 'Reset',
+    replay: 'Play again',
+    reducedMotion: 'Reduced motion is on, so the demos jump to their end state.',
+  },
+  sections: {
+    color: {
+      id: 'color',
+      title: 'Color',
+      description: 'Semantic colors alias the primitives. Components use the semantic names only.',
+      primitives: 'Primitives',
+    },
+    typography: {
+      id: 'typography',
+      title: 'Typography',
+      description:
+        'Mona Sans variable. Between 1024px and 1920px display sizes scale with the content column; below 1024px the Mobile values apply. Resize the window to see both modes.',
+      sample: 'Designer who ships scalable and eye catching experiences',
+      shortSample: 'The cards in my hand',
+    },
+    spacing: {
+      id: 'spacing',
+      title: 'Spacing',
+      description: 'Gap and inset tokens, with their Desktop and Mobile values.',
+    },
+    radius: {
+      id: 'radius',
+      title: 'Radius',
+      description: 'Corner radius tokens.',
+    },
+    layout: {
+      id: 'layout',
+      title: 'Layout',
+      description:
+        'Desktop: 12 columns of 80px with 32px gutters, a 1312px content column, and margins that grow to 304px at 1920px. Mobile: 4 columns, 24px margins, 16px gutters.',
+      scale: 'Scale (primitives)',
+    },
+    motion: {
+      id: 'motion',
+      title: 'Motion',
+      description:
+        'Fun and playful, always smooth. Transform and opacity only. Durations, easings, springs and stagger all come from tokens.',
+      duration: 'Duration',
+      ease: 'Easing',
+      spring: 'Spring',
+      stagger: 'Stagger',
+    },
+    icons: {
+      id: 'icons',
+      title: 'Icons',
+      description: 'Material Symbols, downloaded as SVG at the specs of the icon in the Figma Button.',
+      specs: 'Specs',
+    },
+    other: {
+      id: 'other',
+      title: 'Z-index, opacity and breakpoints',
+      description: 'Code-only tokens. Figma has no variables for these.',
+    },
+    components: {
+      id: 'components',
+      title: 'Components',
+      description: 'Each component with all its variants and states. Added as they are built.',
+      empty: 'No components yet. They arrive in Phase 2, starting with Button.',
+    },
+  },
+} as const;

@@ -1,0 +1,100 @@
+/* Global base styles. Tokens only: no raw colors, sizes or durations here. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: light;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+
+  /* Not hidden: overflow-x hidden on html and body makes body the scroller and breaks scroll-linked effects. */
+  overflow-x: clip;
+  background: var(--background-background-primary);
+  color: var(--body-body-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--body-m-font-size);
+  font-weight: var(--body-m-font-weight);
+  line-height: var(--body-m-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* One visible focus ring everywhere; components may change the color for their surface. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--button-focus-ring-default);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--inset-sm);
+  left: var(--inset-sm);
+  z-index: var(--z-index-skip-link);
+  padding: var(--inset-xs) var(--inset-sm);
+  border-radius: var(--radius-xl);
+  background: var(--button-primary-background-default);
+  color: var(--button-primary-label-default);
+  transform: translateY(calc(-100% - var(--inset-lg)));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}

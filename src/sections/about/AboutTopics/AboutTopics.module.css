@@ -1,0 +1,263 @@
+/*
+ * About skills and experience (Figma 152:7298 desktop, 165:998 mobile). Every value is a token;
+ * placement is composition tokens (--about-topics-*).
+ * One screen of scroll per topic (--_steps); the card is pinned (sticky) meanwhile.
+ * Topics are stacked; the current one fades and rises in (transform and opacity).
+ */
+
+.topics {
+  --_height: calc(var(--_steps) * 100svh);
+
+  position: relative;
+  height: var(--_height);
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  padding-inline: var(--about-topics-card-inset);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: var(--about-topics-card-height);
+  max-height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-xl);
+  background: var(--surface-surface-primary);
+}
+
+/* ---------- dots: vertical, beside the text ---------- */
+
+.dots {
+  --_left: calc(var(--about-topics-text-inset) - var(--gap-lg) - var(--scale-8));
+
+  position: absolute;
+  z-index: var(--z-index-raised);
+  top: 50%;
+  left: var(--_left);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  transform: translateY(-50%);
+}
+
+.dot {
+  position: relative;
+  width: var(--scale-8);
+  height: var(--scale-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--titles-titles-primary);
+  cursor: pointer;
+}
+
+/* larger hit area than the drawn dot */
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--scale-8) * -1);
+}
+
+.dot[data-active] {
+  height: var(--scale-32);
+}
+
+/* ---------- topics ---------- */
+
+.list {
+  position: absolute;
+  z-index: var(--z-index-raised);
+  top: 50%;
+  left: var(--about-topics-text-inset);
+  display: grid;
+  width: var(--about-topics-text-width);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  transform: translateY(-50%);
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: var(--gap-lg);
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  pointer-events: none;
+}
+
+.topic[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.counter {
+  display: none;
+}
+
+.title {
+  composes: type-h2 from global;
+  color: var(--titles-titles-secondary);
+}
+
+.body {
+  composes: type-body-m from global;
+  color: var(--body-body-secondary);
+}
+
+/* ---------- graph ---------- */
+
+.graph {
+  position: absolute;
+  inset: 0 0 0 var(--about-topics-graph-left);
+}
+
+.graphSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+}
+
+.graphSvg[data-ready] {
+  opacity: 1;
+}
+
+.link {
+  stroke: var(--body-body-secondary);
+  stroke-opacity: var(--opacity-graph-link);
+}
+
+.node {
+  cursor: grab;
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.dot,
+.node circle {
+  fill: var(--titles-titles-secondary);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.node[data-hub] circle {
+  transform: scale(var(--about-topics-hub-scale));
+}
+
+.node[data-active] circle {
+  transform: scale(var(--about-topics-active-scale));
+}
+
+.label {
+  composes: type-caption from global;
+
+  /* Figma's graph labels are upright (the caption style is italic) */
+  font-style: normal;
+  fill: var(--body-body-secondary);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* hover: the node, its links and neighbours stay; the rest dims */
+.graphSvg[data-focus] .node:not([data-lit]),
+.graphSvg[data-focus] .link:not([data-lit]) {
+  opacity: var(--opacity-dimmed);
+}
+
+.graphSvg[data-focus] .link[data-lit] {
+  stroke: var(--titles-titles-secondary);
+  stroke-opacity: 1;
+}
+
+@media (--motion-ok) {
+  .topic {
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .dot {
+    transition: height var(--duration-fast) var(--ease-out);
+  }
+
+  .node circle {
+    transition: transform var(--duration-slow) var(--ease-overshoot);
+  }
+
+  .node,
+  .link,
+  .graphSvg {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+}
+
+/* ---------- mobile: full width, text on top, graph below ---------- */
+
+@media (--mobile) {
+  .pin {
+    place-items: start stretch;
+    padding-inline: 0;
+  }
+
+  .card {
+    height: 100%;
+    max-height: none;
+    border-radius: var(--radius-none);
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .list {
+    --_top: calc(var(--menu-clearance) + var(--gap-lg));
+
+    top: var(--_top);
+    right: var(--inset-md);
+    left: var(--inset-md);
+    width: auto;
+    transform: none;
+  }
+
+  .topic {
+    gap: var(--gap-md);
+  }
+
+  .counter {
+    display: block;
+    color: var(--body-body-secondary);
+    font-size: var(--body-s-font-size);
+    font-weight: var(--body-s-font-weight);
+    line-height: var(--body-s-line-height);
+    letter-spacing: var(--body-s-letter-spacing);
+  }
+
+  .title {
+    font-size: var(--body-l-font-size);
+    font-weight: var(--body-l-font-weight);
+    line-height: var(--body-l-line-height);
+    letter-spacing: var(--body-l-letter-spacing);
+  }
+
+  .graph {
+    inset: var(--about-topics-graph-top) 0 0;
+  }
+
+  /* like Obsidian zoomed out: only the topic hubs and what you touch keep their labels */
+  .node:not([data-hub], [data-lit]) .label {
+    opacity: 0;
+  }
+}

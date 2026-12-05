@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MenuSpacer } from '@/components/Menu';
 import { about } from '@/content/about';
 import { AboutHero } from '@/sections/about/AboutHero';
+import { AboutTopics } from '@/sections/about/AboutTopics';
 import styles from './page.module.css';
 
 export const metadata: Metadata = { title: about.meta.title, description: about.meta.description };
@@ -12,6 +13,7 @@ export default function AboutPage() {
     <main id="main" className={styles.page}>
       <MenuSpacer />
       <AboutHero />
+      <AboutTopics />
     </main>
   );
 }

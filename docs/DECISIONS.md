@@ -2,6 +2,18 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 5: About skills and experience)
+
+| Topic | Decision |
+|---|---|
+| Scroll carousel | Annotation: a vertical carousel, scrolling moves to the next topic. The section is one screen of scroll per topic and its card stays pinned (sticky) meanwhile; the current topic fades and rises in. Desktop dots are buttons that jump to a topic (smooth scroll). All topics are in the page for screen readers. |
+| Topic count | Mobile Figma says 01/03, desktop shows 4 dots: 3 placeholder topics; the dots follow the content. |
+| Graph | Annotation: FPO words, blue dots, Obsidian's interactions. d3-force (new dependency, about 20KB): the graph settles into place, hovering a node highlights it, its links and its neighbours and dims the rest, nodes can be dragged and the graph follows. Not implemented: Obsidian's wheel zoom and pan (they would fight the page scroll). Reduced motion: laid out at once. Decorative (aria-hidden). |
+| Topic and graph | Each topic has a hub node; the current topic's hub grows (`about-topics.active-scale`). Annotation: "the main work related to it will increase". |
+| Card size | Desktop card inset 123 and 810 tall in Figma: `scale/120` and `scale/800` (nearest), so 1680x800 at 1920. |
+| Mobile | The pinned section is a full screen: text below the stuck menu, the graph fills the rest. Only hub labels show on mobile (and labels of what you touch), like Obsidian zoomed out; with all labels a phone-sized graph is unreadable. |
+| Labels | Caption style, upright (Figma's graph labels are not italic). |
+
 ## 2026-12-05 (Phase 5: About hero)
 
 | Topic | Decision |

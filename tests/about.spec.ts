@@ -47,3 +47,52 @@ test.describe('About hero', () => {
     await expect.poll(active, { timeout: 8000 }).toBe(1);
   });
 });
+
+test.describe('About topics and graph', () => {
+  const section = '[data-section="about-topics"]';
+  const activeTopic = (page: import('@playwright/test').Page) => page.locator(`${section} li`).evaluateAll((els) => els.findIndex((e) => e.hasAttribute('data-active')));
+  const scrollThrough = (page: import('@playwright/test').Page, share: number) =>
+    page.evaluate(([sel, share]) => {
+      const el = document.querySelector(sel as string) as HTMLElement;
+      const top = el.getBoundingClientRect().top + scrollY;
+      scrollTo(0, top + (el.offsetHeight - innerHeight) * (share as number));
+    }, [section, share] as const);
+
+  test('scrolling through the section moves through the topics; the current hub grows', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    await expect(page.locator(`${section} li`)).toHaveCount(3);
+    await scrollThrough(page, 0.05);
+    await expect.poll(() => activeTopic(page)).toBe(0);
+    await scrollThrough(page, 0.95);
+    await expect.poll(() => activeTopic(page)).toBe(2);
+    await expect(page.locator(`${section} g[data-active]`)).toHaveText('Consectetur');
+  });
+
+  test('desktop: a dot jumps to its topic', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'dots are desktop only');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    await scrollThrough(page, 0.05);
+    await page.getByRole('button', { name: /Go to topic 2/ }).click();
+    await expect.poll(() => activeTopic(page)).toBe(1);
+  });
+
+  test('graph: hovering a node highlights it and its neighbours; a node can be dragged', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'pointer');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    await scrollThrough(page, 0.05);
+    const hub = page.locator(`${section} g[data-hub]`).first();
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+    const box = (await hub.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 4);
+    await expect(page.locator(`${section} svg[data-focus]`)).toHaveCount(1);
+    expect(await page.locator(`${section} g[data-lit]`).count()).toBeGreaterThan(3);
+    const before = await hub.getAttribute('transform');
+    await page.mouse.down();
+    await page.mouse.move(box.x + 120, box.y + 80, { steps: 6 });
+    await page.mouse.up();
+    await expect.poll(() => hub.getAttribute('transform')).not.toBe(before);
+  });
+});

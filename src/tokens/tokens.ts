@@ -8,7 +8,7 @@ export const layout = {"contentMax":1312,"fluidReference":1312} as const;
 
 export const zIndex = {"below":-1,"base":0,"raised":1,"decoration":2,"menu":100,"overlay":200,"skipLink":300} as const;
 
-export const opacity = {"disabled":0.45} as const;
+export const opacity = {"disabled":0.45,"dimmed":0.2,"graph-link":0.35} as const;
 
 export const icon = {"style":"outlined","weight":300,"grade":-25,"opticalSize":24,"fill":0,"size":24,"sizeSmall":16} as const;
 
@@ -23,6 +23,7 @@ export const motion = {
   proximity: {"radius":1.416,"weightMax":700,"widthMax":125,"scaleMax":1.06,"tracking":-0.0772,"follow":0.2},
   tilt: {"max":12,"perspective":900},
   carousel: {"interval":3},
+  graph: {"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
 } as const;
@@ -1977,6 +1978,16 @@ export const otherTokens = [
     "group": "opacity",
     "cssVar": "--opacity-disabled",
     "value": "0.45"
+  },
+  {
+    "group": "opacity",
+    "cssVar": "--opacity-dimmed",
+    "value": "0.2"
+  },
+  {
+    "group": "opacity",
+    "cssVar": "--opacity-graph-link",
+    "value": "0.35"
   },
   {
     "group": "layout",

@@ -44,6 +44,8 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 |---|---|
 | Menu | Rides up with the page until stuck (transform). Compact: name fades and lifts out (`--duration-base`), eye pops from `motion.scale.popFrom` with the overshoot ease, the pill resizes with a Motion layout animation (`gentle` spring). |
 | MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
+| About topics | Pinned section, one screen of scroll per topic; the current topic fades in (`--duration-base`) and rises (`--duration-slow`, `--ease-out`); the current hub of the graph grows with overshoot. Dots scroll to a topic. |
+| About graph | d3-force layout settles (`motion.graph`), stops when settled; hover dims the rest (`--duration-fast`); drag reheats it. Reduced motion: laid out at once. |
 | About clock | Hands at the viewer's local time, turning at real speed (one turn per `--clock-minute-turn` / `--clock-hour-turn`). Reduced motion: still. |
 | About brands gallery | Logos crossfade every `motion.carousel.interval`, paused on hover and focus; dots jump to a logo. Reduced motion: no auto-advance. |
 | Work detail images | Every image but the first rises and fades in when scrolled into view: `reveal`, `inView`, once. Reduced motion: fade only. |

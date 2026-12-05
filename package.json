@@ -21,6 +21,7 @@
     "figma:crop": "node scripts/figma-crop.mjs"
   },
   "dependencies": {
+    "d3-force": "^3.0.0",
     "lenis": "^1.3.30",
     "motion": "^15.0.1",
     "next": "16.5.0",
@@ -31,6 +32,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@csstools/postcss-global-data": "^4.0.0",
     "@playwright/test": "^1.65.2",
+    "@types/d3-force": "^3.0.10",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

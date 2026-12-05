@@ -2,6 +2,12 @@
 
 ## 2026-12-05
 
+### Phase 5: About skills and experience
+- `AboutTopics`: pinned scroll carousel of topics with vertical dots, tied to `SkillsGraph`, an Obsidian-style force graph (hover highlight, drag, hub grows for the current topic). d3-force added.
+- Tokens: `composition.about-topics`, `motion.graph`, `opacity.dimmed` and `opacity.graph-link`.
+- Placeholder topics and graph in `about.topics`.
+- Tests: topics follow the scroll, dots jump, hover highlights, drag moves a node.
+
 ### Phase 5: About hero
 - `/about` with `AboutHero`: "About me" and the Display XXL statement with the real-time clock, globe, brands gallery (auto and dots) and cats in em slots.
 - Figma: new Typography/Display XXL style and `display-xxl/*` variables, applied to the About statement.

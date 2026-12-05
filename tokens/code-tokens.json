@@ -36,7 +36,9 @@
 
   "opacity": {
     "$comment": "disabled comes from the Button component description in Figma (45% layer opacity).",
-    "disabled": 0.45
+    "disabled": 0.45,
+    "dimmed": 0.2,
+    "graph-link": 0.35
   },
 
   "icon": {
@@ -99,6 +101,17 @@
       "cat-2-y": { "desktop": "0.358em", "mobile": "0.468em" },
       "cat-2-size": { "desktop": "0.847em", "mobile": "0.709em" },
       "cat-2-rotate": "6.99deg"
+    },
+    "about-topics": {
+      "$comment": "About skills and experience (Figma Desktop-about 152:7298, Mobile-about 165:998). Desktop: a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph: hubs drawn larger (hub-scale), the hub of the current topic grows to active-scale.",
+      "card-inset": "{scale/120}",
+      "card-height": "{scale/800}",
+      "text-inset": "{scale/216}",
+      "text-width": "{scale/384}",
+      "graph-left": "33.5%",
+      "graph-top": "45%",
+      "hub-scale": "1.5",
+      "active-scale": "3"
     },
     "skills": {
       "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
@@ -180,6 +193,14 @@
     "carousel": {
       "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
       "interval": 3000
+    },
+    "graph": {
+      "$comment": "About Obsidian-style graph (d3-force): link-distance and collide in px, charge is the many-body strength (negative pushes apart), gravity pulls every node gently to the centre (keeps unlinked nodes near), alpha-decay sets how fast it settles.",
+      "link-distance": 84,
+      "charge": -220,
+      "collide": 38,
+      "gravity": 0.06,
+      "alpha-decay": 0.03
     },
     "tilt": {
       "$comment": "Card tilt under the pointer (home skill cards): the card leans toward the pointer up to max degrees on each axis, seen through perspective px, without changing size. Spring: snappy.",

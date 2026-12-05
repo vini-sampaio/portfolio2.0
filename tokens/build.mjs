@@ -298,6 +298,7 @@ export const motion = {
   proximity: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.proximity)).map(([k, v]) => [camel(k), v])))},
   tilt: ${JSON.stringify(strip(motion.tilt))},
   carousel: ${JSON.stringify({ interval: sec(motion.carousel.interval) })},
+  graph: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.graph)).map(([k, v]) => [camel(k), v])))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

@@ -308,6 +308,8 @@
   --z-index-overlay: 200;
   --z-index-skip-link: 300;
   --opacity-disabled: 0.45;
+  --opacity-dimmed: 0.2;
+  --opacity-graph-link: 0.35;
   --icon-size: var(--scale-24);
   --icon-size-small: var(--scale-16);
   --focus-ring-width: var(--scale-2);
@@ -381,6 +383,14 @@
   --about-cat-2-y: 0.358em;
   --about-cat-2-size: 0.847em;
   --about-cat-2-rotate: 6.99deg;
+  --about-topics-card-inset: var(--scale-120);
+  --about-topics-card-height: var(--scale-800);
+  --about-topics-text-inset: var(--scale-216);
+  --about-topics-text-width: var(--scale-384);
+  --about-topics-graph-left: 33.5%;
+  --about-topics-graph-top: 45%;
+  --about-topics-hub-scale: 1.5;
+  --about-topics-active-scale: 3;
   --skills-table-height: 1059px;
   --skills-statement-width: var(--scale-776);
   --skills-bottom: var(--scale-288);

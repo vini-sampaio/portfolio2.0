@@ -5,9 +5,50 @@ import { fpo } from './fpo';
 export type AboutLinePart = string | { slot: 'clock' | 'globe' | 'brands' | 'cats' };
 export type AboutLine = { parts: AboutLinePart[]; tone?: 'dark' };
 
+/** A node of the skills graph. hub: a topic's main node (it grows while its topic is shown). */
+export type GraphNode = { id: string; label: string; hub?: boolean };
+export type GraphLink = [string, string];
+
+const word = (w: string) => fpo(w);
+const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur'];
+const leaves: Record<string, string[]> = {
+  'Lorem ipsum': ['Adipiscing', 'Elit sed', 'Tempor', 'Incididunt', 'Labore', 'Magna aliqua', 'Ut enim'],
+  'Dolor sit': ['Minim veniam', 'Quis nostrud', 'Exercitation', 'Ullamco', 'Laboris', 'Nisi ut'],
+  Consectetur: ['Aliquip', 'Ex ea', 'Commodo', 'Consequat', 'Duis aute', 'Irure dolor', 'Reprehenderit'],
+};
+const loose = ['Voluptate', 'Velit esse', 'Cillum', 'Fugiat', 'Nulla pariatur', 'Excepteur'];
+const graphNodes: GraphNode[] = [
+  ...hubs.map((h) => ({ id: h, label: word(h), hub: true })),
+  ...Object.values(leaves).flat().map((l) => ({ id: l, label: word(l) })),
+  ...loose.map((l) => ({ id: l, label: word(l) })),
+];
+const graphLinks: GraphLink[] = [
+  ...Object.entries(leaves).flatMap(([hub, ls]) => ls.map((l) => [hub, l] as GraphLink)),
+  ['Lorem ipsum', 'Dolor sit'],
+  ['Dolor sit', 'Consectetur'],
+  ['Tempor', 'Minim veniam'],
+  ['Laboris', 'Aliquip'],
+  ['Voluptate', 'Velit esse'],
+  ['Cillum', 'Fugiat'],
+];
+
 /** About page copy (Figma Desktop-about 148:6090, Mobile-about 165:995). */
 export const about = {
   meta: { title: 'About me', description: fpo('Ten years designing for global brands, with two cats supervising.') },
+  topics: {
+    /** Accessible name of the topic list and of the dots. {n}, {total} and {title} are filled in. */
+    label: 'Skills and experience',
+    counter: '{n}/{total}',
+    dotLabel: 'Go to topic {n}: {title}',
+    /** Placeholder topics (Figma copy); each is tied to a hub of the graph. */
+    items: hubs.map((hub) => ({
+      hub,
+      title: fpo('Lorem ipsum dolor sit amet, consectetur'),
+      body: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam'),
+    })),
+    /** Obsidian-style graph, placeholder words (Figma annotation). */
+    graph: { nodes: graphNodes, links: graphLinks },
+  },
   hero: {
     title: 'About me',
     /** The statement as read by screen readers (the visual lines are decorative copies). */

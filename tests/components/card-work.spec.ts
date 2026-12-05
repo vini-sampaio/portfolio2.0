@@ -61,9 +61,11 @@ test.describe('CardWork', () => {
     expect(icon).toBe('none');
     expect(full).toBe('flex');
     expect((await card.locator('[data-presentational]').nth(1).boundingBox())?.width).toBe((await card.boundingBox())?.width);
+    // the image window (the photo inside is larger, at its cover size, and clipped)
     const cardBox = (await card.boundingBox())!;
-    const imgBox = (await card.locator('img').boundingBox())!;
-    expect(imgBox.y).toBeCloseTo(cardBox.y, 0);
-    expect(imgBox.height).toBe(200);
+    const imageBox = (await card.locator('[class*="mediaClip"]').boundingBox())!;
+    expect(imageBox.y).toBeCloseTo(cardBox.y, 0);
+    expect(imageBox.height).toBe(200);
+    expect(imageBox.width).toBe(cardBox.width);
   });
 });

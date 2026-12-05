@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
-import { useEffect, useId, useRef } from 'react';
+import { type CSSProperties, useEffect, useId, useRef } from 'react';
 import { breakpoints } from '@/tokens/tokens';
 import { Button } from '../Button';
 import styles from './CardWork.module.css';
@@ -93,8 +93,11 @@ export function CardWork({
       </div>
       <div className={styles.mediaClip}>
         <div className={styles.media}>
-          <div className={styles.mediaInner}>
-            <Image src={image} alt="" fill sizes={sizes} priority={priority} placeholder="blur" className={styles.image} />
+          {/* --_aspect sizes the photo to its cover size, so zooming it never uncovers the card edges */}
+          <div className={styles.mediaInner} style={{ '--_aspect': image.width / image.height } as CSSProperties}>
+            <div className={styles.photo}>
+              <Image src={image} alt="" fill sizes={sizes} priority={priority} placeholder="blur" className={styles.image} />
+            </div>
           </div>
         </div>
       </div>

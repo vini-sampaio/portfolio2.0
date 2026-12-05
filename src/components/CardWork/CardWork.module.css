@@ -9,7 +9,8 @@
  * --_open (1 open, 0 closed) drives every transform, so one switch animates the whole card:
  *   .media      lifts by the content height (--_content-h, measured in CardWork.tsx)
  *   .mediaInner moves back down by half of it and zooms by --_media-scale, so the visible part is
- *               the centre crop Figma shows in state=hover
+ *               the centre crop Figma shows in state=hover. The photo inside is sized to its cover
+ *               size (not cropped by its box), so the zoom never uncovers the card edges.
  *   .content    fades in, its children rise by --reveal-distance with overshoot
  * Closed only on devices with hover, while not hovered or focused; touch devices show it open.
  * .link (an empty link over everything) makes the whole card clickable and carries the focus ring.
@@ -109,7 +110,18 @@
 
   position: absolute;
   inset: 0;
+  container-type: size;
   transform: translateY(var(--_drop)) scale(var(--_zoom));
+}
+
+/* the photo at its object-fit: cover size for the card, centred; scaling it keeps it covering */
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--_aspect));
+  height: max(100cqh, 100cqw / var(--_aspect));
+  transform: translate(-50%, -50%);
 }
 
 .image {

@@ -2,6 +2,13 @@
 
 ## 2026-12-05
 
+### Phase 5: About hero
+- `/about` with `AboutHero`: "About me" and the Display XXL statement with the real-time clock, globe, brands gallery (auto and dots) and cats in em slots.
+- Figma: new Typography/Display XXL style and `display-xxl/*` variables, applied to the About statement.
+- Tokens: `composition.about`, `motion.clock`, `motion.carousel`; generator handles XXL style names.
+- Content `src/content/about.ts`; FPO brand logo.
+- Tests: h1 and statement, clock at the current time, gallery dots and auto-advance; axe and console checks on /about.
+
 ### Home skills: card illustrations
 - Design System (components) and Design Engineer (code brackets) artwork from Figma, upright so they turn with the cards.
 

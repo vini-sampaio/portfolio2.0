@@ -2,6 +2,18 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 5: About hero)
+
+| Topic | Decision |
+|---|---|
+| Display XXL | The statement had no text style (260px, 80%, -10; mobile 70.5px). New Figma style Typography/Display XXL with variables in Typography Semantics, nearest values: 256/208 and -10 desktop, 72/56 and -3 mobile. Applied to the hero statement in both frames. Fluid like the other display styles. |
+| Slots | Clock, globe, brands card and cats sit in em-sized slots between the words (composition tokens `about.*`, measured in Figma), so they move and scale with the text. Lines centred; Figma left-aligned "2 cats / supervising", about 13px off centre. |
+| Mobile artwork | Figma mobile uses black circles for the clock, globe and cats (placeholders); the real artwork takes their places and sizes. The mobile brands card shows the logo only (no dots), as in Figma. |
+| Clock | Annotation: time passing as a real clock. Hands show the viewer's local time and turn at real speed (CSS animation started with a negative delay; `motion.clock`). Reduced motion: shows the time, does not move. |
+| Brands gallery | Annotation: real logos, advancing on its own and with the dots. Figma has one logo (Cadillac) and eight dots: the same logo fills the eight slides as FPO until the real logos arrive. Crossfade every `motion.carousel.interval` (3s), paused on hover and focus (WCAG pause), off under reduced motion. Dots are buttons with a larger hit area than the drawn 8px dot. |
+| Semantics | "About me" is the page h1 (H2 style desktop, Body M mobile). The statement is read once as a sentence; the visual words are hidden from assistive tech; the gallery stays operable. |
+| Contrast | "Global" and "Brands" are black on blue: the accepted exception from kickoff, marked `data-contrast-exception`. |
+
 ## 2026-12-05 (Phase 4: Work Detail template)
 
 | Topic | Decision |

@@ -73,6 +73,33 @@
       "eye-lead-gap": "0.1217em",
       "eye-lead-top": "0.175em"
     },
+    "about": {
+      "$comment": "About hero (Figma Desktop-about 148:6091, Mobile-about 165:997). The statement is Display XXL; its graphics sit in slots between the words (slot = the gap they take in the line), placed by their centre from the slot start (x) and the line top (y), all in em of the statement, measured in Figma at 1920 and 390. line-gap-N: extra space above line N+1. Mobile Figma uses circles for the clock, globe and cats; the real artwork takes their place and size.",
+      "top": { "desktop": "{scale/160}", "mobile": "{scale/48}" },
+      "title-gap": { "desktop": "{scale/24}", "mobile": "{scale/32}" },
+      "bottom": { "desktop": "{scale/304}", "mobile": "{scale/104}" },
+      "line-gap-1": "0.069em", "line-gap-2": "0.281em", "line-gap-3": "0.162em", "line-gap-4": "0.258em",
+      "clock-slot": "0.977em",
+      "clock-x": { "desktop": "0.504em", "mobile": "0.438em" },
+      "clock-y": { "desktop": "0.408em", "mobile": "0.482em" },
+      "clock-size": { "desktop": "0.885em", "mobile": "0.794em" },
+      "globe-slot": { "desktop": "0.935em", "mobile": "0.882em" },
+      "globe-x": { "desktop": "0.492em", "mobile": "0.428em" },
+      "globe-y": { "desktop": "0.388em", "mobile": "0.482em" },
+      "globe-size": { "desktop": "0.885em", "mobile": "0.908em" },
+      "card-slot": "1.08em", "card-x": "0.47em", "card-y": "0.366em", "card-width": "0.94em", "card-height": "0.85em",
+      "card-radius": { "desktop": "{radius/md}", "mobile": "{radius/xs}" },
+      "brand-logo-width": "80%", "brand-logo-top": "48%", "brand-dots-bottom": "14.5%",
+      "cats-slot": { "desktop": "2.158em", "mobile": "1.648em" },
+      "cat-1-x": { "desktop": "0.66em", "mobile": "0.485em" },
+      "cat-1-y": { "desktop": "0.273em", "mobile": "0.496em" },
+      "cat-1-size": { "desktop": "0.967em", "mobile": "0.737em" },
+      "cat-1-rotate": "-8.61deg",
+      "cat-2-x": { "desktop": "1.679em", "mobile": "1.293em" },
+      "cat-2-y": { "desktop": "0.358em", "mobile": "0.468em" },
+      "cat-2-size": { "desktop": "0.847em", "mobile": "0.709em" },
+      "cat-2-rotate": "6.99deg"
+    },
     "skills": {
       "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
       "table-height": "1059px",
@@ -144,6 +171,15 @@
       "scale-max": 1.06,
       "tracking": -0.0772,
       "follow": 0.2
+    },
+    "clock": {
+      "$comment": "About clock (annotation: time passing as a real clock): one full turn of each hand, in ms.",
+      "minute-turn": 3600000,
+      "hour-turn": 43200000
+    },
+    "carousel": {
+      "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
+      "interval": 3000
     },
     "tilt": {
       "$comment": "Card tilt under the pointer (home skill cards): the card leans toward the pointer up to max degrees on each axis, seen through perspective px, without changing size. Spring: snappy.",

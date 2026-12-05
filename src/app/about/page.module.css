@@ -1,0 +1,4 @@
+/* About: Figma's page background, Background/background-secondary. */
+.page {
+  background: var(--background-background-secondary);
+}

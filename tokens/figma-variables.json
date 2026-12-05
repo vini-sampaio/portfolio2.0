@@ -147,6 +147,10 @@
       "name": "Typography Semantics",
       "modes": ["Desktop", "Mobile"],
       "vars": {
+        "display-xxl/font-size": ["F", "{scale/256}", "{scale/72}"],
+        "display-xxl/line-height": ["F", "{scale/208}", "{scale/56}"],
+        "display-xxl/font-style": ["S", "Light", "Light"],
+        "display-xxl/letter-spacing": ["F", -10, -3],
         "display-xl/font-size": ["F", "{scale/120}", "{scale/64}"],
         "display-xl/line-height": ["F", "{scale/120}", "{scale/64}"],
         "display-xl/font-style": ["S", "Light", "Light"],
@@ -215,7 +219,7 @@
     }
   ],
   "textStyles": [
-    "Typography/Display XL", "Typography/Display L", "Typography/Display M", "Typography/Display S",
+    "Typography/Display XXL", "Typography/Display XL", "Typography/Display L", "Typography/Display M", "Typography/Display S",
     "Typography/H1", "Typography/H2", "Typography/H3", "Typography/H4", "Typography/H5", "Typography/H6",
     "Typography/Body L", "Typography/Body M", "Typography/Body S",
     "Typography/Label", "Typography/Label S", "Typography/Caption"

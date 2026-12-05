@@ -178,6 +178,8 @@ for (const [k, val] of Object.entries(strip(motion.stagger))) codeCss.push([`--s
 for (const [k, val] of Object.entries(strip(motion.scale))) codeCss.push([`--motion-scale-${k}`, String(val)]);
 codeCss.push(['--eye-iris-idle-scale', String(motion.eye['iris-idle-scale'])]);
 codeCss.push(['--reveal-distance', refCss(motion.reveal.distance)]);
+codeCss.push(['--clock-minute-turn', `${motion.clock['minute-turn']}ms`]);
+codeCss.push(['--clock-hour-turn', `${motion.clock['hour-turn']}ms`]);
 
 // Composition: hand-placed Figma layers. A value is shared, or { desktop, mobile } (mobile goes in the Mobile block).
 codeCss.push([null, null, 'Composition (hand-placed Figma layers)']);
@@ -222,7 +224,7 @@ const mediaCss = `/* ${HEADER} */
 const styleLabel = (group) =>
   group
     .split('-')
-    .map((p) => (p.length <= 2 ? p.toUpperCase() : p[0].toUpperCase() + p.slice(1)))
+    .map((p) => (p.length <= 2 || /^x+l$/.test(p) ? p.toUpperCase() : p[0].toUpperCase() + p.slice(1)))
     .join(' ');
 const textStyleNames = new Set(figma.textStyles);
 const typeClasses = [];
@@ -295,6 +297,7 @@ export const motion = {
   eye: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.eye)).map(([k, v]) => [camel(k), v])))},
   proximity: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.proximity)).map(([k, v]) => [camel(k), v])))},
   tilt: ${JSON.stringify(strip(motion.tilt))},
+  carousel: ${JSON.stringify({ interval: sec(motion.carousel.interval) })},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

@@ -2,7 +2,7 @@
 
 ## Copy
 
-- All copy lives in `src/content/`: `site.ts` (name, SEO, nav, footer), `home.ts`, `styleguide.ts`, `work/` (case studies), later `about.ts`.
+- All copy lives in `src/content/`: `site.ts` (name, SEO, nav, footer), `home.ts`, `about.ts`, `styleguide.ts`, `work/` (case studies).
 - Components receive copy as props or import it from content. Text in JSX fails ESLint.
 - Alt text and aria labels are copy.
 - No em dashes (`npm run check:copy`).

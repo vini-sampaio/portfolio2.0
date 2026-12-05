@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/work/template', '/components', '/components/preview'];
+const pages = ['/', '/about', '/work/template', '/components', '/components/preview'];
 
 for (const path of pages) {
   test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
@@ -15,7 +15,7 @@ for (const path of pages) {
   });
 }
 
-for (const path of ['/', '/work/template', '/components', '/components/preview']) {
+for (const path of ['/', '/about', '/work/template', '/components', '/components/preview']) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     test(`no console errors or hydration mismatches on ${path} (${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });

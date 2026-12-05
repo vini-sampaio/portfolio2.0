@@ -207,6 +207,11 @@
   --component-tooltip: var(--scale-4);
 
   /* Typography Semantics (Desktop; Mobile values below the breakpoint) */
+  --display-xxl-font-size: clamp(var(--scale-72), calc(var(--fluid) * 256), var(--scale-256));
+  --display-xxl-line-height: clamp(var(--scale-56), calc(var(--fluid) * 208), var(--scale-208));
+  --display-xxl-font-weight: 300;
+  --display-xxl-font-style: normal;
+  --display-xxl-letter-spacing: clamp(-10px, calc(var(--fluid) * -10), -3px);
   --display-xl-font-size: clamp(var(--scale-64), calc(var(--fluid) * 120), var(--scale-120));
   --display-xl-line-height: clamp(var(--scale-64), calc(var(--fluid) * 120), var(--scale-120));
   --display-xl-font-weight: 300;
@@ -326,6 +331,8 @@
   --motion-scale-pop-from: 0.2;
   --eye-iris-idle-scale: 0.7;
   --reveal-distance: var(--scale-32);
+  --clock-minute-turn: 3600000ms;
+  --clock-hour-turn: 43200000ms;
 
   /* Composition (hand-placed Figma layers) */
   --hero-menu-start-min: var(--inset-lg);
@@ -341,6 +348,39 @@
   --hero-eye-width: 1.5833em;
   --hero-eye-lead-gap: 0.1217em;
   --hero-eye-lead-top: 0.175em;
+  --about-top: var(--scale-160);
+  --about-title-gap: var(--scale-24);
+  --about-bottom: var(--scale-304);
+  --about-line-gap-1: 0.069em;
+  --about-line-gap-2: 0.281em;
+  --about-line-gap-3: 0.162em;
+  --about-line-gap-4: 0.258em;
+  --about-clock-slot: 0.977em;
+  --about-clock-x: 0.504em;
+  --about-clock-y: 0.408em;
+  --about-clock-size: 0.885em;
+  --about-globe-slot: 0.935em;
+  --about-globe-x: 0.492em;
+  --about-globe-y: 0.388em;
+  --about-globe-size: 0.885em;
+  --about-card-slot: 1.08em;
+  --about-card-x: 0.47em;
+  --about-card-y: 0.366em;
+  --about-card-width: 0.94em;
+  --about-card-height: 0.85em;
+  --about-card-radius: var(--radius-md);
+  --about-brand-logo-width: 80%;
+  --about-brand-logo-top: 48%;
+  --about-brand-dots-bottom: 14.5%;
+  --about-cats-slot: 2.158em;
+  --about-cat-1-x: 0.66em;
+  --about-cat-1-y: 0.273em;
+  --about-cat-1-size: 0.967em;
+  --about-cat-1-rotate: -8.61deg;
+  --about-cat-2-x: 1.679em;
+  --about-cat-2-y: 0.358em;
+  --about-cat-2-size: 0.847em;
+  --about-cat-2-rotate: 6.99deg;
   --skills-table-height: 1059px;
   --skills-statement-width: var(--scale-776);
   --skills-bottom: var(--scale-288);
@@ -381,6 +421,9 @@
     --layout-grid-gutter: var(--scale-16);
     --layout-grid-gutter-extra: var(--scale-24);
     --layout-grid-margin: var(--scale-24);
+    --display-xxl-font-size: var(--scale-72);
+    --display-xxl-line-height: var(--scale-56);
+    --display-xxl-letter-spacing: -3px;
     --display-xl-font-size: var(--scale-64);
     --display-xl-line-height: var(--scale-64);
     --display-xl-letter-spacing: -2px;
@@ -414,6 +457,24 @@
     --hero-eye-inset: 0.1479em;
     --hero-eye-top: 0.2917em;
     --hero-eye-width: 1.1em;
+    --about-top: var(--scale-48);
+    --about-title-gap: var(--scale-32);
+    --about-bottom: var(--scale-104);
+    --about-clock-x: 0.438em;
+    --about-clock-y: 0.482em;
+    --about-clock-size: 0.794em;
+    --about-globe-slot: 0.882em;
+    --about-globe-x: 0.428em;
+    --about-globe-y: 0.482em;
+    --about-globe-size: 0.908em;
+    --about-card-radius: var(--radius-xs);
+    --about-cats-slot: 1.648em;
+    --about-cat-1-x: 0.485em;
+    --about-cat-1-y: 0.496em;
+    --about-cat-1-size: 0.737em;
+    --about-cat-2-x: 1.293em;
+    --about-cat-2-y: 0.468em;
+    --about-cat-2-size: 0.709em;
     --skills-bottom: var(--scale-120);
   }
 }

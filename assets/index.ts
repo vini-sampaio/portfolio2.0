@@ -8,6 +8,7 @@
  * Naming: <page>-<section>-<subject>[-<variant>][-fpo].<ext>  (see docs/CONTENT.md)
  */
 import sharedWorkCardPhoneFpo from './shared/shared-work-card-phone-fpo.jpg';
+import aboutHeroBrand01Fpo from './about/about-hero-brand-01-fpo.jpg';
 import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
@@ -22,6 +23,9 @@ export const assets = {
       gallery01: workDetailTemplateGallery01Fpo,
     },
   },
-  about: {},
+  about: {
+    /** Placeholder brand logo from the Figma About hero (cropped to the logo). */
+    heroBrand01: aboutHeroBrand01Fpo,
+  },
   lab: {},
 } as const;

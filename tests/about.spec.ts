@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('About hero', () => {
+  test('h1 "About me"; the statement is read once as a sentence', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('About me');
+    await expect(page.locator('[data-section="about-hero"] .visually-hidden')).toHaveText('10 years designing. Global brands. 2 cats supervising.');
+    // the visual words are hidden from assistive tech
+    const visible = await page.locator('[data-section="about-hero"] span[data-line] > span[aria-hidden="true"]').count();
+    expect(visible).toBeGreaterThan(5);
+  });
+
+  test('the clock shows the current time', async ({ page }) => {
+    await page.goto('/about');
+    const clock = page.locator('[data-section="about-hero"] svg[data-running]');
+    await expect(clock).toHaveCount(1);
+    // minute hand angle (drawn at 60 deg) vs the real minutes
+    const { angle, expected } = await clock.evaluate((svg) => {
+      const hand = svg.querySelectorAll('path')[svg.querySelectorAll('path').length - 1];
+      const m = new DOMMatrix(getComputedStyle(hand).transform);
+      const rotation = (Math.atan2(m.b, m.a) * 180) / Math.PI;
+      const now = new Date();
+      return { angle: (((60 + rotation) % 360) + 360) % 360, expected: (now.getMinutes() * 6 + now.getSeconds() / 10) % 360 };
+    });
+    const diff = Math.min(Math.abs(angle - expected), 360 - Math.abs(angle - expected));
+    expect(diff).toBeLessThan(3);
+  });
+
+  test('brands gallery: the dots are buttons that change the logo', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'the card shows no dots on mobile (Figma)');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    const gallery = page.getByRole('group', { name: 'Brands I worked with' });
+    const dots = gallery.getByRole('button');
+    await expect(dots).toHaveCount(8);
+    await dots.nth(2).click();
+    await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
+    await expect(gallery.locator('img[data-active]')).toHaveCount(1);
+    expect(await gallery.locator('img').nth(2).getAttribute('data-active')).not.toBeNull();
+  });
+
+  test('brands gallery advances on its own', async ({ page }) => {
+    await page.goto('/about');
+    const active = () => page.locator('[data-section="about-hero"] [role="group"] img').evaluateAll((els) => els.findIndex((e) => e.hasAttribute('data-active')));
+    expect(await active()).toBe(0);
+    await page.mouse.move(1, 1);
+    await expect.poll(active, { timeout: 8000 }).toBe(1);
+  });
+});

@@ -1,0 +1,260 @@
+/*
+ * About hero (Figma 148:6091 desktop, 165:997 mobile). Every value is a token; hand-placed layers
+ * are composition tokens (--about-*), in em of the statement so they scale with it (Display XXL is
+ * fluid below 1424px).
+ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--about-title-gap);
+  padding: var(--about-top) var(--layout-margin-min) var(--about-bottom);
+}
+
+.title {
+  composes: type-h2 from global;
+  color: var(--body-body-inverted);
+}
+
+.statement {
+  composes: type-display-xxl from global;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: var(--titles-titles-inverted);
+  white-space: pre;
+}
+
+.line {
+  display: block;
+}
+
+.line[data-tone='dark'] {
+  color: var(--titles-titles-primary);
+}
+
+.line[data-line='2'] {
+  margin-top: var(--about-line-gap-1);
+}
+
+.line[data-line='3'] {
+  margin-top: var(--about-line-gap-2);
+}
+
+.line[data-line='4'] {
+  margin-top: var(--about-line-gap-3);
+}
+
+.line[data-line='5'] {
+  margin-top: var(--about-line-gap-4);
+}
+
+/* ---------- slots: the gap a graphic takes in its line; graphics hang from the line top, placed by their centre ---------- */
+
+.slot {
+  position: relative;
+  display: inline-block;
+  height: 0;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.slot > * {
+  position: absolute;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.clockSlot {
+  width: var(--about-clock-slot);
+}
+
+.clock {
+  top: var(--about-clock-y);
+  left: var(--about-clock-x);
+  width: var(--about-clock-size);
+}
+
+.globeSlot {
+  width: var(--about-globe-slot);
+}
+
+.globe {
+  top: var(--about-globe-y);
+  left: var(--about-globe-x);
+  width: var(--about-globe-size);
+}
+
+.cardSlot {
+  width: var(--about-card-slot);
+}
+
+.card {
+  top: var(--about-card-y);
+  left: var(--about-card-x);
+}
+
+.catsSlot {
+  width: var(--about-cats-slot);
+}
+
+.catOne {
+  top: var(--about-cat-1-y);
+  left: var(--about-cat-1-x);
+  width: var(--about-cat-1-size);
+  rotate: var(--about-cat-1-rotate);
+}
+
+.catTwo {
+  top: var(--about-cat-2-y);
+  left: var(--about-cat-2-x);
+  width: var(--about-cat-2-size);
+  rotate: var(--about-cat-2-rotate);
+}
+
+/* artwork colors */
+.dark {
+  fill: var(--button-artwork-dark);
+}
+
+.light {
+  fill: var(--button-artwork-light);
+}
+
+.blue {
+  fill: var(--background-background-secondary);
+}
+
+/* ---------- clock: real time, real speed ---------- */
+
+.hourHand,
+.minuteHand {
+  transform-box: view-box;
+}
+
+.clock[data-running] .minuteHand {
+  animation: turn-minute var(--clock-minute-turn) linear var(--_minute-delay) infinite;
+}
+
+.clock[data-running] .hourHand {
+  animation: turn-hour var(--clock-hour-turn) linear var(--_hour-delay) infinite;
+}
+
+/* the hands are drawn at 2 and 10 o'clock: start from 12, then a full turn */
+@keyframes turn-minute {
+  from {
+    transform: rotate(-60deg);
+  }
+
+  to {
+    transform: rotate(300deg);
+  }
+}
+
+@keyframes turn-hour {
+  from {
+    transform: rotate(-305deg);
+  }
+
+  to {
+    transform: rotate(55deg);
+  }
+}
+
+@media (--reduced-motion) {
+  .clock[data-running] .minuteHand,
+  .clock[data-running] .hourHand {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- brands card ---------- */
+
+.brands {
+  width: var(--about-card-width);
+  height: var(--about-card-height);
+  border-radius: var(--about-card-radius);
+  background: var(--surface-surface-tertiary);
+}
+
+.logos {
+  position: absolute;
+  top: var(--about-brand-logo-top);
+  left: 50%;
+  width: var(--about-brand-logo-width);
+  aspect-ratio: 196 / 79;
+  transform: translate(-50%, -50%);
+}
+
+.logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.logo[data-active] {
+  opacity: 1;
+}
+
+.brandDots {
+  position: absolute;
+  bottom: var(--about-brand-dots-bottom);
+  left: 50%;
+  display: flex;
+  gap: var(--gap-sm);
+  transform: translateX(-50%);
+}
+
+.brandDot {
+  position: relative;
+  width: var(--scale-8);
+  height: var(--scale-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-surface-primary);
+  cursor: pointer;
+}
+
+/* a larger hit area than the drawn dot */
+.brandDot::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--scale-8) * -1);
+}
+
+.brandDot[data-active] {
+  width: var(--scale-32);
+}
+
+@media (--motion-ok) {
+  .logo {
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+
+  .brandDot {
+    transition: width var(--duration-fast) var(--ease-out);
+  }
+}
+
+@media (--mobile) {
+  .title {
+    font-size: var(--body-m-font-size);
+    font-weight: var(--body-m-font-weight);
+    line-height: var(--body-m-line-height);
+    letter-spacing: var(--body-m-letter-spacing);
+  }
+
+  .brandDots {
+    display: none;
+  }
+
+  .logos {
+    top: 50%;
+  }
+}

@@ -22,6 +22,7 @@ export const motion = {
   eye: {"travelX":0.19,"travelY":0.18,"fullTravel":1.4,"follow":0.18,"return":0.06,"idleDelay":1500,"irisIdleScale":0.7},
   proximity: {"radius":1.416,"weightMax":700,"widthMax":125,"scaleMax":1.06,"tracking":-0.0772,"follow":0.2},
   tilt: {"max":12,"perspective":900},
+  carousel: {"interval":3},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
 } as const;
@@ -1430,6 +1431,28 @@ export const dimensionTokens = [
 ] as const;
 
 export const typeStyles = [
+  {
+    "name": "Typography/Display XXL",
+    "label": "Display XXL",
+    "group": "display-xxl",
+    "className": "type-display-xxl",
+    "desktop": {
+      "fontSize": 256,
+      "lineHeight": 208,
+      "fontWeight": 300,
+      "italic": false,
+      "fontStyleName": "Light",
+      "letterSpacing": -10
+    },
+    "mobile": {
+      "fontSize": 72,
+      "lineHeight": 56,
+      "fontWeight": 300,
+      "italic": false,
+      "fontStyleName": "Light",
+      "letterSpacing": -3
+    }
+  },
   {
     "name": "Typography/Display XL",
     "label": "Display XL",

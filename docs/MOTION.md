@@ -44,6 +44,7 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 |---|---|
 | Menu | Rides up with the page until stuck (transform). Compact: name fades and lifts out (`--duration-base`), eye pops from `motion.scale.popFrom` with the overshoot ease, the pill resizes with a Motion layout animation (`gentle` spring). |
 | MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
+| Work detail images | Every image but the first rises and fades in when scrolled into view: `reveal`, `inView`, once. Reduced motion: fade only. |
 | Home My work cards | Appear one by one when the grid is reached: `reveal` (rise `--reveal-distance` and fade, `gentle` spring), `stagger('loose')`, once. Reduced motion: fade only. |
 | Home skills card tilt | Under the mouse a card leans toward it (`motion.tilt.max` degrees, `perspective`), same size; `snappy` spring. Reduced motion: none. |
 | Home skills cards | Thrown from a stack at the table centre to their places when the table scrolls into view: transform transition `--duration-slower` `--ease-out`, top card first, `--stagger-loose` apart, once. Reduced motion: in place. |

@@ -35,3 +35,13 @@ test.describe('Work detail template', () => {
     await expect(page.locator('#work a').first()).toHaveAttribute('href', '/work/template');
   });
 });
+
+test('the first image is still; the others appear as they scroll in', async ({ page }) => {
+  await page.goto('/work/template');
+  const figures = page.locator('main figure');
+  const opacity = (i: number) => figures.nth(i).evaluate((e) => Number(getComputedStyle(e).opacity));
+  expect(await opacity(0)).toBe(1);
+  expect(await opacity(1)).toBeLessThan(1);
+  await figures.nth(1).scrollIntoViewIfNeeded();
+  await expect.poll(() => opacity(1), { timeout: 5000 }).toBe(1);
+});

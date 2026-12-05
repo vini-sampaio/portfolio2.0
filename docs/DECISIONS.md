@@ -8,7 +8,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 |---|---|
 | Route | `/work/[slug]`, statically generated from content. The template is a real page at `/work/template`, noindex and never listed, so it always shows what a new study starts from. |
 | Content model | A case study is data: hero fields, a card for lists, and `sections` in page order (image, intro, blocks), so the page order and the number of sections are free per study. |
-| Images | Figma "image" frames: inset by `layout/grid-gutter`, `radius/xl`, at the image's own proportions (Figma's 1856x1035.9 is the photo's 2752x1536). The first image loads with priority. |
+| Images | Figma "image" frames: inset by `layout/grid-gutter`, `radius/xl`, at the image's own proportions (Figma's 1856x1035.9 is the photo's 2752x1536). The first image loads with priority. The others rise and fade in as they scroll into view, once (review; the homepage card reveal); the first, already on screen, stays still. |
 | Other Projects | Every other case study; with none yet, the template shows three FPO cards of itself and a real study shows none. |
 | Top of the page | `MenuSpacer` (menu clearance 80, mobile 64), as Figma's menu container. |
 | Template copy | Figma's placeholder text, all `fpo()`. |

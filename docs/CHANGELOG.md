@@ -2,6 +2,9 @@
 
 ## 2026-12-05
 
+### Phase 4: work images appear on scroll (review)
+- Work detail images after the first rise and fade in as they scroll into view.
+
 ### Phase 4: Work Detail template
 - `/work/[slug]` with the case study model (`src/content/work/types.ts`) and `_template.ts` (Figma copy, FPO) at `/work/template`, noindex.
 - `WorkImage` (`src/sections/work/`), FPO gallery image.

@@ -1,0 +1,35 @@
+# Pages
+
+Built page by page, section by section, desktop first then mobile. Each section is reviewed against Figma before the next starts.
+
+Status: `todo` · `building` · `review` · `done`
+
+## 1. Homepage `/`
+
+Figma: Desktop-home `74:1202`, Mobile-home `133:263`
+
+| Section | Figma (desktop / mobile) | Desktop | Mobile |
+|---|---|---|---|
+| Hero (proximity headline, eyes, scalable badge, curves, Menu) | 74:1203 / 133:264 | todo | todo |
+| Skills, "The cards in my hand" (card throw) | 74:1226 / 133:265 + 133:266 | todo | todo |
+| My work (staggered reveal) | 74:1248 / 133:267 | todo | todo |
+| Footer | 202:9625 / 202:9805 | todo | todo |
+
+## 2. Work Detail template `/work/template`
+
+Figma: Desktop-project `126:3931`, Mobile-project `126:4322`. FPO content, noindex. Duplicated into real case studies later (docs/CONTENT.md).
+
+## 3. About `/about`
+
+Figma: Desktop-about `148:6090`, Mobile-about `165:995`.
+
+## 4. Lab `/lab`
+
+Later. Route reserved in `src/content/site.ts` (menu link hidden until it exists), `assets/lab/` ready.
+
+## Other routes
+
+| Route | Status |
+|---|---|
+| `/components` style guide | foundations done (Phase 1), components added in Phase 2 |
+| 404, sitemap, robots, OG images | Launch phase |

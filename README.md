@@ -1,34 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vini Sampaio Portfolio
 
-## Getting Started
+Next.js (App Router) + TypeScript, CSS Modules on tokens generated from Figma, Motion and Lenis.
+Project rules for people and agents: [CLAUDE.md](CLAUDE.md).
 
-First, run the development server:
+## Setup
+
+Requires Node 24+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx playwright install chromium   # once, for tests and Figma comparisons
+npm run dev                       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Homepage: `/`
+- Style guide (not linked, not indexed): `/components`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-## Learn More
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` / `start` | Production build and server |
+| `npm run tokens` | Regenerate CSS variables, breakpoints, type classes and `tokens.ts` from `tokens/*.json` |
+| `npm run icons` | Re-download every icon in `src/components/Icon/icons.json` |
+| `npm run icon:add -- <name>` | Add a Material Symbol (snake_case name from fonts.google.com/icons) |
+| `npm run fpo` | Regenerate `docs/FPO.md` |
+| `npm run lint` | ESLint, Stylelint (token-only values) and the em dash check |
+| `npm run typecheck` | TypeScript |
+| `npm run test` | Playwright: tokens vs Figma at 1920 and 390, axe accessibility |
+| `npm run figma:compare -- --figma <png> --url <path> --selector <css>` | Figma vs build, side by side and overlay, in `comparisons/` |
+| `npm run check` | typecheck + lint + test |
 
-To learn more about Next.js, take a look at the following resources:
+`npm run test` and `figma:compare` use a dev server on port 3100 (tests start it automatically).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+tokens/            Figma export, code-only tokens, generator
+assets/<page>/     images per page, assets/index.ts is the only path registry
+src/app/           routes (/, /components, /work/[slug] later, /about later)
+src/components/    one folder per Figma component, with its .demo.tsx
+src/sections/      page sections built from components
+src/content/       all copy
+src/motion/        motion presets, frame loop, MotionProvider (Lenis)
+src/styleguide/    the /components page
+src/three/         3D slot (later)
+docs/              tokens, components, motion, pages, content, decisions, FPO, changelog
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel, framework preset Next.js, no extra settings. Every branch gets a preview URL.

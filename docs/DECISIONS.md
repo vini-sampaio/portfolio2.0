@@ -1,0 +1,23 @@
+# Decisions
+
+Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
+
+## 2026-12-05 (kickoff and Phase 0)
+
+| Topic | Decision |
+|---|---|
+| Annotation numbers vs Figma | Figma wins for every size, spacing and timing. Annotations define behaviour. Annotation distances are scaled to Figma sizes. All resulting numbers become tokens. |
+| Eye idle | After 1.5s still, the iris shrinks 30% (scale 0.7). Combines the eye annotation (1.5s) and the Menu annotation (30%). |
+| Motion exceptions | The hero proximity headline may animate weight, width and letter spacing. The menu resize uses a transform-based layout animation. |
+| Contrast | Blue #0000ff on black (2.4:1) accepted for now: footer "Say hi!", black words on blue in About. An alternative design will follow. |
+| Breakpoints | One breakpoint at 1024px. Mobile mode below. Content column capped at 1312px; display type fluid between 1024 and 1920. |
+| Icons | Material Symbols as SVG. Outlined (not specified, default), weight 300, grade -25, optical size 24, fill 0, 24px. Verified: matches the Figma chevron path. |
+| Menu | "Work" scrolls to the My work section on the homepage. "Lab" is hidden until the Lab page exists. |
+| Text style weights | Mobile weights match Desktop for every style (fixed in Figma: h4, h5, display-m, h1, body-s). |
+| Figma names | Fixed in Figma: variable typos (tertriary, furface, title-primary, stroke group), lowercase variant properties and values, Button `Type` renamed to `variant`, `Property 1` replaced by `state` / `device` / `suit`. |
+| Footer button | "Copy email" uses Surface black on the black footer (was blue). Changed in Figma too. |
+| Pages | About is in scope (frames renamed Desktop-about and Mobile-about), after Work Detail and before Lab. |
+| Language, hosting | English only. Vercel. |
+| Styling | CSS Modules + generated CSS variables, no Tailwind (same model as the Lix project). |
+| Style guide | `/components` ships to production, noindex, no menu link. |
+| Proposal token | `Accent/accent-orange (Option B proposal)` excluded until decided. |

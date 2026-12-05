@@ -58,10 +58,10 @@
   "composition": {
     "$comment": "Layers that Figma places by hand (no auto layout), measured in the Figma frames at 1920 (desktop) and 390 (mobile). Sizes inside text are em of that text, so they scale with it. Emitted as --<group>-<name>.",
     "hero": {
-      "$comment": "Home hero. menu-start, menu-gap and bottom frame the headline (Figma: menu at 224, headline 16 below it, 200 to the section end; mobile auto layout). The badge and eyes sit in slots inside the headline lines: slot = the gap between the words, inset = from the slot start, top = from the line top. eye-lead hangs left of the word eye (desktop only).",
-      "menu-start": { "desktop": "{scale/224}", "mobile": "{scale/96}" },
+      "$comment": "Home hero. The hero fills the screen and the menu plus headline sit vertically centred in it: menu-gap between them (Figma), lines = headline lines (4 desktop, 5 mobile), menu-start-min = the highest the menu may start on short screens (its stick position). The badge and eyes sit in slots inside the headline lines: slot = the gap between the words, inset = from the slot start, top = from the line top. eye-lead hangs left of the word eye (desktop only).",
+      "menu-start-min": { "desktop": "{inset/lg}", "mobile": "{inset/sm}" },
       "menu-gap": { "desktop": "{gap/md}", "mobile": "{gap/xl}" },
-      "bottom": { "desktop": "{scale/200}", "mobile": "{scale/136}" },
+      "lines": { "desktop": "4", "mobile": "5" },
       "badge-slot": { "desktop": "1.4042em", "mobile": "1.1542em" },
       "badge-inset": { "desktop": "0.2183em", "mobile": "0.1563em" },
       "badge-top": { "desktop": "0.1167em", "mobile": "0.1458em" },

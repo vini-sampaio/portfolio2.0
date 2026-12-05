@@ -12,16 +12,36 @@ test.describe('Home hero', () => {
     for (const el of await visual.all()) await expect(el).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test('frames the headline as in Figma: menu start, headline below it, section height', async ({ page }, info) => {
+  for (const [width, height] of [[1920, 1080], [1512, 860], [1024, 600]] as const) {
+    test(`desktop ${width}x${height}: the hero fills the screen, menu and headline vertically centred`, async ({ page }, info) => {
+      test.skip(isMobile(info.project.name), 'desktop sizes');
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const r = await page.evaluate(() => {
+        const menu = document.querySelector('body > header nav')!.getBoundingClientRect();
+        const lines = [...document.querySelectorAll('[data-section="hero"] [data-proximity] > span')].filter((l) => l.getBoundingClientRect().width > 0);
+        const first = lines[0].getBoundingClientRect();
+        const last = lines[lines.length - 1].getBoundingClientRect();
+        return { above: menu.top, below: innerHeight - last.bottom, gap: first.top - menu.bottom, hero: document.querySelector('[data-section="hero"]')!.getBoundingClientRect().height };
+      });
+      expect(Math.abs(r.above - r.below)).toBeLessThan(1);
+      expect(r.gap).toBeCloseTo(16, 0);
+      expect(r.hero).toBeCloseTo(height, 0);
+    });
+  }
+
+  test('mobile: the hero fills the screen, menu and headline vertically centred', async ({ page }, info) => {
+    test.skip(!isMobile(info.project.name), 'mobile');
     await page.goto('/');
-    const hero = (await page.locator('[data-section="hero"]').boundingBox())!;
-    const menu = (await page.locator('body > header nav').boundingBox())!;
-    const line = (await page.locator('[data-section="hero"] [data-proximity]:visible > span').first().boundingBox())!;
-    if (isMobile(info.project.name)) {
-      expect([menu.y, line.y, hero.height]).toEqual([96, 176, 552]);
-    } else {
-      expect([menu.y, line.y, hero.height]).toEqual([224, 288, 968]);
-    }
+    const r = await page.evaluate(() => {
+      const menu = document.querySelector('body > header nav')!.getBoundingClientRect();
+      const lines = [...document.querySelectorAll('[data-section="hero"] [data-proximity] > span')].filter((l) => l.getBoundingClientRect().width > 0);
+      const first = lines[0].getBoundingClientRect();
+      const last = lines[lines.length - 1].getBoundingClientRect();
+      return { above: menu.top, below: innerHeight - last.bottom, gap: first.top - menu.bottom };
+    });
+    expect(Math.abs(r.above - r.below)).toBeLessThan(1);
+    expect(r.gap).toBeCloseTo(32, 0);
   });
 
   test('the badge and the eyes sit between the words', async ({ page }, info) => {

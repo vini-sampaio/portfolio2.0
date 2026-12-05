@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+### Phase 3: hero vertical centring (review)
+- The hero fills the screen; menu and headline vertically centred at any resolution (menu start computed in CSS, server-rendered). The horizontal centring changes made by mistake were reverted.
+- Tests: equal space above and below at 1920x1080, 1512x860, 1024x600 and mobile.
+
 ### Phase 3: home My work
 - `HomeWork`: "My Work" title and the project grid (`#work`, the menu Work link), alternating wide and narrow cards, one-by-one reveal; mobile stack of open cards.
 - Placeholder projects in `home.work`.

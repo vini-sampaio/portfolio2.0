@@ -328,9 +328,9 @@
   --reveal-distance: var(--scale-32);
 
   /* Composition (hand-placed Figma layers) */
-  --hero-menu-start: var(--scale-224);
+  --hero-menu-start-min: var(--inset-lg);
   --hero-menu-gap: var(--gap-md);
-  --hero-bottom: var(--scale-200);
+  --hero-lines: 4;
   --hero-badge-slot: 1.4042em;
   --hero-badge-inset: 0.2183em;
   --hero-badge-top: 0.1167em;
@@ -403,9 +403,9 @@
     --body-s-font-size: var(--scale-12);
     --body-s-line-height: var(--scale-16);
     --frame-unit: calc(100vw / 390);
-    --hero-menu-start: var(--scale-96);
+    --hero-menu-start-min: var(--inset-sm);
     --hero-menu-gap: var(--gap-xl);
-    --hero-bottom: var(--scale-136);
+    --hero-lines: 5;
     --hero-badge-slot: 1.1542em;
     --hero-badge-inset: 0.1563em;
     --hero-badge-top: 0.1458em;

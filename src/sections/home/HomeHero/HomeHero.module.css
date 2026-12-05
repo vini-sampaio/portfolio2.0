@@ -1,23 +1,35 @@
 /*
  * Home hero (Figma 74:1203 desktop, 133:264 mobile). Every value is a token; the hand-placed
- * layers (menu start, badge and eye slots) are composition tokens (--hero-*).
+ * layers (badge and eye slots) are composition tokens (--hero-*).
  * Desktop: Display XL, scales with the content column below 1424px (fluid type), so everything
  * in the headline is in em. Mobile: Display S, as in Figma.
  */
 
-/* the menu starts where the hero places it (server-rendered, no jump) */
+/*
+ * The hero fills the screen; the menu and the headline, as one group, are vertically centred in it.
+ * The menu starts at (screen height - group height) / 2 (server-rendered, no jump), never above
+ * its stick position; the hero adds the same space below the headline.
+ */
 :global(body):has(.hero) {
-  --menu-start: var(--hero-menu-start);
+  --_hero-lines: calc(var(--hero-lines) * var(--display-xl-line-height));
+  --_hero-group: calc(var(--scale-48) + var(--hero-menu-gap) + var(--_hero-lines));
+  --menu-start: max(var(--hero-menu-start-min), calc((100svh - var(--_hero-group)) / 2));
+}
+
+@media (--mobile) {
+  :global(body):has(.hero) {
+    --_hero-lines: calc(var(--hero-lines) * var(--display-s-line-height));
+  }
 }
 
 .hero {
-  --_top: calc(var(--hero-menu-start) + var(--scale-48) + var(--hero-menu-gap));
+  --_top: calc(var(--menu-start) + var(--scale-48) + var(--hero-menu-gap));
 
   position: relative;
   display: flex;
   justify-content: center;
   padding-top: var(--_top);
-  padding-bottom: var(--hero-bottom);
+  padding-bottom: var(--menu-start);
   padding-inline: var(--layout-margin-min);
 }
 

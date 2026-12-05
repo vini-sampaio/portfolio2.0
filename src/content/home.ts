@@ -10,13 +10,13 @@ export const home = {
     /** The h1 as read by screen readers (the visual lines below are decorative copies). */
     headline: 'Designer who ships scalable and eye catching experiences',
     /**
-     * Visual lines, as broken in Figma. Trailing spaces are Figma's and kept: they shift those lines
-     * by half a space. Slots: badge between scalable and and; eye between eye and catching;
+     * Visual lines, as broken in Figma, each centred on the screen (Figma's trailing spaces dropped:
+     * they pushed two lines off centre). Slots: badge between scalable and and; eye between eye and catching;
      * eye-lead hangs left of eye (desktop only).
      */
     lines: {
-      desktop: [['Designer who ships '], ['scalable', { slot: 'badge' }, 'and '], [{ slot: 'eye-lead' }, 'eye', { slot: 'eye' }, 'catching'], ['experiences']],
-      mobile: [['Designer'], ['who ships'], ['scalable', { slot: 'badge' }, 'and '], ['eye', { slot: 'eye' }, 'catching'], ['experiences']],
+      desktop: [['Designer who ships'], ['scalable', { slot: 'badge' }, 'and'], [{ slot: 'eye-lead' }, 'eye', { slot: 'eye' }, 'catching'], ['experiences']],
+      mobile: [['Designer'], ['who ships'], ['scalable', { slot: 'badge' }, 'and'], ['eye', { slot: 'eye' }, 'catching'], ['experiences']],
     } satisfies Record<'desktop' | 'mobile', HeroLinePart[][]>,
   },
   /** My work (Figma Desktop-home 74:1248, Mobile-home 133:267). Projects are placeholders until the case studies exist (Phase 4). */

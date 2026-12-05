@@ -19,7 +19,7 @@
 ```
 assets/
   index.ts        the only place asset paths are written
-  shared/         used on two or more pages (eye, card suits, logo)
+  shared/         used on two or more pages (placeholder work image, logo)
   home/
   work-detail/
   about/
@@ -37,6 +37,8 @@ public/media/<page>/   files fetched by URL at runtime (video, .glb)
 | `about-references-cat-02.jpg` | About, references section |
 
 Rasters go in at 2x; `next/image` serves AVIF or WebP at the right size. SVGs keep their Figma export.
+
+Artwork that takes token colors or moves (eye, card suits, scalable badge) is not an asset file: its Figma geometry lives as inline SVG in the component folder, colored by CSS.
 
 ## Duplicating the Work Detail template into a case study
 

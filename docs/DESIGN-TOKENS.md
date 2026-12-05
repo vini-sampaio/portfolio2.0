@@ -99,6 +99,10 @@ Every unlinked design value on the Components page and in the page frames was li
 | Work-Hero metadata gap | 8 | `gap/sm` |
 | Mobile-home section padding | 64 | `scale/64` |
 | Eye artwork (white, iris, pupil) | #fff, #000 | `Button/Artwork/light`, `Button/Artwork/dark` |
+| hero-scalable-icon circle and brackets (batch 3) | primitives neutral/000, neutral/1500 | `Button/Artwork/dark`, `Button/Artwork/light` |
+| card-work height (batch 3) | 478 | `scale/480` |
+| card-home-skills size (batch 3) | 278 x 320 | `scale/280` x `scale/320` |
+| card suits in card-home-skills (batch 3) | 56, 10 from the corners | `scale/56`, moved to 8 (positions can't take variables) |
 | Card pupils | #1a00ff | `Surface/surface-secondary` (#0000ff) |
 | Chevron icon | #1f1f1f | `Titles/titles-primary` |
 | Homepage curves | white stroke | `Stroke/stroke-primary` |
@@ -110,6 +114,7 @@ Every unlinked design value on the Components page and in the page frames was li
 |---|---|
 | Disabled opacity 0.45 | Figma has no opacity variables; code token `--opacity-disabled`. |
 | Illustration geometry (scalable badge arrow stroke 7, curve strokes 100 and 42) | Artwork, exported as SVG. Colors are linked. |
+| hero-scalable-icon size 118 | Artwork; the hero sets the displayed size (Phase 3). |
 | About expressive headline (260px and 70.5px, line height 80%) and Mobile-about statement | No text style comes close. Handled in the About phase, probably as a new Display XXL style. |
 | Loading label opacity 0 | A state, not a design value. |
 | Component set frames (purple dashed border, radius 5, padding 20) | Figma's component set chrome, not part of any component. |

@@ -46,6 +46,8 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 | MenuButton | Hover fill fades in, press scales to `--motion-scale-press`. |
 | HomeEye | Pupils follow the pointer (`motion.eye`, `damp`), irises shrink 30% after 1.5s idle (`--duration-slower`), grow back in `--duration-base`. |
 | Copy email | Label and icon swap to Copied and a check for `--duration-hold`. |
+| HeroScalableIcon | On hover each bracket turns a quarter about its own pivot (`--duration-slow`, `--ease-overshoot`) and lands on the Figma hover state. Reduced motion: jumps. |
+| CardWork | Desktop hover or keyboard focus: the image lifts by the content height and settles on Figma's crop (`--duration-base`, `--ease-out`); the white surface and content fade in (`--duration-fast`); title, description and button rise `--reveal-distance` with overshoot (`--duration-slow`), the button `--stagger-base` later. Reduced motion: fades only. |
 | Button | Hover fill fades in (`--duration-fast`). Press scales to `--motion-scale-press` and returns with `--ease-overshoot`. Trailing icon nudges `--gap-xs` forward on hover with overshoot. Loading spinner rotates once per `--duration-slower`. |
 
 ## Programmatic scrolling

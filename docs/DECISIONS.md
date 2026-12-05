@@ -2,6 +2,25 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-05 (Phase 2, batch 3: cards and hero badge)
+
+| Topic | Decision |
+|---|---|
+| Figma: unlinked sizes | Linked to the nearest variable, same rule as before: card-work height 478 to `scale/480`, card-home-skills 278x320 to `scale/280` x `scale/320`, card suits in the skill card to `scale/56`. |
+| Figma: suit offset | Suits sat 10px from the card corners. Positions can't take variables, so they moved to 8 (`scale/8`, ties round down). |
+| Figma: badge colors | hero-scalable-icon used the primitives neutral/000 and 1500; rebound to `Button/Artwork/dark` and `light`, the colors of the eye next to it in the hero. |
+| Badge size | The component is 118px (artwork, not linked). The hero sets its size in Phase 3; the style guide shows it at `scale/120`. |
+| Badge hover | Figma has two states only. The hover bracket is the default one turned 90 degrees, so each bracket rotates a quarter about a pivot solved from both states; it lands exactly on Figma (test checks under 0.5px). |
+| card-home-skills device | The Figma desktop and mobile variants are identical, so the component has no breakpoint change. |
+| card-home-skills suit | Figma swaps the nested suit per card; in code it is a `suit` prop. Labels and suits per card live in `home.skills`. |
+| card-work hover motion | Transform only. The image lifts by the content height and zooms to reproduce Figma's re-crop of the shorter image box, measured per card, so the hover frame matches Figma at any width. |
+| card-work corners | Kept as Figma: the image has `radius/lg` and the card `radius/xl`, so the visible top corners are 24 and, when open, the bottom ones 32. |
+| card-work button on hover | Stays in its default look, as in the Figma hover state. |
+| card-work link | The whole card is clickable through an empty link over it, named by the title and described by the description. A whole-card `<a>` failed axe (visible text not in the accessible name). The image is decorative (`alt=""`). |
+| Button inside a link | New `presentational` Button: a span with the button's look, hidden from assistive tech, so cards don't nest interactive elements. Not a Figma variant. |
+| Touch at desktop width | Devices without hover show card-work open, like mobile, so the text is never unreachable. |
+| card-work CTA copy | Figma says "More About Me" on the work card; kept in the style guide demo, the real label comes with the My work section. |
+
 ## 2026-12-05 (Phase 2, batch 2: eye, Menu, Footer)
 
 | Topic | Decision |

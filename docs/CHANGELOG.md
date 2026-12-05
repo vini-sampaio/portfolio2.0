@@ -2,6 +2,17 @@
 
 ## 2026-12-05
 
+### Phase 2, batch 3: cards and hero badge
+- `CardSuit` and `CardHomeSkills` (in `src/components/CardHomeSkills/`), skill labels and suits in `home.skills`.
+- `HeroScalableIcon` with the quarter-turn hover.
+- `CardWork`: desktop hover reveal (transform only, measured lift and crop), always open on mobile and touch, one link over the card.
+- `Button` `presentational` (non-interactive look-alike for use inside links).
+- FPO asset `assets/shared/shared-work-card-phone-fpo.jpg` (from the Figma card image).
+- Figma: card-work, card-home-skills and suit sizes linked to variables; suits moved to 8px from the corners; badge colors rebound to `Button/Artwork/*`.
+- Compare scripts wait for lazy images. New Figma refs and manifests for the four components plus the mobile work card.
+- Style guide: tighter demo panels on mobile. `transformOrigin` added to the React SVG types.
+- Tests: card-work link, reveal, focus and mobile layout; badge lands on the Figma hover geometry; skill card size and suit corners.
+
 ### Phase 2, batch 2: eye, Menu, Footer
 - `HomeEye` with cursor follow and idle iris, one shared controller and frame loop. Tokens `motion.eye`, `--eye-iris-idle-scale`.
 - `Menu` (sticky, compact on scroll, Motion layout resize), `MenuBar`, `MenuButton`, `MenuSpacer`, `--menu-clearance`. In the root layout.

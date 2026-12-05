@@ -1,0 +1,94 @@
+{
+  "$comment": "Tokens that Figma has no variables for. Edit here, then run npm run tokens. Values that reference Figma use {figma/name}. See docs/DESIGN-TOKENS.md.",
+
+  "exclude": [
+    "Accent/accent-orange (Option B proposal)"
+  ],
+
+  "font": {
+    "family-sans": "var(--font-mona-sans), system-ui, sans-serif",
+    "family-mono": "ui-monospace, monospace"
+  },
+
+  "breakpoints": {
+    "$comment": "Below desktop: Mobile mode and mobile layouts. From desktop up: Desktop mode.",
+    "desktop": 1024
+  },
+
+  "layout": {
+    "$comment": "content-max is derived from the Figma Desktop grid (12 x 80 + 11 x 32). margin-min is the smallest desktop side margin; grid-margin grows from it to 304px at 1920.",
+    "content-max": "derived:grid",
+    "margin-min": "{layout/grid-gutter-extra}",
+    "fluid-reference": 1312
+  },
+
+  "z-index": {
+    "base": 0,
+    "raised": 1,
+    "decoration": 2,
+    "menu": 100,
+    "overlay": 200,
+    "skip-link": 300
+  },
+
+  "opacity": {
+    "$comment": "disabled comes from the Button component description in Figma (45% layer opacity).",
+    "disabled": 0.45
+  },
+
+  "icon": {
+    "$comment": "Material Symbols defaults, from the chevron in the Button component.",
+    "style": "outlined",
+    "weight": 300,
+    "grade": -25,
+    "optical-size": 24,
+    "fill": 0,
+    "size": "{scale/24}"
+  },
+
+  "focus": {
+    "ring-width": "{scale/2}",
+    "ring-offset": "{scale/2}"
+  },
+
+  "motion": {
+    "duration": {
+      "$comment": "Milliseconds.",
+      "instant": 100,
+      "fast": 200,
+      "base": 350,
+      "slow": 600,
+      "slower": 1000
+    },
+    "ease": {
+      "$comment": "Cubic bezier control points.",
+      "standard": [0.2, 0, 0, 1],
+      "out": [0.16, 1, 0.3, 1],
+      "in": [0.7, 0, 0.84, 0],
+      "overshoot": [0.34, 1.56, 0.64, 1]
+    },
+    "spring": {
+      "$comment": "Motion springs. snappy for UI state, playful for hover and pops (visible overshoot), gentle for large moves, land for things thrown into place.",
+      "snappy": { "stiffness": 500, "damping": 34, "mass": 1 },
+      "playful": { "stiffness": 380, "damping": 16, "mass": 1 },
+      "gentle": { "stiffness": 140, "damping": 22, "mass": 1 },
+      "land": { "stiffness": 200, "damping": 18, "mass": 1.2 }
+    },
+    "stagger": {
+      "$comment": "Seconds between children.",
+      "tight": 0.04,
+      "base": 0.08,
+      "loose": 0.14
+    },
+    "reveal": {
+      "$comment": "Default scroll reveal: distance in px, and how much of the element must be visible.",
+      "distance": "{scale/32}",
+      "amount": 0.2
+    },
+    "smooth-scroll": {
+      "$comment": "Lenis. lerp 0 to 1, lower is smoother. Disabled under reduced motion.",
+      "lerp": 0.12,
+      "wheel-multiplier": 1
+    }
+  }
+}

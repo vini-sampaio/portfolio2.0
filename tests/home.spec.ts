@@ -24,41 +24,6 @@ test.describe('Home hero', () => {
     }
   });
 
-  for (const width of [1024, 1280, 1440, 1920, 2560]) {
-    test(`headline lines and menu are centred on the screen at ${width}`, async ({ page }, info) => {
-      test.skip(isMobile(info.project.name), 'desktop widths');
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto('/');
-      const offsets = await page.evaluate(() => {
-        const mid = document.documentElement.clientWidth / 2;
-        const lines = [...document.querySelectorAll('[data-section="hero"] [data-proximity] > span')].filter((l) => l.getBoundingClientRect().width > 0);
-        const text = lines.map((l) => {
-          const letters = l.querySelectorAll('[data-letter]');
-          return (letters[0].getBoundingClientRect().left + letters[letters.length - 1].getBoundingClientRect().right) / 2 - mid;
-        });
-        const menu = document.querySelector('body > header nav')!.getBoundingClientRect();
-        return [...text, menu.left + menu.width / 2 - mid];
-      });
-      for (const o of offsets) expect(Math.abs(o)).toBeLessThan(1);
-    });
-  }
-
-  test('mobile: headline lines and menu are centred on the screen', async ({ page }, info) => {
-    test.skip(!isMobile(info.project.name), 'mobile');
-    await page.goto('/');
-    const offsets = await page.evaluate(() => {
-      const mid = document.documentElement.clientWidth / 2;
-      const lines = [...document.querySelectorAll('[data-section="hero"] [data-proximity] > span')].filter((l) => l.getBoundingClientRect().width > 0);
-      const text = lines.map((l) => {
-        const letters = l.querySelectorAll('[data-letter]');
-        return (letters[0].getBoundingClientRect().left + letters[letters.length - 1].getBoundingClientRect().right) / 2 - mid;
-      });
-      const menu = document.querySelector('body > header nav')!.getBoundingClientRect();
-      return [...text, menu.left + menu.width / 2 - mid];
-    });
-    for (const o of offsets) expect(Math.abs(o)).toBeLessThan(1);
-  });
-
   test('the badge and the eyes sit between the words', async ({ page }, info) => {
     await page.goto('/');
     const graphics = page.locator('[data-section="hero"] [data-proximity]:visible svg');

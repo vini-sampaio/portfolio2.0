@@ -341,6 +341,36 @@
   --hero-eye-width: 1.5833em;
   --hero-eye-lead-gap: 0.1217em;
   --hero-eye-lead-top: 0.175em;
+  --skills-table-height: 1059px;
+  --skills-statement-width: var(--scale-776);
+  --skills-bottom: var(--scale-288);
+  --skills-card-1-x: 120.6px;
+  --skills-card-1-y: 282.6px;
+  --skills-card-1-rotate: -15.49deg;
+  --skills-card-2-x: -281.3px;
+  --skills-card-2-y: 496.9px;
+  --skills-card-2-rotate: 30.41deg;
+  --skills-card-3-x: 326.7px;
+  --skills-card-3-y: 615.9px;
+  --skills-card-3-rotate: -10deg;
+  --skills-card-4-x: -7.1px;
+  --skills-card-4-y: 790.4px;
+  --skills-card-4-rotate: 11.86deg;
+  --skills-stack-x: 39.7px;
+  --skills-stack-y: 546.5px;
+  --skills-word-1-x: -215px;
+  --skills-word-1-y: 251px;
+  --skills-word-2-x: -63px;
+  --skills-word-2-y: 507px;
+  --skills-word-3-x: -376px;
+  --skills-word-3-y: 733px;
+  --skills-word-4-x: 161px;
+  --skills-word-4-y: 854px;
+  --skills-mobile-rotate-odd: -5.2deg;
+  --skills-mobile-rotate-even: 9.35deg;
+  --skills-mobile-even-drop: var(--scale-72);
+  --skills-mobile-inset: var(--scale-12);
+  --skills-mobile-gap: var(--scale-64);
 }
 
 /* Mobile mode */
@@ -384,5 +414,6 @@
     --hero-eye-inset: 0.1479em;
     --hero-eye-top: 0.2917em;
     --hero-eye-width: 1.1em;
+    --skills-bottom: var(--scale-120);
   }
 }

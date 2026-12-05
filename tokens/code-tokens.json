@@ -72,6 +72,26 @@
       "eye-width": { "desktop": "1.5833em", "mobile": "1.1em" },
       "eye-lead-gap": "0.1217em",
       "eye-lead-top": "0.175em"
+    },
+    "skills": {
+      "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
+      "table-height": "1059px",
+      "statement-width": "{scale/776}",
+      "bottom": { "desktop": "{scale/288}", "mobile": "{scale/120}" },
+      "card-1-x": "120.6px", "card-1-y": "282.6px", "card-1-rotate": "-15.49deg",
+      "card-2-x": "-281.3px", "card-2-y": "496.9px", "card-2-rotate": "30.41deg",
+      "card-3-x": "326.7px", "card-3-y": "615.9px", "card-3-rotate": "-10deg",
+      "card-4-x": "-7.1px", "card-4-y": "790.4px", "card-4-rotate": "11.86deg",
+      "stack-x": "39.7px", "stack-y": "546.5px",
+      "word-1-x": "-215px", "word-1-y": "251px",
+      "word-2-x": "-63px", "word-2-y": "507px",
+      "word-3-x": "-376px", "word-3-y": "733px",
+      "word-4-x": "161px", "word-4-y": "854px",
+      "mobile-rotate-odd": "-5.2deg",
+      "mobile-rotate-even": "9.35deg",
+      "mobile-even-drop": "{scale/72}",
+      "mobile-inset": "{scale/12}",
+      "mobile-gap": "{scale/64}"
     }
   },
 

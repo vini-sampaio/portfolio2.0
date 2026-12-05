@@ -171,6 +171,7 @@ const motion = code.motion;
 for (const [k, val] of Object.entries(strip(motion.duration))) codeCss.push([`--duration-${k}`, `${val}ms`]);
 for (const [k, val] of Object.entries(strip(motion.ease))) codeCss.push([`--ease-${k}`, `cubic-bezier(${val.join(', ')})`]);
 for (const [k, val] of Object.entries(strip(motion.stagger))) codeCss.push([`--stagger-${k}`, `${val}s`]);
+for (const [k, val] of Object.entries(strip(motion.scale))) codeCss.push([`--motion-scale-${k}`, String(val)]);
 codeCss.push(['--reveal-distance', refCss(motion.reveal.distance)]);
 
 const bp = code.breakpoints.desktop;
@@ -273,6 +274,7 @@ export const motion = {
   ease: ${JSON.stringify(strip(motion.ease))},
   spring: ${JSON.stringify(springs)},
   stagger: ${JSON.stringify(strip(motion.stagger))},
+  scale: ${JSON.stringify(strip(motion.scale))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},
 } as const;

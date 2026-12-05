@@ -28,7 +28,7 @@ export const inView = { once: true, amount: m.reveal.amount } as const;
 
 /** Hover and press micro-interaction with a touch of overshoot. */
 export const pop = {
-  whileHover: { scale: 1.04 },
-  whileTap: { scale: 0.96 },
+  whileHover: { scale: m.scale.hover },
+  whileTap: { scale: m.scale.press },
   transition: transitions.playful,
 } as const;

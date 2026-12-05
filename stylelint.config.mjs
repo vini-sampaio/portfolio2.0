@@ -34,13 +34,19 @@ const config = {
     'scale-unlimited/declaration-strict-value': [
       tokenOnly,
       {
-        ignoreValues: ['0', 'none', 'inherit', 'initial', 'unset', 'transparent', 'currentcolor', 'auto', 'normal', '100%'],
+        ignoreValues: {
+          '': ['0', 'none', 'inherit', 'initial', 'unset', 'transparent', 'currentcolor', 'auto', 'normal', '100%', 'inset'],
+          // fully opaque is a state, not a design value
+          opacity: ['0', '1', 'inherit', 'initial', 'unset'],
+        },
         ignoreFunctions: false,
         disableFix: true,
       },
     ],
     'media-feature-name-no-unknown': null,
     'custom-media-pattern': null,
+    // --_name is a private custom property scoped to one component
+    'custom-property-pattern': ['^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$', { message: 'kebab-case, optional _ prefix for component-private properties' }],
   },
 };
 

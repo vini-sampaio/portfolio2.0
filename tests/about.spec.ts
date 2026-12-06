@@ -163,6 +163,9 @@ test.describe('About topics and graph', () => {
     await page.waitForTimeout(800);
     await expect(page.locator(`${section} svg`)).toHaveCount(0);
     await page.locator(`${section} [data-graph-area]`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    // a 1s beat before it starts
+    await page.waitForTimeout(600);
+    await expect(page.locator(`${section} svg`)).toHaveCount(0);
     await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
   });
 

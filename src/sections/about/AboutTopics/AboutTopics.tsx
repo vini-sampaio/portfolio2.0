@@ -3,7 +3,7 @@
 import { useLenis } from 'lenis/react';
 import { useMotionValueEvent, useScroll } from 'motion/react';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { breakpoints } from '@/tokens/tokens';
+import { breakpoints, motion } from '@/tokens/tokens';
 import { about } from '@/content/about';
 import dynamic from 'next/dynamic';
 import styles from './AboutTopics.module.css';
@@ -26,7 +26,7 @@ const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(deskt
  * hero (StickyStage on the page).
  * Mobile: a pinned card, one screen of scroll per topic, topics slide in one by one.
  * Every topic is in the page for screen readers. The graph loads (code and layout) only once its
- * area scrolls into view, so it settles in front of the viewer.
+ * area scrolls into view, then starts after motion.graph.start-delay (1s), so it settles in front of the viewer.
  */
 export function AboutTopics() {
   const section = useRef<HTMLElement>(null);
@@ -44,14 +44,19 @@ export function AboutTopics() {
   useEffect(() => {
     const el = graphArea.current;
     if (!el) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(([e]) => {
       if (e?.isIntersecting) {
-        setGraphReached(true);
+        // a beat before it starts (motion.graph.start-delay)
+        timer = setTimeout(() => setGraphReached(true), motion.graph.startDelay);
         observer.disconnect();
       }
     });
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
   }, []);
   const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });

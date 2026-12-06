@@ -54,7 +54,7 @@ export function AboutTopics() {
           </div>
           <ol className={styles.list}>
             {copy.items.map((item, i) => (
-              <li key={i} className={styles.topic} data-active={i === index || undefined}>
+              <li key={i} className={styles.topic} data-active={i === index || undefined} data-passed={i < index || undefined}>
                 <p className={styles.counter}>{copy.counter.replace('{n}', pad(i + 1)).replace('{total}', pad(total))}</p>
                 <h2 className={styles.title}>{item.title}</h2>
                 <p className={styles.body}>{item.body}</p>

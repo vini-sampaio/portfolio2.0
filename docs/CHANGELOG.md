@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### About topics: slower vertical text transition
+- Topic text moves up and down with the scroll direction (the old one leaves, the new one enters from the opposite side) and the transition is slower: fade 600ms, move 1000ms.
+
 ### About hero: clock second hand
 - Second hand from Figma, turning once a minute at the viewer's real seconds, on the same pivot as the hour and minute hands. Token `motion.clock.second-turn` (`--clock-second-turn`).
 

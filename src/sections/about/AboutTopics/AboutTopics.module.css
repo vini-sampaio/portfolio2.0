@@ -93,6 +93,12 @@
   pointer-events: none;
 }
 
+/* topics already passed wait above, so scrolling down sends the current one up and brings the next
+   from below; scrolling back reverses it */
+.topic[data-passed] {
+  transform: translateY(calc(var(--reveal-distance) * -1));
+}
+
 .topic[data-active] {
   opacity: 1;
   transform: none;
@@ -185,8 +191,8 @@
 @media (--motion-ok) {
   .topic {
     transition:
-      opacity var(--duration-base) var(--ease-standard),
-      transform var(--duration-slow) var(--ease-out);
+      opacity var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slower) var(--ease-out);
   }
 
   .dot {

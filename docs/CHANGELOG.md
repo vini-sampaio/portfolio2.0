@@ -2,6 +2,11 @@
 
 ## 2026-12-06
 
+### About references: real images
+- The 21 images from Figma (My references images 427:6034) replace the FPO ones: `fixed-01` to `03` sit in the statement after "my", "products" and "of" and stay still; the eight scattered spots rotate through `random-01` to `18`.
+- Rotation (review): each spot shows a random image that is not on screen for 1.8 to 4s (pop out included, never more than 4s), pops it out, waits 0.3 to 1.4s and shows another. Spots run independently and only while the statement is in view. Reduced motion: no rotation, no floating. Tokens `motion.references` (stay-min, stay-max, gap-min, gap-max); `popIn` gets an `exit`.
+- Mobile: the three fixed images plus `random-01` for the fourth spot (Figma has three fixed).
+
 ### Work link landing
 - The Work link (`/#work`) now lands with the My work title 16px (`gap/md`) under the menu instead of the section's top edge, so the top padding scrolls away (`scroll-margin-top` on the section).
 

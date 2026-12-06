@@ -24,6 +24,7 @@ export const motion = {
   tilt: {"max":12,"perspective":900},
   carousel: {"interval":3},
   graph: {"startDelay":1000,"topicNudge":6,"topicAlpha":0.2,"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
+  references: {"stayMin":1.8,"stayMax":4,"gapMin":0.3,"gapMax":1.4},
   pageTransition: {"cover":0.6,"uncover":1.3,"fade":0.2},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},

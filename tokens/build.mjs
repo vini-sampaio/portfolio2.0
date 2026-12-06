@@ -302,6 +302,7 @@ export const motion = {
   tilt: ${JSON.stringify(strip(motion.tilt))},
   carousel: ${JSON.stringify({ interval: sec(motion.carousel.interval) })},
   graph: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.graph)).map(([k, v]) => [camel(k), v])))},
+  references: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion.references)).map(([k, v]) => [camel(k), sec(v)])))},
   pageTransition: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['page-transition'])).map(([k, v]) => [k, sec(v)])))},
   reveal: ${JSON.stringify({ distance: refNum(motion.reveal.distance), amount: motion.reveal.amount })},
   smoothScroll: ${JSON.stringify(Object.fromEntries(Object.entries(strip(motion['smooth-scroll'])).map(([k, v]) => [camel(k), v])))},

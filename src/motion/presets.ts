@@ -21,6 +21,7 @@ export const reveal: Variants = {
 export const popIn: Variants = {
   hidden: { opacity: 0, scale: 0 },
   visible: { opacity: 1, scale: 1, transition: transitions.playful },
+  exit: { opacity: 0, scale: 0, transition: transitions.fadeOut },
 };
 
 /** Parent for staggered children. */

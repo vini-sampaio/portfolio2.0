@@ -206,22 +206,58 @@ test.describe('About topics and graph', () => {
 test.describe('About references', () => {
   const section = '[data-section="about-references"]';
 
-  test('desktop: intro, statement heading, 3 inline images and 8 floating ones pop in; only the scattered ones float', async ({ page }, info) => {
+  test('desktop: intro, statement heading, the 3 fixed images in the words and 8 spots around it that float', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'desktop layout');
     await page.goto('/about');
-    await page.locator(section).scrollIntoViewIfNeeded();
+    await page.locator(`${section} h2`).first().scrollIntoViewIfNeeded();
     await expect(page.getByRole('heading', { level: 2, name: 'my references are products of my experiences' })).toBeVisible();
     await expect(page.locator(`${section} p`)).toHaveText('On top of my professional path, I still think');
     const inline = page.locator(`${section} h2:visible [data-slot] img`);
-    const floats = page.locator(`${section} [data-float]`);
     await expect(inline).toHaveCount(3);
-    await expect(floats).toHaveCount(8);
-    // pop in one by one: the last one ends fully visible
-    await expect.poll(() => floats.last().locator('> span').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
-    expect(await floats.first().evaluate((el) => getComputedStyle(el).animationName)).toContain('drift');
+    expect(await inline.evaluateAll((imgs) => imgs.map((i) => /references-fixed-0(\d)/.exec(decodeURIComponent((i as HTMLImageElement).src))?.[1]))).toEqual(['1', '2', '3']);
+    const spots = page.locator(`${section} [data-float]`);
+    await expect(spots).toHaveCount(8);
+    await expect.poll(() => page.locator(`${section} [data-float] [data-image]`).count(), { timeout: 6000 }).toBeGreaterThan(4);
+    expect(await spots.first().evaluate((el) => getComputedStyle(el).animationName)).toContain('drift');
     expect(await inline.first().locator('xpath=../..').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
-    // the scattered images never cause horizontal scroll
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1920);
+  });
+
+  test('desktop: the scattered images rotate at random, each on screen for 4s at most, never twice at once', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop layout');
+    await page.goto('/about');
+    await page.locator(`${section} h2`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    const result = await page.evaluate(
+      (sel) =>
+        new Promise<{ lifetimes: number[]; distinct: number; repeats: number }>((resolve) => {
+          const seen = new WeakMap<Element, { a: number; z: number }>();
+          const spans: { a: number; z: number; img: string }[] = [];
+          let repeats = 0;
+          const t0 = performance.now();
+          const tick = () => {
+            const now = performance.now() - t0;
+            const els = [...document.querySelectorAll(`${sel} [data-float] [data-image]`)] as HTMLElement[];
+            const imgs = els.map((e) => e.dataset.image!);
+            if (new Set(imgs).size !== imgs.length) repeats++;
+            for (const e of els) {
+              if (!seen.has(e)) {
+                const rec = { a: now, z: now, img: e.dataset.image! };
+                seen.set(e, rec);
+                spans.push(rec);
+              }
+              seen.get(e)!.z = now;
+            }
+            if (now < 12000) requestAnimationFrame(tick);
+            else resolve({ lifetimes: spans.filter((x) => x.z < 11900).map((x) => x.z - x.a), distinct: new Set(spans.map((x) => x.img)).size, repeats });
+          };
+          requestAnimationFrame(tick);
+        }),
+      section,
+    );
+    expect(result.lifetimes.length).toBeGreaterThan(8);
+    expect(Math.max(...result.lifetimes)).toBeLessThanOrEqual(4050);
+    expect(result.distinct).toBeGreaterThan(8);
+    expect(result.repeats).toBe(0);
   });
 
   test('mobile: blue statement on white with 4 images; the desktop version is hidden', async ({ page }, info) => {

@@ -15,18 +15,27 @@ import aboutHeroBrandHonda from './about/about-hero-brand-honda.png';
 import aboutHeroBrandAcura from './about/about-hero-brand-acura.png';
 import aboutHeroBrandAstrazeneca from './about/about-hero-brand-astrazeneca.png';
 import aboutHeroBrandWhirlpool from './about/about-hero-brand-whirlpool.png';
-import aboutReferencesInline01Fpo from './about/about-references-inline-01-fpo.jpg';
-import aboutReferencesInline02Fpo from './about/about-references-inline-02-fpo.jpg';
-import aboutReferencesInline03Fpo from './about/about-references-inline-03-fpo.jpg';
-import aboutReferencesFloat01Fpo from './about/about-references-float-01-fpo.jpg';
-import aboutReferencesFloat02Fpo from './about/about-references-float-02-fpo.jpg';
-import aboutReferencesFloat03Fpo from './about/about-references-float-03-fpo.jpg';
-import aboutReferencesFloat04Fpo from './about/about-references-float-04-fpo.jpg';
-import aboutReferencesFloat05Fpo from './about/about-references-float-05-fpo.jpg';
-import aboutReferencesFloat06Fpo from './about/about-references-float-06-fpo.jpg';
-import aboutReferencesFloat07Fpo from './about/about-references-float-07-fpo.jpg';
-import aboutReferencesFloat08Fpo from './about/about-references-float-08-fpo.jpg';
-import aboutReferencesMobileFpo from './about/about-references-mobile-fpo.jpg';
+import aboutReferencesFixed01 from './about/about-references-fixed-01.jpg';
+import aboutReferencesFixed02 from './about/about-references-fixed-02.jpg';
+import aboutReferencesFixed03 from './about/about-references-fixed-03.jpg';
+import aboutReferencesRandom01 from './about/about-references-random-01.jpg';
+import aboutReferencesRandom02 from './about/about-references-random-02.jpg';
+import aboutReferencesRandom03 from './about/about-references-random-03.jpg';
+import aboutReferencesRandom04 from './about/about-references-random-04.jpg';
+import aboutReferencesRandom05 from './about/about-references-random-05.jpg';
+import aboutReferencesRandom06 from './about/about-references-random-06.jpg';
+import aboutReferencesRandom07 from './about/about-references-random-07.jpg';
+import aboutReferencesRandom08 from './about/about-references-random-08.jpg';
+import aboutReferencesRandom09 from './about/about-references-random-09.jpg';
+import aboutReferencesRandom10 from './about/about-references-random-10.jpg';
+import aboutReferencesRandom11 from './about/about-references-random-11.jpg';
+import aboutReferencesRandom12 from './about/about-references-random-12.jpg';
+import aboutReferencesRandom13 from './about/about-references-random-13.jpg';
+import aboutReferencesRandom14 from './about/about-references-random-14.jpg';
+import aboutReferencesRandom15 from './about/about-references-random-15.jpg';
+import aboutReferencesRandom16 from './about/about-references-random-16.jpg';
+import aboutReferencesRandom17 from './about/about-references-random-17.jpg';
+import aboutReferencesRandom18 from './about/about-references-random-18.jpg';
 import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
@@ -45,10 +54,9 @@ export const assets = {
     /** Placeholder brand logo from the Figma About hero (cropped to the logo). */
     /** Brand logos from Figma (_logo_carousel_*, 245x125 at 2x), the logo placed in the carousel window. */
     heroBrands: { cadillac: aboutHeroBrandCadillac, audi: aboutHeroBrandAudi, chevrolet: aboutHeroBrandChevrolet, honda: aboutHeroBrandHonda, acura: aboutHeroBrandAcura, astrazeneca: aboutHeroBrandAstrazeneca, whirlpool: aboutHeroBrandWhirlpool },
-    /** Placeholder references from Figma (1024px, saved at 256): inline in the statement, floating around it, mobile. */
-    referencesInline: [aboutReferencesInline01Fpo, aboutReferencesInline02Fpo, aboutReferencesInline03Fpo],
-    referencesFloat: [aboutReferencesFloat01Fpo, aboutReferencesFloat02Fpo, aboutReferencesFloat03Fpo, aboutReferencesFloat04Fpo, aboutReferencesFloat05Fpo, aboutReferencesFloat06Fpo, aboutReferencesFloat07Fpo, aboutReferencesFloat08Fpo],
-    referencesMobile: aboutReferencesMobileFpo,
+    /** References from Figma (My references images 427:6034, 400px squares): fixed go with the words, random rotate around them. */
+    referencesFixed: [aboutReferencesFixed01, aboutReferencesFixed02, aboutReferencesFixed03],
+    referencesRandom: [aboutReferencesRandom01, aboutReferencesRandom02, aboutReferencesRandom03, aboutReferencesRandom04, aboutReferencesRandom05, aboutReferencesRandom06, aboutReferencesRandom07, aboutReferencesRandom08, aboutReferencesRandom09, aboutReferencesRandom10, aboutReferencesRandom11, aboutReferencesRandom12, aboutReferencesRandom13, aboutReferencesRandom14, aboutReferencesRandom15, aboutReferencesRandom16, aboutReferencesRandom17, aboutReferencesRandom18],
   },
   lab: {},
 } as const;

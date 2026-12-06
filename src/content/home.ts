@@ -1,5 +1,7 @@
 import type { Suit } from '@/components/CardHomeSkills';
+import type { StaticImageData } from 'next/image';
 import { fpo } from './fpo';
+import { lixApp } from './work/lix-app';
 
 /** A headline line: text, or a slot where the hero places a graphic (the text around keeps its spaces as in Figma). */
 export type HeroLinePart = string | { slot: 'badge' | 'eye' | 'eye-lead' };
@@ -25,7 +27,8 @@ export const home = {
     title: 'My Work',
     projects: [
       { title: fpo('Lorem ipsum dolor'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
-      { title: fpo('Dolor sit amet'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      // the second card is the first real case study
+      { title: lixApp.title, description: lixApp.card.description, href: `/work/${lixApp.slug}`, image: lixApp.card.image as StaticImageData | undefined },
       { title: fpo('Consectetur adipiscing'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
       { title: fpo('Cras libero orci'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
       { title: fpo('Facilisis non tristique'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },

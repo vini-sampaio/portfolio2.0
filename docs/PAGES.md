@@ -23,6 +23,15 @@ Figma: Desktop-project `126:3931`, Mobile-project `126:4322`. FPO content, noind
 
 Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroSection`, `WorkContentBlocks` (3), image, `WorkContentBlocks` (2), image, `WorkIntroSection` (intro only), `WorkContentBlocks` (3, no eyebrow), `MyWork`, footer. Built in Phase 4 (status: review). Route `src/app/work/[slug]/page.tsx`, statically generated for every case study plus `template` (noindex, never listed). The page renders the study's `sections` in order with `WorkImage`, `WorkIntroSection` and `WorkContentBlocks`; Other Projects lists every other case study (the template shows three FPO cards). Compared with Figma: desktop 1920x7141 vs 7140, every section height equal; mobile 47 shorter (the My work card text, as in Phase 2).
 
+
+### Case studies
+
+| Study | Route | Source | Status |
+|---|---|---|---|
+| Lix App | `/work/lix-app` | Live page vinisampaio.com/lix-app-new, up to its Projects section | review |
+
+The second homepage card links to Lix App; the other cards still lead to the template until their studies exist.
+
 ## 3. About `/about`
 
 Figma: Desktop-about `148:6090`, Mobile-about `165:995`. Sections live in `src/sections/about/`.

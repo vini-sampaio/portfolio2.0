@@ -1,4 +1,5 @@
 import type { StaticImageData } from 'next/image';
+import type { WorkLinkData } from '@/components/WorkLink';
 import type { WorkContentBlock } from '@/components/WorkContentBlocks';
 import type { WorkIntroBlock } from '@/components/WorkIntroSection';
 
@@ -19,6 +20,8 @@ export type CaseStudy = {
   summary: string;
   /** Hero details, in order: year, role, discipline. */
   meta: string[];
+  /** Optional link under the hero details ("Try the app"). */
+  link?: WorkLinkData;
   /** How the study appears in project lists (homepage My work, Other Projects). */
   card: { description: string; image: StaticImageData };
   sections: CaseStudySection[];

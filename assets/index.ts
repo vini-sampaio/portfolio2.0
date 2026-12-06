@@ -36,6 +36,18 @@ import aboutReferencesRandom15 from './about/about-references-random-15.jpg';
 import aboutReferencesRandom16 from './about/about-references-random-16.jpg';
 import aboutReferencesRandom17 from './about/about-references-random-17.jpg';
 import aboutReferencesRandom18 from './about/about-references-random-18.jpg';
+import workDetailLixAppCover from './work-detail/lix-app/work-detail-lix-app-cover.jpg';
+import workDetailLixAppDiscovery from './work-detail/lix-app/work-detail-lix-app-discovery.png';
+import workDetailLixAppTools from './work-detail/lix-app/work-detail-lix-app-tools.png';
+import workDetailLixAppRoadmap from './work-detail/lix-app/work-detail-lix-app-roadmap.png';
+import workDetailLixAppWireframe from './work-detail/lix-app/work-detail-lix-app-wireframe.png';
+import workDetailLixAppOriginInFigma from './work-detail/lix-app/work-detail-lix-app-origin-in-figma.png';
+import workDetailLixAppTokens from './work-detail/lix-app/work-detail-lix-app-tokens.png';
+import workDetailLixAppGrowingInCode from './work-detail/lix-app/work-detail-lix-app-growing-in-code.png';
+import workDetailLixAppFolderOrganization from './work-detail/lix-app/work-detail-lix-app-folder-organization.png';
+import workDetailLixAppRules from './work-detail/lix-app/work-detail-lix-app-rules.png';
+import workDetailLixAppDesigningInCode from './work-detail/lix-app/work-detail-lix-app-designing-in-code.png';
+import workDetailLixAppTheNewLix from './work-detail/lix-app/work-detail-lix-app-the-new-lix.png';
 import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
@@ -48,6 +60,21 @@ export const assets = {
     template: {
       /** Placeholder gallery image from the Figma project page (2752x1536). */
       gallery01: workDetailTemplateGallery01Fpo,
+    },
+    /** Lix App case study, from the live portfolio page (vinisampaio.com/lix-app-new); cover is the still of its Vimeo video. */
+    lixApp: {
+      cover: workDetailLixAppCover,
+      discovery: workDetailLixAppDiscovery,
+      tools: workDetailLixAppTools,
+      roadmap: workDetailLixAppRoadmap,
+      wireframe: workDetailLixAppWireframe,
+      originInFigma: workDetailLixAppOriginInFigma,
+      tokens: workDetailLixAppTokens,
+      growingInCode: workDetailLixAppGrowingInCode,
+      folderOrganization: workDetailLixAppFolderOrganization,
+      rules: workDetailLixAppRules,
+      designingInCode: workDetailLixAppDesigningInCode,
+      theNewLix: workDetailLixAppTheNewLix,
     },
   },
   about: {

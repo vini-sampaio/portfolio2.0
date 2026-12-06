@@ -6,6 +6,7 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 
 | Component (code) | Figma name | Node | Variant properties | Status |
 |---|---|---|---|---|
+| WorkLink | none (case study link, not in Figma) | none | label, href | done: tertiary Button with the outward arrow, new tab for external links; used by WorkHero, WorkIntroSection, WorkContentBlocks |
 | PageTransition | none (behaviour, reference marimba.design) | none | none | done: black panel covers the screen between pages (root layout) |
 | StickyStage | none (layout behaviour) | none | className | done: holds a section still while the next one slides over it (homepage, About) |
 | Icon | Icon / chevron-right | 199:1319 | name (Material Symbols) | done |

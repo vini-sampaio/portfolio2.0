@@ -38,6 +38,7 @@
 
 .summary {
   composes: type-body-m from global;
+  white-space: pre-line;
   width: 100%;
   color: var(--body-body-primary);
   text-align: center;

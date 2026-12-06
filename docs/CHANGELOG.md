@@ -2,6 +2,13 @@
 
 ## 2026-12-06
 
+### Work: Lix App, the first case study
+- `/work/lix-app` built from the template with the copy and the 11 images of the live page (vinisampaio.com/lix-app-new) up to its Projects section, in the same order; the cover is the still of its Vimeo video. Content `src/content/work/lix-app.ts`, assets `assets/work-detail/lix-app/`.
+- The second homepage card is Lix App (title, description, image) and leads to it. The template's Other Projects now lists the real studies.
+- `WorkLink` (new): optional "Try the app" style links on the hero, intro blocks and content blocks; paragraphs split by blank lines.
+- `/work/[slug]`: `export const instant = false` (Next 16.3 insight about reading params outside Suspense).
+- Tests: Lix page content order, links, homepage card; axe and console on `/work/lix-app`.
+
 ### About references: longer stays
 - Each rotating image now stays 3.6 to 8s (was 1.8 to 4s): `motion.references.stay-min` 3600, `stay-max` 8000.
 

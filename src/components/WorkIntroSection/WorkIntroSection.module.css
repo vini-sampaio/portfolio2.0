@@ -27,6 +27,9 @@
 .body {
   composes: type-body-m from global;
   color: var(--body-body-secondary);
+
+  /* blank lines in the content split paragraphs */
+  white-space: pre-line;
 }
 
 @media (--mobile) {

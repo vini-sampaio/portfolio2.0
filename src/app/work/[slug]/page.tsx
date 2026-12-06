@@ -11,6 +11,11 @@ import { WorkImage } from '@/sections/work/WorkImage';
 
 type Props = { params: Promise<{ slug: string }> };
 
+// The whole page depends on the slug (which study, or a 404), and every slug is prerendered
+// (generateStaticParams): no shared shell to reuse across links, so the route may block
+// (Next 16.3 instant navigations, docs/messages/instant-shell-url-data.md).
+export const instant = false;
+
 export function generateStaticParams() {
   return workPages.map((study) => ({ slug: study.slug }));
 }
@@ -25,8 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ section, first }: { section: CaseStudySection; first: boolean }) {
   // images appear as they scroll in, except the one already on screen at the top
   if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} appear={!first} />;
-  if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} />;
-  return <WorkContentBlocks columns={section.columns} blocks={section.blocks} />;
+  if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} newTab={workDetail.newTab} />;
+  return <WorkContentBlocks columns={section.columns} blocks={section.blocks} newTab={workDetail.newTab} />;
 }
 
 /**
@@ -43,7 +48,7 @@ export default async function WorkPage({ params }: Props) {
   return (
     <main id="main">
       <MenuSpacer />
-      <WorkHero title={study.title} description={study.summary} meta={study.meta} metaLabel={workDetail.metaLabel} />
+      <WorkHero title={study.title} description={study.summary} meta={study.meta} metaLabel={workDetail.metaLabel} link={study.link} newTab={workDetail.newTab} />
       {study.sections.map((section, i) => (
         <Section key={i} section={section} first={i === 0} />
       ))}

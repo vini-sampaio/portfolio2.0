@@ -205,3 +205,16 @@ test('after the About button, the blue stage holds and My work slides over it', 
   const workTop = (await page.locator('#work').boundingBox())!.y;
   expect(workTop).toBeCloseTo(vh - 400, 0);
 });
+
+test('the Work link lands with the My work title just under the menu', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(800);
+  await page.locator('header').getByRole('link', { name: 'Work' }).click();
+  const gap = () =>
+    page.evaluate(() => {
+      const title = document.getElementById('work-title')!.getBoundingClientRect();
+      const bar = document.querySelector('header [data-state]')!.getBoundingClientRect();
+      return Math.round(title.top - bar.bottom);
+    });
+  await expect.poll(gap, { timeout: 5000 }).toBe(16);
+});

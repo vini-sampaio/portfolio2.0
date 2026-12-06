@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### Work link landing
+- The Work link (`/#work`) now lands with the My work title 16px (`gap/md`) under the menu instead of the section's top edge, so the top padding scrolls away (`scroll-margin-top` on the section).
+
 ### Menu on About
 - Fixed: arriving at About from the homepage (or with back/forward) left the menu at the homepage start (268px down). Next keeps the page you left in the DOM (hidden), so the homepage rule that sets `--menu-start` still matched; it now only matches a visible page.
 

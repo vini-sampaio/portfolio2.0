@@ -5,15 +5,20 @@
  */
 
 .work {
+  --_pad-top: var(--scale-256);
+
   /* slides over the held home stage above it */
   position: relative;
   z-index: var(--z-index-raised);
   display: flex;
   flex-direction: column;
   gap: var(--scale-80);
-  padding: var(--scale-256) var(--layout-grid-margin);
+  padding: var(--_pad-top) var(--layout-grid-margin);
   background: var(--background-background-primary);
-  scroll-margin-top: var(--menu-clearance);
+
+  /* the Work link (/#work) lands with the title just under the menu, not the section's top edge
+     (review): the top padding scrolls away and the title sits gap/md below the menu */
+  scroll-margin-top: calc(var(--menu-clearance) + var(--gap-md) - var(--_pad-top));
 }
 
 .title {
@@ -37,8 +42,10 @@
 
 @media (--mobile) {
   .work {
+    --_pad-top: var(--scale-64);
+
     gap: var(--gap-xl);
-    padding: var(--scale-64) var(--inset-md);
+    padding: var(--_pad-top) var(--inset-md);
   }
 
   .title {

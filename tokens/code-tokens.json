@@ -216,6 +216,7 @@
     },
     "clock": {
       "$comment": "About clock (annotation: time passing as a real clock): one full turn of each hand, in ms.",
+      "second-turn": 60000,
       "minute-turn": 3600000,
       "hour-turn": 43200000
     },

@@ -16,7 +16,7 @@ test.describe('About hero', () => {
     await expect(clock).toHaveCount(1);
     // minute hand angle (drawn at 60 deg) vs the real minutes
     const { angle, expected } = await clock.evaluate((svg) => {
-      const hand = svg.querySelectorAll('path')[svg.querySelectorAll('path').length - 1];
+      const hand = svg.querySelectorAll('path')[svg.querySelectorAll('path').length - 2];
       const m = new DOMMatrix(getComputedStyle(hand).transform);
       const rotation = (Math.atan2(m.b, m.a) * 180) / Math.PI;
       const now = new Date();
@@ -24,6 +24,28 @@ test.describe('About hero', () => {
     });
     const diff = Math.min(Math.abs(angle - expected), 360 - Math.abs(angle - expected));
     expect(diff).toBeLessThan(3);
+  });
+
+  test('the second hand shows the current seconds and turns on the same pivot as the other hands', async ({ page }) => {
+    await page.goto('/about');
+    const clock = page.locator('[data-section="about-hero"] svg[data-running]');
+    const paths = clock.locator('path');
+    const n = await paths.count();
+    const { angle, expected, origins } = await clock.evaluate((svg) => {
+      const ps = [...svg.querySelectorAll('path')];
+      const hand = ps[ps.length - 1];
+      const m = new DOMMatrix(getComputedStyle(hand).transform);
+      const now = new Date();
+      return {
+        angle: ((Math.atan2(m.b, m.a) * 180) / Math.PI + 360) % 360,
+        expected: ((now.getSeconds() + now.getMilliseconds() / 1000) * 6) % 360,
+        origins: ps.slice(-3).map((p) => p.getAttribute('transform-origin')),
+      };
+    });
+    expect(n).toBeGreaterThan(3);
+    const diff = Math.min(Math.abs(angle - expected), 360 - Math.abs(angle - expected));
+    expect(diff).toBeLessThan(6);
+    expect(new Set(origins).size).toBe(1);
   });
 
   test('brands gallery: the dots are buttons that change the logo', async ({ page }, info) => {

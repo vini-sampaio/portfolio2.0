@@ -180,6 +180,7 @@ codeCss.push(['--eye-iris-idle-scale', String(motion.eye['iris-idle-scale'])]);
 codeCss.push(['--reveal-distance', refCss(motion.reveal.distance)]);
 codeCss.push(['--float-distance', refCss(motion.float.distance)]);
 codeCss.push(['--float-duration', `${motion.float.duration}ms`]);
+codeCss.push(['--clock-second-turn', `${motion.clock['second-turn']}ms`]);
 codeCss.push(['--clock-minute-turn', `${motion.clock['minute-turn']}ms`]);
 codeCss.push(['--clock-hour-turn', `${motion.clock['hour-turn']}ms`]);
 

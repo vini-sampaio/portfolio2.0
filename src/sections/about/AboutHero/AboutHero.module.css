@@ -130,8 +130,13 @@
 /* ---------- clock: real time, real speed ---------- */
 
 .hourHand,
-.minuteHand {
+.minuteHand,
+.secondHand {
   transform-box: view-box;
+}
+
+.clock[data-running] .secondHand {
+  animation: turn-second var(--clock-second-turn) linear var(--_second-delay) infinite;
 }
 
 .clock[data-running] .minuteHand {
@@ -153,6 +158,12 @@
   }
 }
 
+@keyframes turn-second {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 @keyframes turn-hour {
   from {
     transform: rotate(-305deg);
@@ -164,6 +175,7 @@
 }
 
 @media (--reduced-motion) {
+  .clock[data-running] .secondHand,
   .clock[data-running] .minuteHand,
   .clock[data-running] .hourHand {
     animation-play-state: paused;

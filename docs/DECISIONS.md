@@ -6,6 +6,7 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 
 | Topic | Decision |
 |---|---|
+| Clock second hand | Figma's hand sits 1.5 deg off and about 2px off the centre; redrawn upright on the shared pivot (115, 115) with the same width and reach, so it turns exactly on the axis of the other hands. Smooth sweep, like the other hands. |
 | Two statements | Desktop says "On top of my professional path, I still think / my references are products of my experiences"; mobile says "I’m product of my experiences, which are my references" with no intro. Both are built, one shown per breakpoint (display: none keeps screen readers to the visible one). Each statement is an h2 read once as a sentence. |
 | Images | A mood collage: decorative (empty alt). FPO until the final images land in `assets/about/`, same file names without `-fpo`. |
 | Pop-in order | Annotation: "pop up one by one". Reading order: the inline images first, then the scattered ones in Figma layer order, `stagger.slow` (0.24s) apart. |

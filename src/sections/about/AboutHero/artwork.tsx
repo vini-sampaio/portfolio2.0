@@ -99,5 +99,7 @@ export function ClockFace() {
 export const clockHands = {
   hour: { d: 'M117.6 121.7L75 91.8998L79.6 85.2998L122.2 115.1L117.6 121.7Z', angle: 305 },
   minute: { d: 'M108.301 115.4L174.101 77.3999L177.101 82.5999L111.301 120.6L108.301 115.4Z', angle: 60 },
+  /** Figma 310:5636 second hand, redrawn upright on the pivot (Figma: 1.5 deg off and 2px off centre); same width (3.5) and reach (y 48.6). */
+  second: { d: 'M113.25 117V48.6H116.75V117Z', angle: 0 },
   pivot: '115 115',
 } as const;

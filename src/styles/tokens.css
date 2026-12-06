@@ -337,6 +337,7 @@
   --reveal-distance: var(--scale-32);
   --float-distance: var(--scale-12);
   --float-duration: 7000ms;
+  --clock-second-turn: 60000ms;
   --clock-minute-turn: 3600000ms;
   --clock-hour-turn: 43200000ms;
 

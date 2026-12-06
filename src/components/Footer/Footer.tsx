@@ -28,7 +28,7 @@ export function Footer() {
         </div>
       </div>
       <ul className={styles.links} aria-label={c.linksLabel}>
-        {c.links.map((link) => (
+        {c.links.filter((link) => link.enabled).map((link) => (
           <li key={link.id}>
             {link.newTab ? (
               // LinkedIn and Instagram open in a new tab, with the outward arrow

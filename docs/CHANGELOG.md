@@ -10,6 +10,7 @@
 - Even 4px around the hover pill (review): compact menu right padding 0 to 4px; mobile page buttons 40 tall (12px vertical padding). Figma component updated to match.
 
 ### Footer
+- Resume hidden for now (`enabled: false` in `site.contact.links`).
 - The email is plain text, not a mailto link; Copy email copies it.
 - Copy email uses the `content_copy` icon (check while confirming).
 - LinkedIn (linkedin.com/in/vinicius-sampaio) and Instagram (instagram.com/viniplayground) are the real links, open in a new tab and show the `arrow_outward` icon; their accessible name adds "opens in a new tab". Resume keeps the chevron.

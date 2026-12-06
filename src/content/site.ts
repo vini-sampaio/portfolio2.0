@@ -22,10 +22,11 @@ export const site = {
     linksLabel: 'Elsewhere',
     /** Added to the accessible name of links that open in a new tab. */
     newTab: 'opens in a new tab',
+    /** enabled: false hides a link (Resume, until the file is ready). */
     links: [
-      { id: 'linkedin', label: 'Linkedin', href: 'https://www.linkedin.com/in/vinicius-sampaio/', newTab: true },
-      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/viniplayground', newTab: true },
-      { id: 'resume', label: 'Resume', href: fpo('/media/shared/shared-resume-fpo.pdf'), newTab: false },
+      { id: 'linkedin', label: 'Linkedin', href: 'https://www.linkedin.com/in/vinicius-sampaio/', newTab: true, enabled: true },
+      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/viniplayground', newTab: true, enabled: true },
+      { id: 'resume', label: 'Resume', href: fpo('/media/shared/shared-resume-fpo.pdf'), newTab: false, enabled: false },
     ],
   },
 } as const;

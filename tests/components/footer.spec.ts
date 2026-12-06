@@ -7,7 +7,9 @@ test.describe('Footer', () => {
     await expect(footer.getByText('hi.vinisampaio@gmail.com')).toBeVisible();
     await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0);
     const links = footer.getByRole('list', { name: 'Elsewhere' }).getByRole('link');
-    await expect(links).toHaveCount(3);
+    await expect(links).toHaveCount(2);
+    // Resume is hidden for now
+    await expect(footer.getByRole('link', { name: /Resume/ })).toHaveCount(0);
     for (const [name, href] of [
       ['Linkedin, opens in a new tab', 'https://www.linkedin.com/in/vinicius-sampaio/'],
       ['Instagram, opens in a new tab', 'https://www.instagram.com/viniplayground'],
@@ -24,8 +26,8 @@ test.describe('Footer', () => {
     await page.goto('/components');
     const button = page.locator('body > footer').getByRole('button', { name: 'Copy email' });
     const copySvg = await button.locator('svg').innerHTML();
-    const chevron = await page.locator('body > footer').getByRole('link', { name: 'Resume' }).locator('svg').innerHTML();
-    expect(copySvg).not.toBe(chevron);
+    const outward = await page.locator('body > footer').getByRole('link', { name: /Linkedin/ }).locator('svg').innerHTML();
+    expect(copySvg).not.toBe(outward);
   });
 
   test('Copy email copies, confirms and announces', async ({ page, context, browserName }) => {

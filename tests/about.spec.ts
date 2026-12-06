@@ -208,6 +208,18 @@ test.describe('About references', () => {
     expect(await page.locator(section).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
   });
 
+  test('the held hero never shows behind the references section', async ({ page }) => {
+    await page.goto('/about');
+    const refs = page.locator(section);
+    await refs.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(300);
+    const box = (await refs.boundingBox())!;
+    // the topmost element at the middle of the section belongs to the section, not the hero
+    const owner = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[data-section]')?.getAttribute('data-section'), [box.x + 20, box.y + box.height / 2]);
+    expect(owner).toBe('about-references');
+    expect(await refs.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
   test('reduced motion: the images do not float', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'floats are desktop only');
     await page.emulateMedia({ reducedMotion: 'reduce' });

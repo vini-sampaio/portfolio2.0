@@ -5,8 +5,11 @@
  * hides the other from screen readers).
  */
 
+/* its own background above the held hero (StickyStage), so the hero never shows through */
 .section {
   position: relative;
+  z-index: var(--z-index-raised);
+  background: var(--background-background-secondary);
   padding: var(--about-refs-top) var(--layout-margin-min) var(--about-refs-bottom);
   overflow-x: clip;
 }

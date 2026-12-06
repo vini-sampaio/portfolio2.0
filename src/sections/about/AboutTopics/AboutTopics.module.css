@@ -73,15 +73,17 @@
 .list {
   position: absolute;
   z-index: var(--z-index-raised);
-  top: 50%;
+  top: 0;
+  bottom: 0;
   left: var(--about-topics-text-inset);
+  container-type: size;
   display: grid;
+  align-content: center;
   width: var(--about-topics-text-width);
   padding: 0;
   margin: 0;
   list-style: none;
   overflow: hidden;
-  transform: translateY(-50%);
 }
 
 .topic {
@@ -90,15 +92,15 @@
   grid-area: 1 / 1;
   gap: var(--gap-lg);
   visibility: hidden;
-  transform: translateY(100%);
+  transform: translateY(100cqh);
   pointer-events: none;
 }
 
-/* a vertical version of the brands gallery: the list is the window; topics ahead wait below,
+/* a vertical version of the brands gallery: the list spans the white card's height and is the window; topics ahead wait below,
    topics passed wait above, so the current one slides out with the scroll direction and the next
    slides in from the other side. Only the entering and leaving topics are visible and animate. */
 .topic[data-passed] {
-  transform: translateY(-100%);
+  transform: translateY(-100cqh);
 }
 
 .topic[data-leaving] {
@@ -195,9 +197,13 @@
 }
 
 @media (--motion-ok) {
-  .topic[data-active],
+  /* one by one: the current topic leaves first, then the next one comes in */
   .topic[data-leaving] {
-    transition: transform var(--duration-slower) var(--ease-out);
+    transition: transform var(--duration-slow) var(--ease-in);
+  }
+
+  .topic[data-active] {
+    transition: transform var(--duration-slow) var(--ease-out) var(--duration-slow);
   }
 
   .dot {
@@ -238,9 +244,10 @@
 
     top: var(--_top);
     right: var(--inset-md);
+    bottom: calc(100% - var(--about-topics-graph-top));
     left: var(--inset-md);
     width: auto;
-    transform: none;
+    align-content: start;
   }
 
   .topic {

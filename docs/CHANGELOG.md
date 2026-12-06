@@ -3,7 +3,7 @@
 ## 2026-12-06
 
 ### About topics: slower vertical text transition
-- Topic text slides vertically like the brands gallery: clipped to the text area, the current topic slides out a full height with the scroll direction and the next slides in from the other side (1000ms, no fade).
+- Topic text slides vertically inside the white card, one at a time: the current topic slides out past the card edge with the scroll direction (600ms), then the next slides in from the other edge (600ms). No fade.
 
 ### About hero: clock second hand
 - Second hand from Figma, turning once a minute at the viewer's real seconds, on the same pivot as the hour and minute hands. Token `motion.clock.second-turn` (`--clock-second-turn`).

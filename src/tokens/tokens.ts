@@ -23,7 +23,7 @@ export const motion = {
   proximity: {"radius":1.416,"weightMax":700,"widthMax":125,"scaleMax":1.06,"tracking":-0.0772,"follow":0.2},
   tilt: {"max":12,"perspective":900},
   carousel: {"interval":3},
-  graph: {"startDelay":1000,"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
+  graph: {"startDelay":1000,"topicNudge":6,"topicAlpha":0.2,"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
 } as const;

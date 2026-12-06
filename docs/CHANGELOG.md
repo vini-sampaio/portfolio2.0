@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### About topics: the graph stirs on each topic change
+- Every topic change gives the graph nodes a small random push and reheats the layout (`motion.graph.topic-nudge` 6, `topic-alpha` 0.2), so it drifts and resettles like the load, but subtler. Reduced motion: still.
+
 ### About topics: more space between blocks
 - Desktop gap between the topic text blocks 304 to 400 (`about-topics.blocks-gap`, `scale/400`).
 

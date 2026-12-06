@@ -171,6 +171,19 @@ test.describe('About topics and graph', () => {
     await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
   });
 
+  test('desktop: changing topic stirs the graph a little', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop layout');
+    await page.goto('/about');
+    const blocks = page.locator(`${section} li`);
+    await blocks.nth(0).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+    await page.waitForTimeout(4000);
+    const node = page.locator(`${section} g[data-hub]`).last();
+    const before = await node.getAttribute('transform');
+    await blocks.nth(1).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect.poll(() => node.getAttribute('transform')).not.toBe(before);
+  });
+
   test('graph: hovering a node highlights it and its neighbours; a node can be dragged', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'pointer');
     await page.emulateMedia({ reducedMotion: 'reduce' });

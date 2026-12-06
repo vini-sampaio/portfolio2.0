@@ -84,7 +84,7 @@ Layers Figma places by hand (no auto layout) are measured in the Figma frames at
 
 `--frame-unit` is one Figma page-frame pixel at the current width (`100vw / 1920`, mobile `100vw / 390`, from `layout.frame-desktop` and `frame-mobile`), for decoration placed relative to the page edges (the homepage curves).
 
-`motion.proximity` holds the proximity headline behaviour (radius, weight and width targets, scale, tracking, follow). `motion.clock` (minute-turn, hour-turn: `--clock-*`) and `motion.carousel.interval` drive the About clock and brands gallery. `motion.float` (distance, duration: `--float-*`) drives the slow drift of the About references images. `motion.graph` (start-delay, link-distance, charge, collide, gravity, alpha-decay) drives the About graph; `opacity.dimmed` its hover dimming.
+`motion.proximity` holds the proximity headline behaviour (radius, weight and width targets, scale, tracking, follow). `motion.clock` (minute-turn, hour-turn: `--clock-*`) and `motion.carousel.interval` drive the About clock and brands gallery. `motion.float` (distance, duration: `--float-*`) drives the slow drift of the About references images. `motion.graph` (start-delay, topic-nudge, topic-alpha, link-distance, charge, collide, gravity, alpha-decay) drives the About graph; `opacity.dimmed` its hover dimming.
 
 Typography/Display XXL (added in Phase 5): `display-xxl/*` variables, 256/208 desktop, 72/56 mobile, Light.
 

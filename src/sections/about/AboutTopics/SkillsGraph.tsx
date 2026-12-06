@@ -20,6 +20,15 @@ const g = motion.graph;
  * React render per frame) and the simulation stops when settled. Reduced motion: laid out at once,
  * no settling animation. Decorative: the topics are the content.
  */
+/** A small random push on every node, then a gentle reheat so the layout resettles. */
+function stir(simulation: Simulation<Node, Link>) {
+  for (const n of simulation.nodes()) {
+    n.vx = (n.vx ?? 0) + (Math.random() - 0.5) * 2 * g.topicNudge;
+    n.vy = (n.vy ?? 0) + (Math.random() - 0.5) * 2 * g.topicNudge;
+  }
+  simulation.alpha(Math.max(simulation.alpha(), g.topicAlpha)).restart();
+}
+
 export function SkillsGraph({ nodes, links, activeHub }: { nodes: readonly GraphNode[]; links: readonly GraphLink[]; activeHub: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const nodeEls = useRef<(SVGGElement | null)[]>([]);
@@ -104,6 +113,16 @@ export function SkillsGraph({ nodes, links, activeHub }: { nodes: readonly Graph
       simulation.stop();
     };
   }, [nodes, links]);
+
+  // a topic change stirs the graph: a small random push, then it resettles (subtler than the load)
+  const firstHub = useRef(activeHub);
+  useEffect(() => {
+    if (activeHub === firstHub.current) return;
+    firstHub.current = '';
+    const simulation = sim.current;
+    if (!simulation || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stir(simulation);
+  }, [activeHub]);
 
   const point = (e: PointerEvent) => {
     const box = svg.current!.getBoundingClientRect();

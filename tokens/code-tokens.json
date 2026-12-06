@@ -237,8 +237,10 @@
       "duration": 7000
     },
     "graph": {
-      "$comment": "About Obsidian-style graph (d3-force): link-distance and collide in px, charge is the many-body strength (negative pushes apart), gravity pulls every node gently to the centre (keeps unlinked nodes near), alpha-decay sets how fast it settles. start-delay: ms between reaching the graph and its animation starting.",
+      "$comment": "About Obsidian-style graph (d3-force): link-distance and collide in px, charge is the many-body strength (negative pushes apart), gravity pulls every node gently to the centre (keeps unlinked nodes near), alpha-decay sets how fast it settles. start-delay: ms between reaching the graph and its animation starting. On a topic change the graph stirs: every node gets a random push of up to topic-nudge px per tick and the layout reheats to topic-alpha (the load starts at 1), so it drifts and resettles, subtler than the load.",
       "start-delay": 1000,
+      "topic-nudge": 6,
+      "topic-alpha": 0.2,
       "link-distance": 84,
       "charge": -220,
       "collide": 38,

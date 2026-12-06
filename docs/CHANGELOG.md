@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### Home skills: throw delay
+- The cards wait 0.5s after the table is reached before they are thrown (`skills.throw-delay`).
+
 ### About hero: "+10 years"
 - The statement reads "+10 years designing" (Figma). The clock slot keeps its width; the clock moved to sit where Figma has it relative to the text (`about.clock-x` 0.445em desktop, 0.472em mobile; `clock-y` 0.469em, 0.440em), measured against the Figma render to within 1.5px.
 

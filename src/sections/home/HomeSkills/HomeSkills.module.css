@@ -163,7 +163,7 @@
 @media (--motion-ok) {
   .throw {
     transition: transform var(--duration-slower) var(--ease-out);
-    transition-delay: calc(var(--stagger-loose) * var(--_order));
+    transition-delay: calc(var(--skills-throw-delay) + var(--stagger-loose) * var(--_order));
   }
 }
 

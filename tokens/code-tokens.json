@@ -149,7 +149,8 @@
       "float-8-x": "-7.612em", "float-8-y": "-0.446em"
     },
     "skills": {
-      "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
+      "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower. throw-delay: wait after the table is reached before the cards are thrown (review: 0.5s).",
+      "throw-delay": "500ms",
       "table-height": "1059px",
       "statement-width": "{scale/776}",
       "bottom": { "desktop": "{scale/288}", "mobile": "{scale/120}" },

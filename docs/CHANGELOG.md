@@ -2,6 +2,12 @@
 
 ## 2026-12-06
 
+### Menu: new Figma styles (190:7729)
+- Stroke 2px to 1px (`scale/1`, paddings follow).
+- "Vini Sampaio" in Typography/Label on desktop too (was H6).
+- Compact eye sized by width: 48px desktop, 40px mobile.
+- Page buttons in Label S on mobile.
+
 ### Footer
 - The email is plain text, not a mailto link; Copy email copies it.
 - Copy email uses the `content_copy` icon (check while confirming).

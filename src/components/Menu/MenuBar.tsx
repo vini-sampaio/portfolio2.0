@@ -29,7 +29,7 @@ type MenuBarProps = {
  */
 export function MenuBar({ state, pathname, forceItemState, items = site.nav.filter((item) => item.enabled) }: MenuBarProps) {
   const compact = state === 'compact';
-  const outline = `inset 0 0 0 ${px('scale/2')}px ${color('Stroke/stroke-primary')}`;
+  const outline = `inset 0 0 0 ${px('scale/1')}px ${color('Stroke/stroke-primary')}`;
 
   return (
     <motion.nav

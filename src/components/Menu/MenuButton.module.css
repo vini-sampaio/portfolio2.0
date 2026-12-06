@@ -57,3 +57,13 @@
     transition-duration: var(--duration-instant);
   }
 }
+
+/* Figma: Label S on mobile (composes can't be used inside media queries) */
+@media (--mobile) {
+  .button {
+    font-size: var(--label-s-font-size);
+    font-weight: var(--label-s-font-weight);
+    letter-spacing: var(--label-s-letter-spacing);
+    line-height: var(--label-s-line-height);
+  }
+}

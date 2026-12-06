@@ -1,5 +1,5 @@
 /*
- * Menu (190:7729). The bar is a 48px blue pill with a 2px white stroke that Figma counts in the
+ * Menu (190:7729). The bar is a 48px blue pill with a 1px white stroke that Figma counts in the
  * layout, so paddings add the stroke width. The stroke itself is a box-shadow set in MenuBar
  * (Motion scale-corrects it during the resize).
  */
@@ -21,9 +21,9 @@
 }
 
 .bar {
-  /* Figma counts the 2px stroke in the layout */
-  --_pad-start: calc(var(--scale-16) + var(--scale-2));
-  --_pad-end: calc(var(--scale-4) + var(--scale-2));
+  /* Figma counts the 1px stroke in the layout */
+  --_pad-start: calc(var(--scale-16) + var(--scale-1));
+  --_pad-end: calc(var(--scale-4) + var(--scale-1));
 
   display: flex;
   align-items: center;
@@ -38,8 +38,8 @@
 }
 
 .bar[data-state='compact'] {
-  --_pad-start: calc(var(--scale-12) + var(--scale-2));
-  --_pad-end: var(--scale-2);
+  --_pad-start: calc(var(--scale-12) + var(--scale-1));
+  --_pad-end: var(--scale-1);
 
   justify-content: flex-start;
   gap: var(--gap-sm);
@@ -70,7 +70,7 @@
 }
 
 .name {
-  composes: type-h6 from global;
+  composes: type-label from global;
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -79,12 +79,13 @@
 
 .eye {
   display: block;
-  height: var(--scale-32);
+  width: var(--scale-48);
 }
 
 .eye svg {
-  height: 100%;
-  width: auto;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .pages {
@@ -107,12 +108,9 @@
     width: 100%;
   }
 
-  /* Typography/Label on mobile (composes can't be used inside media queries) */
-  .name {
-    font-size: var(--label-font-size);
-    font-weight: var(--label-font-weight);
-    letter-spacing: var(--label-letter-spacing);
-    line-height: var(--label-line-height);
+  /* Figma: the compact eye is 40px wide on mobile */
+  .eye {
+    width: var(--scale-40);
   }
 
 }

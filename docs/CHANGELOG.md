@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### About hero: more space after "supervising"
+- Desktop bottom padding of the hero 304 to 440 (`about.bottom`, `scale/440`).
+
 ### About topics: new desktop layout (Figma 415:5855)
 - Desktop: a full-width white section that slides up over the hero (like My work on the homepage). The three topic blocks scroll in a column on the left; the graph sticks on the right. The block crossing the middle of the screen is the current topic: its hub grows and its word turns blue. No dots on desktop. Mobile keeps the pinned card.
 - The references section has its own background above the held hero, so the hero no longer shows through behind it.

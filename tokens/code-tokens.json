@@ -78,7 +78,7 @@
       "$comment": "About hero (Figma Desktop-about 148:6091, Mobile-about 165:997). The statement is Display XXL; its graphics sit in slots between the words (slot = the gap they take in the line), placed by their centre from the slot start (x) and the line top (y), all in em of the statement, measured in Figma at 1920 and 390. line-gap-N: extra space above line N+1. Mobile Figma uses circles for the clock, globe and cats; the real artwork takes their place and size.",
       "top": { "desktop": "{scale/160}", "mobile": "{scale/48}" },
       "title-gap": { "desktop": "{scale/24}", "mobile": "{scale/32}" },
-      "bottom": { "desktop": "{scale/304}", "mobile": "{scale/104}" },
+      "bottom": { "desktop": "{scale/440}", "mobile": "{scale/104}" },
       "line-gap-1": "0.069em", "line-gap-2": "0.281em", "line-gap-3": "0.162em", "line-gap-4": "0.258em",
       "clock-slot": "0.977em",
       "clock-x": { "desktop": "0.504em", "mobile": "0.438em" },

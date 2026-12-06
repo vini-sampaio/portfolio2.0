@@ -38,8 +38,8 @@ function Slot({ slot }: { slot: Exclude<AboutLinePart, string>['slot'] }) {
  * Figma: Desktop-about > Hero (148:6091), Mobile-about > Hero (165:997). "About me" is the page h1;
  * the statement (Display XXL) is read once as a sentence, its visual lines are hidden from
  * assistive tech, except the brands gallery, which stays operable. The clock, globe, brands card
- * and cats sit in slots between the words (composition tokens --about-*). "10 years", "Global
- * Brands" and "2 cats supervising" react to the pointer like the homepage headline (ProximityText).
+ * and cats sit in slots between the words (composition tokens --about-*). Every word of the
+ * statement reacts to the pointer like the homepage headline (ProximityText).
  */
 export function AboutHero() {
   return (

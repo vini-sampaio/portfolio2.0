@@ -10,11 +10,11 @@ test.describe('About hero', () => {
     expect(visible).toBeGreaterThan(5);
   });
 
-  test('"10 years", "Global Brands" and "2 cats supervising" react to the pointer; "designing" does not', async ({ page }, info) => {
+  test('every word of the statement reacts to the pointer', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'pointer effect');
     await page.goto('/about');
     const lines = page.locator('[data-section="about-hero"] [data-line]');
-    expect(await lines.evaluateAll((ls) => ls.map((l) => l.querySelectorAll('[data-letter]').length > 0))).toEqual([true, false, true, true, true, true]);
+    expect(await lines.evaluateAll((ls) => ls.map((l) => l.querySelectorAll('[data-letter]').length > 0))).toEqual([true, true, true, true, true, true]);
     // the brands gallery stays operable: it is not inside an aria-hidden wrapper
     await expect(page.getByRole('group', { name: 'Brands I worked with' })).toBeVisible();
     const years = page.locator('[data-section="about-hero"] [data-proximity]', { hasText: 'years' });

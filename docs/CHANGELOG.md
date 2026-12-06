@@ -3,7 +3,7 @@
 ## 2026-12-06
 
 ### About hero: proximity letters
-- "10 years", "Global Brands" and "2 cats supervising" react to the pointer like the homepage headline (`ProximityText`, flag `proximity` on a line in `about.hero.lines`). "designing" stays still. Each word group is its own ProximityText so the brands gallery stays outside the aria-hidden wrapper.
+- "10 years", "Global Brands" and "2 cats supervising" react to the pointer like the homepage headline (`ProximityText`, flag `proximity` on a line in `about.hero.lines`). "designing" too. Each word group is its own ProximityText so the brands gallery stays outside the aria-hidden wrapper.
 
 ### About topics: slower vertical text transition
 - Topic text slides vertically inside the white card, one at a time: the current topic slides out past the card edge with the scroll direction (600ms), then the next slides in from the other edge (600ms). No fade.

@@ -72,7 +72,7 @@ export const about = {
     statement: '10 years designing. Global brands. 2 cats supervising.',
     lines: [
       { parts: ['10', { slot: 'clock' }, 'years'], proximity: true },
-      { parts: ['designing'] },
+      { parts: ['designing'], proximity: true },
       { parts: ['Global', { slot: 'globe' }], tone: 'dark', proximity: true },
       { parts: [{ slot: 'brands' }, 'Brands'], tone: 'dark', proximity: true },
       { parts: ['2 cats', { slot: 'cats' }], proximity: true },

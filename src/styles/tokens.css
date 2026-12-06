@@ -325,6 +325,8 @@
   --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-linear: cubic-bezier(0, 0, 1, 1);
   --ease-in-out: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-cover: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-uncover: cubic-bezier(0.645, 0.045, 0.355, 1);
   --stagger-tight: 0.04s;
   --stagger-base: 0.08s;
   --stagger-loose: 0.14s;

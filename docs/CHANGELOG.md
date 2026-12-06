@@ -2,6 +2,11 @@
 
 ## 2026-12-06
 
+### Page transition
+- `PageTransition` (root layout): on internal link clicks a black panel slides up from the bottom and covers the screen (600ms, ease.cover), the next page renders under it, then the panel slides up and off (1300ms, ease.uncover), after marimba.design (only the solid panel). Same-page anchors, new tabs, downloads, external links, modified clicks and back/forward are untouched. Reduced motion: a 200ms fade.
+- Tokens: `motion.page-transition` (cover, uncover, fade), `ease.cover`, `ease.uncover`.
+- Tests: cover, swap and reveal; external links skip it; reduced motion fades.
+
 ### Home skills: throw delay
 - The cards wait 0.5s after the table is reached before they are thrown (`skills.throw-delay`).
 

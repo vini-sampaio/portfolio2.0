@@ -188,7 +188,9 @@
       "in": [0.7, 0, 0.84, 0],
       "overshoot": [0.34, 1.56, 0.64, 1],
       "linear": [0, 0, 1, 1],
-      "in-out": [0.37, 0, 0.63, 1]
+      "in-out": [0.37, 0, 0.63, 1],
+      "cover": [0.215, 0.61, 0.355, 1],
+      "uncover": [0.645, 0.045, 0.355, 1]
     },
     "spring": {
       "$comment": "Motion springs. snappy for UI state, playful for hover and pops (visible overshoot), gentle for large moves, land for things thrown into place.",
@@ -231,6 +233,12 @@
     "carousel": {
       "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
       "interval": 3000
+    },
+    "page-transition": {
+      "$comment": "Page transition (review, after marimba.design): a black panel slides up from the bottom to cover the screen (cover ms, ease.cover = cubic out), the new page renders under it, then it keeps going up and off the top (uncover ms, ease.uncover = cubic in-out). Reduced motion: the panel fades in and out (fade ms) instead of moving.",
+      "cover": 600,
+      "uncover": 1300,
+      "fade": 200
     },
     "float": {
       "$comment": "Floating images (About references): a slow drift of distance px each way over duration ms, alternating; each image starts at a different point of the loop.",

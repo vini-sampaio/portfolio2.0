@@ -5,6 +5,7 @@ import '@/styles/typography.css';
 import '@/styles/globals.css';
 import { Footer } from '@/components/Footer';
 import { Menu } from '@/components/Menu';
+import { PageTransition } from '@/components/PageTransition';
 import { site } from '@/content/site';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { monaSans } from './fonts';
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <Menu />
           {children}
           <Footer />
+          <PageTransition />
         </MotionProvider>
       </body>
     </html>

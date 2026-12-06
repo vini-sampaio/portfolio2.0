@@ -38,8 +38,9 @@
 }
 
 .bar[data-state='compact'] {
+  /* 4px right of the last pill, like above and below it (review: Figma had 0) */
   --_pad-start: calc(var(--scale-12) + var(--scale-1));
-  --_pad-end: var(--scale-1);
+  --_pad-end: calc(var(--scale-4) + var(--scale-1));
 
   justify-content: flex-start;
   gap: var(--gap-sm);

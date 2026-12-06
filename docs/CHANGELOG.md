@@ -7,6 +7,7 @@
 - "Vini Sampaio" in Typography/Label on desktop too (was H6).
 - Compact eye sized by width: 48px desktop, 40px mobile.
 - Page buttons in Label S on mobile.
+- Even 4px around the hover pill (review): compact menu right padding 0 to 4px; mobile page buttons 40 tall (12px vertical padding). Figma component updated to match.
 
 ### Footer
 - The email is plain text, not a mailto link; Copy email copies it.

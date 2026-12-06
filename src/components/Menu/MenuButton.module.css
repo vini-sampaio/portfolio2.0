@@ -58,9 +58,11 @@
   }
 }
 
-/* Figma: Label S on mobile (composes can't be used inside media queries) */
+/* Figma: Label S on mobile (composes can't be used inside media queries). 12px vertical padding
+   keeps the pill 40 tall, 4px from the bar edges as on desktop (review: Figma had 8, a 32px pill). */
 @media (--mobile) {
   .button {
+    padding-block: var(--scale-12);
     font-size: var(--label-s-font-size);
     font-weight: var(--label-s-font-weight);
     letter-spacing: var(--label-s-letter-spacing);

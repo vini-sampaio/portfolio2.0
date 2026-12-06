@@ -103,12 +103,18 @@
       "cat-2-rotate": "6.99deg"
     },
     "about-topics": {
-      "$comment": "About skills and experience (Figma Desktop-about 152:7298, Mobile-about 165:998). Desktop: a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph: hubs drawn larger (hub-scale), the hub of the current topic grows to active-scale.",
+      "$comment": "About skills and experience (Figma desktop work-content-blocks 415:5855, Mobile-about 165:998). Desktop (415:5855): a full-width white section; the topic blocks scroll in a column at the grid margin (Figma 414 wide to scale/416, 306 apart and 304 padding to scale/304) and the graph sticks on the right, from 718 of 1920 (graph-x) and 1237 wide (graph-width, past the right edge as in Figma, clipped), starting 45 above the section (graph-offset, scale/48), as tall as its 1237x995 proportion. Earlier desktop (152:7298, still used by mobile): a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph: hubs drawn larger (hub-scale), the hub of the current topic grows to active-scale.",
       "card-inset": "{scale/120}",
       "card-height": "{scale/800}",
       "text-inset": "{scale/216}",
       "text-width": "{scale/384}",
       "graph-left": "33.5%",
+      "blocks-width": "{scale/416}",
+      "blocks-gap": "{scale/304}",
+      "blocks-padding": "{scale/304}",
+      "graph-x": "37.4%",
+      "graph-width": "64.4%",
+      "graph-offset": "{scale/48}",
       "graph-top": "45%",
       "hub-scale": "1.5",
       "active-scale": "3"

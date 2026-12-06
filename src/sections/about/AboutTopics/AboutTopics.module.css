@@ -1,8 +1,11 @@
 /*
- * About skills and experience (Figma 152:7298 desktop, 165:998 mobile). Every value is a token;
- * placement is composition tokens (--about-topics-*).
- * One screen of scroll per topic (--_steps); the card is pinned (sticky) meanwhile.
- * Topics are stacked in a clipping window and slide vertically, like the brands gallery (transform only).
+ * About skills and experience (Figma 415:5855 desktop, 165:998 mobile). Every value is a token;
+ * placement is composition tokens (--about-topics-*). One DOM, two layouts:
+ * Desktop (end of file): a white section over the hero; the blocks scroll in a column, the graph
+ * sticks beside them.
+ * Mobile and base: one screen of scroll per topic (--_steps); the card is pinned (sticky)
+ * meanwhile. Topics are stacked in a clipping window and slide vertically one by one, like the
+ * brands gallery (transform only).
  */
 
 .topics {
@@ -134,6 +137,10 @@
   inset: 0 0 0 var(--about-topics-graph-left);
 }
 
+.graphStick {
+  height: 100%;
+}
+
 .graphSvg {
   display: block;
   width: 100%;
@@ -183,6 +190,11 @@
   text-anchor: middle;
   pointer-events: none;
   user-select: none;
+}
+
+/* the current topic's word is highlighted */
+.node[data-active] .label {
+  fill: var(--titles-titles-secondary);
 }
 
 /* hover: the node, its links and neighbours stay; the rest dims */
@@ -242,10 +254,7 @@
   .list {
     --_top: calc(var(--menu-clearance) + var(--gap-lg));
 
-    top: var(--_top);
-    right: var(--inset-md);
-    bottom: calc(100% - var(--about-topics-graph-top));
-    left: var(--inset-md);
+    inset: var(--_top) var(--inset-md) calc(100% - var(--about-topics-graph-top));
     width: auto;
     align-content: start;
   }
@@ -277,5 +286,71 @@
   /* like Obsidian zoomed out: only the topic hubs and what you touch keep their labels */
   .node:not([data-hub], [data-lit]) .label {
     opacity: 0;
+  }
+}
+
+/* ---------- desktop (Figma 415:5855): blocks scroll, the graph sticks beside them ---------- */
+
+@media (--desktop) {
+  .topics {
+    z-index: var(--z-index-raised);
+    height: auto;
+    overflow-x: clip;
+    background: var(--surface-surface-primary);
+  }
+
+  .pin {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 0 var(--layout-grid-margin);
+  }
+
+  .card {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .list {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: var(--about-topics-blocks-gap);
+    width: var(--about-topics-blocks-width);
+    padding-block: var(--about-topics-blocks-padding);
+    overflow: visible;
+    container-type: normal;
+  }
+
+  .topic,
+  .topic[data-passed] {
+    visibility: visible;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  /* the graph runs the full height of the section and sticks while the blocks scroll */
+  .graph {
+    inset: calc(var(--about-topics-graph-offset) * -1) auto 0 var(--about-topics-graph-x);
+    width: var(--about-topics-graph-width);
+    pointer-events: none;
+  }
+
+  .graphStick {
+    position: sticky;
+    top: 0;
+    height: auto;
+    aspect-ratio: 1237 / 995;
+    max-height: 100svh;
+    pointer-events: auto;
   }
 }

@@ -8,7 +8,7 @@ Status: `todo` · `building` · `review` · `done`
 
 Figma: Desktop-home `74:1202`, Mobile-home `133:263`
 
-Sections live in `src/sections/home/`. The hero and skills share the blue stage (`HomeStage`, which holds still while My work slides over it) and the signature curves (`HomeCurves`), which cross the section edges as in Figma. Section comparisons crop the full Figma page (`npm run figma:crop`) so the curves are included.
+Sections live in `src/sections/home/`. The hero and skills share the blue stage (`StickyStage` in `src/components/`, which holds still while My work slides over it) and the signature curves (`HomeCurves`), which cross the section edges as in Figma. Section comparisons crop the full Figma page (`npm run figma:crop`) so the curves are included.
 
 | Section | Figma (desktop / mobile) | Desktop | Mobile |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Figma: Desktop-about `148:6090`, Mobile-about `165:995`. Sections live in `src/s
 | Section | Figma (desktop / mobile) | Desktop | Mobile |
 |---|---|---|---|
 | Hero: "About me" and the statement with clock (real time), globe, brands gallery, cats | 148:6091 / 165:997 | review | review |
-| Skills and experience: topics on scroll with vertical dots, Obsidian-style graph | 152:7298 / 165:998 | review | review |
+| Skills and experience: desktop blocks scroll beside a sticky Obsidian-style graph and slide over the hero; mobile pinned card | 415:5855 / 165:998 | review | review |
 | Personal references: statement with images in the gaps, eight floating around it (desktop); worded differently on mobile | 152:7571 / 165:999 | review | review |
 | Footer (component in the layout) | 208:2351 / 202:9745 | done | done |
 

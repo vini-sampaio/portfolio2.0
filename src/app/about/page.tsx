@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { MenuSpacer } from '@/components/Menu';
+import { StickyStage } from '@/components/StickyStage';
 import { about } from '@/content/about';
 import { AboutHero } from '@/sections/about/AboutHero';
 import { AboutReferences } from '@/sections/about/AboutReferences';
@@ -13,7 +14,9 @@ export default function AboutPage() {
   return (
     <main id="main" className={styles.page}>
       <MenuSpacer />
-      <AboutHero />
+      <StickyStage>
+        <AboutHero />
+      </StickyStage>
       <AboutTopics />
       <AboutReferences />
     </main>

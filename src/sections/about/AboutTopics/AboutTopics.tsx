@@ -2,7 +2,8 @@
 
 import { useLenis } from 'lenis/react';
 import { useMotionValueEvent, useScroll } from 'motion/react';
-import { type CSSProperties, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { breakpoints } from '@/tokens/tokens';
 import { about } from '@/content/about';
 import { SkillsGraph } from './SkillsGraph';
 import styles from './AboutTopics.module.css';
@@ -11,13 +12,17 @@ const copy = about.topics;
 const total = copy.items.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
+const desktopQuery = `(min-width: ${breakpoints.desktop}px)`;
+const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(desktopQuery).matches;
+
 /**
- * Figma: Desktop-about > work-content-blocks (152:7298), Mobile-about > Skills and experience
- * (165:998). Annotation: a vertical carousel driven by scroll; each topic is tied to the graph,
- * whose main node for that topic grows while it is shown.
- * The section is as tall as one screen per topic; its card stays pinned while the page scrolls
- * through them. The dots (desktop) jump to a topic. Every topic is in the page for screen readers;
- * only the current one is visible.
+ * Figma: work-content-blocks (desktop 415:5855), Mobile-about > Skills and experience (165:998).
+ * Each topic is tied to the graph: the hub of the current topic grows and its word highlights.
+ * Desktop: the topic blocks scroll normally in a column and the graph sticks beside them; the
+ * current topic is the block crossing the middle of the screen. The section slides up over the
+ * hero (StickyStage on the page).
+ * Mobile: a pinned card, one screen of scroll per topic, topics slide in one by one.
+ * Every topic is in the page for screen readers.
  */
 export function AboutTopics() {
   const section = useRef<HTMLElement>(null);
@@ -32,7 +37,24 @@ export function AboutTopics() {
     });
   const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
-  useMotionValueEvent(scrollYProgress, 'change', (p) => setIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total)))));
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (!isDesktop()) setIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
+  });
+
+  // desktop: the block crossing the middle of the screen is the current topic
+  useEffect(() => {
+    const blocks = section.current?.querySelectorAll<HTMLElement>('[data-topic]');
+    if (!blocks?.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!isDesktop()) return;
+        for (const e of entries) if (e.isIntersecting) setIndex(Number((e.target as HTMLElement).dataset.topic));
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    blocks.forEach((b) => observer.observe(b));
+    return () => observer.disconnect();
+  }, []);
 
   const goTo = (i: number) => {
     const el = section.current;
@@ -62,7 +84,7 @@ export function AboutTopics() {
           </div>
           <ol className={styles.list}>
             {copy.items.map((item, i) => (
-              <li key={i} className={styles.topic} data-active={i === index || undefined} data-passed={i < index || undefined} data-leaving={i === prev && i !== index ? '' : undefined}>
+              <li key={i} className={styles.topic} data-topic={i} data-active={i === index || undefined} data-passed={i < index || undefined} data-leaving={i === prev && i !== index ? '' : undefined}>
                 <p className={styles.counter}>{copy.counter.replace('{n}', pad(i + 1)).replace('{total}', pad(total))}</p>
                 <h2 className={styles.title}>{item.title}</h2>
                 <p className={styles.body}>{item.body}</p>
@@ -70,7 +92,9 @@ export function AboutTopics() {
             ))}
           </ol>
           <div className={styles.graph}>
-            <SkillsGraph nodes={copy.graph.nodes} links={copy.graph.links} activeHub={copy.items[index].hub} />
+            <div className={styles.graphStick}>
+              <SkillsGraph nodes={copy.graph.nodes} links={copy.graph.links} activeHub={copy.items[index].hub} />
+            </div>
           </div>
         </div>
       </div>

@@ -7,6 +7,8 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 | Topic | Decision |
 |---|---|
 | Clock second hand | Figma's hand sits 1.5 deg off and about 2px off the centre; redrawn upright on the shared pivot (115, 115) with the same width and reach, so it turns exactly on the axis of the other hands. Smooth sweep, like the other hands. |
+| Topics desktop layout | New Figma 415:5855 replaces the pinned card with dots on desktop: blocks scroll, the graph sticks. Navigation is plain scrolling, so the dots are gone on desktop. The graph is the existing d3 graph, not the new Figma picture (kept as asked), placed in Figma's area (from 718, 1237 wide, past the right edge, clipped). Mobile has no new frame and keeps the pinned card. |
+| Topics overlap | Like the homepage: the hero is in a `StickyStage` and the white topics section slides up over it. Not in Figma. |
 | Two statements | Desktop says "On top of my professional path, I still think / my references are products of my experiences"; mobile says "I’m product of my experiences, which are my references" with no intro. Both are built, one shown per breakpoint (display: none keeps screen readers to the visible one). Each statement is an h2 read once as a sentence. |
 | Images | A mood collage: decorative (empty alt). FPO until the final images land in `assets/about/`, same file names without `-fpo`. |
 | Pop-in order | Annotation: "pop up one by one". Reading order: the inline images first, then the scattered ones in Figma layer order, `stagger.slow` (0.24s) apart. |

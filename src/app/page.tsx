@@ -1,18 +1,18 @@
 import { HomeCurves } from '@/sections/home/HomeCurves';
 import { HomeHero } from '@/sections/home/HomeHero';
 import { HomeSkills } from '@/sections/home/HomeSkills';
-import { HomeStage } from '@/sections/home/HomeStage';
+import { StickyStage } from '@/components/StickyStage';
 import { HomeWork } from '@/sections/home/HomeWork';
 
 // Homepage, built section by section (docs/PAGES.md).
 export default function HomePage() {
   return (
     <main id="main">
-      <HomeStage>
+      <StickyStage>
         <HomeCurves />
         <HomeHero />
         <HomeSkills />
-      </HomeStage>
+      </StickyStage>
       <HomeWork />
     </main>
   );

@@ -1,16 +1,16 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef } from 'react';
-import styles from './HomeStage.module.css';
+import styles from './StickyStage.module.css';
 
 /**
- * The blue stage under the hero and the skills section: Figma's page background with the signature
- * curves behind the content. Once its end (the About button) has scrolled past, it holds still and
- * the next section (My work) slides up over it.
+ * Holds still once its end has scrolled past, so the next section slides up over it (homepage:
+ * hero and skills under My work; About: hero under the topics). The next section needs its own
+ * background and a higher z-index (--z-index-raised).
  * It sticks when its bottom reaches the bottom of the screen: top = screen height - its own height,
  * measured here (--_stage-h). Until measured it scrolls normally.
  */
-export function HomeStage({ children }: { children: ReactNode }) {
+export function StickyStage({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -23,7 +23,7 @@ export function HomeStage({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={ref} className={styles.stage}>
+    <div ref={ref} className={className ? `${styles.stage} ${className}` : styles.stage}>
       {children}
     </div>
   );

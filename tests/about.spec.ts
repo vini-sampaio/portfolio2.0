@@ -42,8 +42,8 @@ test.describe('About hero', () => {
   test('the second hand shows the current seconds and turns on the same pivot as the other hands', async ({ page }) => {
     await page.goto('/about');
     const clock = page.locator('[data-section="about-hero"] svg[data-running]');
-    const paths = clock.locator('path');
-    const n = await paths.count();
+    await expect(clock).toHaveCount(1);
+    const n = await clock.locator('path').count();
     const { angle, expected, origins } = await clock.evaluate((svg) => {
       const ps = [...svg.querySelectorAll('path')];
       const hand = ps[ps.length - 1];
@@ -106,7 +106,8 @@ test.describe('About topics and graph', () => {
       scrollTo(0, top + (el.offsetHeight - innerHeight) * (share as number));
     }, [section, share] as const);
 
-  test('scrolling through the section moves through the topics; the current hub grows', async ({ page }) => {
+  test('mobile: scrolling through the pinned card moves through the topics; the current hub grows', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'pinned card is the mobile layout');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/about');
     await expect(page.locator(`${section} li`)).toHaveCount(3);
@@ -117,13 +118,44 @@ test.describe('About topics and graph', () => {
     await expect(page.locator(`${section} g[data-active]`)).toHaveText('Consectetur');
   });
 
-  test('desktop: a dot jumps to its topic', async ({ page }, info) => {
-    test.skip(info.project.name === 'mobile', 'dots are desktop only');
+  test('desktop: blocks scroll beside the sticky graph; the block in the middle of the screen highlights its word', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop layout');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/about');
-    await scrollThrough(page, 0.05);
-    await page.getByRole('button', { name: /Go to topic 2/ }).click();
-    await expect.poll(() => activeTopic(page)).toBe(1);
+    const blocks = page.locator(`${section} li`);
+    await expect(blocks).toHaveCount(3);
+    await expect(page.locator(`${section} button:visible`)).toHaveCount(0);
+    const graph = page.locator(`${section} svg`);
+    const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur'];
+    const graphTops: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      await blocks.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await expect.poll(() => activeTopic(page)).toBe(i);
+      const active = page.locator(`${section} g[data-active]`);
+      await expect(active).toHaveText(hubs[i]);
+      // the word is highlighted in blue
+      expect(await active.locator('text').evaluate((t) => getComputedStyle(t).fill)).toBe('rgb(0, 0, 255)');
+      graphTops.push(Math.round((await graph.boundingBox())!.y));
+    }
+    // the graph stays put while the blocks scroll
+    expect(graphTops[1]).toBe(0);
+  });
+
+  test('desktop: the topics slide up over the hero', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'checked on desktop');
+    await page.goto('/about');
+    await page.waitForTimeout(500);
+    const hero = page.locator('[data-section="about-hero"]');
+    const topics = page.locator(section);
+    // scroll until the topics cover half the screen: the hero holds still underneath
+    const heroBottom = await hero.evaluate((el) => el.getBoundingClientRect().bottom + scrollY);
+    await page.evaluate((y) => scrollTo(0, y - innerHeight + 10), heroBottom);
+    await page.waitForTimeout(300);
+    const before = (await hero.boundingBox())!.y;
+    await page.evaluate(() => scrollBy(0, innerHeight / 2));
+    await page.waitForTimeout(300);
+    expect(Math.round((await hero.boundingBox())!.y)).toBe(Math.round(before));
+    expect((await topics.boundingBox())!.y).toBeLessThan(540);
   });
 
   test('graph: hovering a node highlights it and its neighbours; a node can be dragged', async ({ page }, info) => {

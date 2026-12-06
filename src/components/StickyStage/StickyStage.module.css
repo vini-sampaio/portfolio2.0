@@ -1,6 +1,5 @@
 /*
- * Home stage: Background/background-secondary under the hero and the skills section, the curves
- * behind the content. Sticky with a negative top (screen height minus its own height), so it holds
+ * Sticky stage (homepage hero and skills, About hero), on Background/background-secondary. Sticky with a negative top (screen height minus its own height), so it holds
  * still once its bottom reaches the bottom of the screen and the next section slides over it.
  */
 

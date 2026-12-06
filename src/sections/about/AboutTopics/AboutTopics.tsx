@@ -21,7 +21,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
  */
 export function AboutTopics() {
   const section = useRef<HTMLElement>(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndexState] = useState(0);
+  // the topic that just left, so it can slide out (like the About brands gallery)
+  const [prev, setPrev] = useState(-1);
+  const setIndex = (next: number | ((i: number) => number)) =>
+    setIndexState((cur) => {
+      const n = typeof next === 'function' ? next(cur) : next;
+      if (n !== cur) setPrev(cur);
+      return n;
+    });
   const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (p) => setIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total)))));
@@ -54,7 +62,7 @@ export function AboutTopics() {
           </div>
           <ol className={styles.list}>
             {copy.items.map((item, i) => (
-              <li key={i} className={styles.topic} data-active={i === index || undefined} data-passed={i < index || undefined}>
+              <li key={i} className={styles.topic} data-active={i === index || undefined} data-passed={i < index || undefined} data-leaving={i === prev && i !== index ? '' : undefined}>
                 <p className={styles.counter}>{copy.counter.replace('{n}', pad(i + 1)).replace('{total}', pad(total))}</p>
                 <h2 className={styles.title}>{item.title}</h2>
                 <p className={styles.body}>{item.body}</p>

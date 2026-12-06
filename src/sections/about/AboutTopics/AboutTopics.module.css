@@ -2,7 +2,7 @@
  * About skills and experience (Figma 152:7298 desktop, 165:998 mobile). Every value is a token;
  * placement is composition tokens (--about-topics-*).
  * One screen of scroll per topic (--_steps); the card is pinned (sticky) meanwhile.
- * Topics are stacked; the current one fades and rises in (transform and opacity).
+ * Topics are stacked in a clipping window and slide vertically, like the brands gallery (transform only).
  */
 
 .topics {
@@ -80,6 +80,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
+  overflow: hidden;
   transform: translateY(-50%);
 }
 
@@ -88,19 +89,24 @@
   flex-direction: column;
   grid-area: 1 / 1;
   gap: var(--gap-lg);
-  opacity: 0;
-  transform: translateY(var(--reveal-distance));
+  visibility: hidden;
+  transform: translateY(100%);
   pointer-events: none;
 }
 
-/* topics already passed wait above, so scrolling down sends the current one up and brings the next
-   from below; scrolling back reverses it */
+/* a vertical version of the brands gallery: the list is the window; topics ahead wait below,
+   topics passed wait above, so the current one slides out with the scroll direction and the next
+   slides in from the other side. Only the entering and leaving topics are visible and animate. */
 .topic[data-passed] {
-  transform: translateY(calc(var(--reveal-distance) * -1));
+  transform: translateY(-100%);
+}
+
+.topic[data-leaving] {
+  visibility: visible;
 }
 
 .topic[data-active] {
-  opacity: 1;
+  visibility: visible;
   transform: none;
   pointer-events: auto;
 }
@@ -189,10 +195,9 @@
 }
 
 @media (--motion-ok) {
-  .topic {
-    transition:
-      opacity var(--duration-slow) var(--ease-standard),
-      transform var(--duration-slower) var(--ease-out);
+  .topic[data-active],
+  .topic[data-leaving] {
+    transition: transform var(--duration-slower) var(--ease-out);
   }
 
   .dot {

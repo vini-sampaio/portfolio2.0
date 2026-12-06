@@ -223,8 +223,9 @@ test.describe('About references', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1920);
   });
 
-  test('desktop: the scattered images rotate at random, each on screen for 4s at most, never twice at once', async ({ page }, info) => {
+  test('desktop: the scattered images rotate at random, each on screen for 8s at most, never twice at once', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'desktop layout');
+    test.setTimeout(40000);
     await page.goto('/about');
     await page.locator(`${section} h2`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const result = await page.evaluate(
@@ -247,15 +248,15 @@ test.describe('About references', () => {
               }
               seen.get(e)!.z = now;
             }
-            if (now < 12000) requestAnimationFrame(tick);
-            else resolve({ lifetimes: spans.filter((x) => x.z < 11900).map((x) => x.z - x.a), distinct: new Set(spans.map((x) => x.img)).size, repeats });
+            if (now < 18000) requestAnimationFrame(tick);
+            else resolve({ lifetimes: spans.filter((x) => x.z < 17900).map((x) => x.z - x.a), distinct: new Set(spans.map((x) => x.img)).size, repeats });
           };
           requestAnimationFrame(tick);
         }),
       section,
     );
     expect(result.lifetimes.length).toBeGreaterThan(8);
-    expect(Math.max(...result.lifetimes)).toBeLessThanOrEqual(4050);
+    expect(Math.max(...result.lifetimes)).toBeLessThanOrEqual(8050);
     expect(result.distinct).toBeGreaterThan(8);
     expect(result.repeats).toBe(0);
   });

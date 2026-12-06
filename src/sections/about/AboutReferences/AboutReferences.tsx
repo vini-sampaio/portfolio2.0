@@ -31,7 +31,7 @@ const mobileImages = [...fixed, pool[0]];
 
 /**
  * One scattered spot (desktop): shows a random image that is not on screen, keeps it for
- * stay-min to stay-max (pop out included, so never more than 4s), pops it out, waits gap-min to
+ * stay-min to stay-max (pop out included, so never more than 8s), pops it out, waits gap-min to
  * gap-max and shows another. Spots run independently, so images come and go at different times.
  * Starts after `delay` once the statement is in view, and pauses while it is out of view. Reduced
  * motion: the first image stays.
@@ -111,7 +111,7 @@ function Lines({ lines, images }: { lines: RefsLinePart[][]; images: (slot: numb
  * worded differently, with four images. Each statement is read once by screen readers; the
  * images are a mood collage (decorative). Images from Figma 427:6034: the three fixed ones sit in
  * the statement and stay; the eight scattered spots rotate through the eighteen random ones
- * (review: random, at most 4s each) and float. Everything pops in one by one when the statement
+ * (review: random, at most 8s each) and float. Everything pops in one by one when the statement
  * is reached. Reduced motion: fade in, no floating, no rotation.
  */
 export function AboutReferences() {

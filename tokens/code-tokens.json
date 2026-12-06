@@ -241,9 +241,9 @@
       "fade": 200
     },
     "references": {
-      "$comment": "About references (review): the scattered images rotate. Each spot shows a random image for stay-min to stay-max ms (never more than 4s on screen, pop out included), leaves, waits gap-min to gap-max ms, then shows another image not on screen. Spots run independently, so images appear while others disappear.",
-      "stay-min": 1800,
-      "stay-max": 4000,
+      "$comment": "About references (review): the scattered images rotate. Each spot shows a random image for stay-min to stay-max ms (never more than 8s on screen, pop out included; review raised it from 4s), leaves, waits gap-min to gap-max ms, then shows another image not on screen. Spots run independently, so images appear while others disappear.",
+      "stay-min": 3600,
+      "stay-max": 8000,
       "gap-min": 300,
       "gap-max": 1400
     },

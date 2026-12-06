@@ -3,6 +3,7 @@
 ## 2026-12-06
 
 ### Menu: new Figma styles (190:7729)
+- Fixed the glitch when switching between default and compact: the outgoing name (or eye) was lifted out of the layout and jumped outside the pill. Both are now always rendered and crossfade in place, clipped to the link.
 - Stroke 2px to 1px (`scale/1`, paddings follow).
 - "Vini Sampaio" in Typography/Label on desktop too (was H6).
 - Compact eye sized by width: 48px desktop, 40px mobile.

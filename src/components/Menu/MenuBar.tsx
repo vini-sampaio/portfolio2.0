@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import Link from 'next/link';
 import { site } from '@/content/site';
 import { transitions } from '@/motion/presets';
@@ -24,7 +24,8 @@ type MenuBarProps = {
 
 /**
  * Figma: Menu (190:7729), the visible pill. Default shows the name; compact swaps it for the
- * animated eye and the pill shrinks to fit. The resize is a Motion layout animation (transform),
+ * animated eye and the pill shrinks to fit. The name and the eye are both always in the DOM and
+ * crossfade in place (an exit animation lifted out of the flow jumped while the pill resized). The resize is a Motion layout animation (transform),
  * with the border drawn as a box-shadow and radius Motion scale-corrects, so neither distorts.
  */
 export function MenuBar({ state, pathname, forceItemState, items = site.nav.filter((item) => item.enabled) }: MenuBarProps) {
@@ -42,34 +43,31 @@ export function MenuBar({ state, pathname, forceItemState, items = site.nav.filt
     >
       <motion.div layout="position" className={styles.homeWrap} transition={transitions.gentle}>
         <Link href="/" className={styles.home} aria-label={compact ? site.name : undefined}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            {compact ? (
-              <motion.span
-                key="eye"
-                className={styles.eye}
-                initial={{ scale: m.scale.popFrom, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: m.scale.popFrom, opacity: 0 }}
-                transition={{
-                  scale: { duration: m.duration.base, ease: m.ease.overshoot },
-                  opacity: { duration: m.duration.fast, delay: m.duration.instant },
-                }}
-              >
-                <HomeEye />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="name"
-                className={styles.name}
-                initial={{ opacity: 0, y: -px('gap/xs') }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -px('gap/xs') }}
-                transition={{ duration: m.duration.base, ease: m.ease.standard }}
-              >
-                {site.name}
-              </motion.span>
-            )}
-          </AnimatePresence>
+          {/* both are always rendered: the visible one sets the width, the other is pinned on top of
+              it by CSS ([data-hidden]) while it fades, so nothing jumps during the resize */}
+          <motion.span
+            className={styles.eye}
+            data-hidden={!compact || undefined}
+            aria-hidden="true"
+            initial={false}
+            animate={compact ? { scale: 1, opacity: 1 } : { scale: m.scale.popFrom, opacity: 0 }}
+            transition={{
+              scale: { duration: m.duration.base, ease: m.ease.overshoot },
+              opacity: compact ? { duration: m.duration.fast, delay: m.duration.instant } : { duration: m.duration.fast },
+            }}
+          >
+            <HomeEye />
+          </motion.span>
+          <motion.span
+            className={styles.name}
+            data-hidden={compact || undefined}
+            aria-hidden={compact || undefined}
+            initial={false}
+            animate={compact ? { opacity: 0, y: -px('gap/xs') } : { opacity: 1, y: 0 }}
+            transition={compact ? { duration: m.duration.fast, ease: m.ease.standard } : { duration: m.duration.base, ease: m.ease.standard, delay: m.duration.instant }}
+          >
+            {site.name}
+          </motion.span>
         </Link>
       </motion.div>
       <motion.ul layout="position" className={styles.pages} transition={transitions.gentle}>

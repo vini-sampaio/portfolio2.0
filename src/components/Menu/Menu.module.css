@@ -57,8 +57,14 @@
   flex: none;
 }
 
+/* the name and the eye crossfade in place: the hidden one is pinned at the start of the link and
+   clipped to it, so it never shows outside the pill while it resizes (a little margin keeps the eye's
+   overshoot) */
 .home {
+  position: relative;
   display: flex;
+  overflow: clip;
+  overflow-clip-margin: var(--scale-8);
   align-items: center;
   min-width: 0;
   border-radius: var(--radius-xl);
@@ -76,6 +82,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.name[data-hidden],
+.eye[data-hidden] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  pointer-events: none;
 }
 
 .eye {

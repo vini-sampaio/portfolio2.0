@@ -36,4 +36,35 @@ test.describe('Menu', () => {
     });
     expect(ring).toEqual(['2px', '1px', 'rgb(255, 255, 255)']);
   });
+
+  test('switching between default and compact never shows the name or the eye outside the pill', async ({ page }) => {
+    await page.goto('/about');
+    await page.waitForTimeout(1000);
+    const watch = () =>
+      page.evaluate(() => {
+        (window as unknown as { __bad: number }).__bad = 0;
+        const bar = document.querySelector('header nav')!;
+        const t0 = performance.now();
+        const tick = () => {
+          const r = bar.getBoundingClientRect();
+          for (const k of bar.querySelector('a')!.children) {
+            const kr = k.getBoundingClientRect();
+            if (+getComputedStyle(k).opacity > 0.02 && (kr.left < r.left - 0.5 || kr.right > r.right + 0.5)) (window as unknown as { __bad: number }).__bad++;
+          }
+          if (performance.now() - t0 < 800) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    const bad = () => page.evaluate(() => (window as unknown as { __bad: number }).__bad);
+    await watch();
+    await page.evaluate(() => scrollTo(0, 400));
+    await page.waitForTimeout(900);
+    await expect(page.locator('header nav')).toHaveAttribute('data-state', 'compact');
+    expect(await bad()).toBe(0);
+    await watch();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(900);
+    await expect(page.locator('header nav')).toHaveAttribute('data-state', 'default');
+    expect(await bad()).toBe(0);
+  });
 });

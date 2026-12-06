@@ -10,6 +10,19 @@ test.describe('About hero', () => {
     expect(visible).toBeGreaterThan(5);
   });
 
+  test('"10 years", "Global Brands" and "2 cats supervising" react to the pointer; "designing" does not', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'pointer effect');
+    await page.goto('/about');
+    const lines = page.locator('[data-section="about-hero"] [data-line]');
+    expect(await lines.evaluateAll((ls) => ls.map((l) => l.querySelectorAll('[data-letter]').length > 0))).toEqual([true, false, true, true, true, true]);
+    // the brands gallery stays operable: it is not inside an aria-hidden wrapper
+    await expect(page.getByRole('group', { name: 'Brands I worked with' })).toBeVisible();
+    const years = page.locator('[data-section="about-hero"] [data-proximity]', { hasText: 'years' });
+    const box = (await years.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 });
+    await expect.poll(() => years.evaluate((e) => [...e.querySelectorAll('[data-letter]')].some((l) => getComputedStyle(l).transform !== 'none'))).toBe(true);
+  });
+
   test('the clock shows the current time', async ({ page }) => {
     await page.goto('/about');
     const clock = page.locator('[data-section="about-hero"] svg[data-running]');

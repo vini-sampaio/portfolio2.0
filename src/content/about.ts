@@ -3,7 +3,8 @@ import { fpo } from './fpo';
 
 /** A statement line: words, and slots where the hero places a graphic. tone dark: Titles/titles-primary (Figma). */
 export type AboutLinePart = string | { slot: 'clock' | 'globe' | 'brands' | 'cats' };
-export type AboutLine = { parts: AboutLinePart[]; tone?: 'dark' };
+/** proximity: the words react to the pointer like the homepage headline (ProximityText). */
+export type AboutLine = { parts: AboutLinePart[]; tone?: 'dark'; proximity?: boolean };
 
 /** A node of the skills graph. hub: a topic's main node (it grows while its topic is shown). */
 export type GraphNode = { id: string; label: string; hub?: boolean };
@@ -70,12 +71,12 @@ export const about = {
     /** The statement as read by screen readers (the visual lines are decorative copies). */
     statement: '10 years designing. Global brands. 2 cats supervising.',
     lines: [
-      { parts: ['10', { slot: 'clock' }, 'years'] },
+      { parts: ['10', { slot: 'clock' }, 'years'], proximity: true },
       { parts: ['designing'] },
-      { parts: ['Global', { slot: 'globe' }], tone: 'dark' },
-      { parts: [{ slot: 'brands' }, 'Brands'], tone: 'dark' },
-      { parts: ['2 cats', { slot: 'cats' }] },
-      { parts: ['supervising'] },
+      { parts: ['Global', { slot: 'globe' }], tone: 'dark', proximity: true },
+      { parts: [{ slot: 'brands' }, 'Brands'], tone: 'dark', proximity: true },
+      { parts: ['2 cats', { slot: 'cats' }], proximity: true },
+      { parts: ['supervising'], proximity: true },
     ] satisfies AboutLine[],
     brands: {
       label: 'Brands I worked with',

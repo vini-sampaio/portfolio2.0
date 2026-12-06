@@ -6,6 +6,7 @@
 - Second hand from Figma, turning once a minute at the viewer's real seconds, on the same pivot as the hour and minute hands. Token `motion.clock.second-turn` (`--clock-second-turn`).
 
 ### About hero: real brand logos
+- Logos sit 8px lower in the card (`about.brand-logo-top` 46.4%, review).
 - Brands gallery uses the seven logos from Figma (`_logo_carousel_*`): Cadillac, Audi, Chevrolet, Honda, Acura, AstraZeneca, Whirlpool. FPO logo removed.
 - Transition: logos slide sideways inside the card (out to the left, in from the right) instead of crossfading.
 - Token `about.brand-logo-top` retuned for the 245x125 logo window; `brand-logo-width` removed.

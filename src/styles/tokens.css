@@ -362,8 +362,8 @@
   --about-line-gap-3: 0.162em;
   --about-line-gap-4: 0.258em;
   --about-clock-slot: 0.977em;
-  --about-clock-x: 0.504em;
-  --about-clock-y: 0.408em;
+  --about-clock-x: 0.445em;
+  --about-clock-y: 0.469em;
   --about-clock-size: 0.885em;
   --about-globe-slot: 0.935em;
   --about-globe-x: 0.492em;
@@ -514,8 +514,8 @@
     --about-top: var(--scale-48);
     --about-title-gap: var(--scale-32);
     --about-bottom: var(--scale-104);
-    --about-clock-x: 0.438em;
-    --about-clock-y: 0.482em;
+    --about-clock-x: 0.472em;
+    --about-clock-y: 0.440em;
     --about-clock-size: 0.794em;
     --about-globe-slot: 0.882em;
     --about-globe-x: 0.428em;

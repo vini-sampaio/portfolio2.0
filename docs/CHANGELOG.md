@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### About hero: "+10 years"
+- The statement reads "+10 years designing" (Figma). The clock slot keeps its width; the clock moved to sit where Figma has it relative to the text (`about.clock-x` 0.445em desktop, 0.472em mobile; `clock-y` 0.469em, 0.440em), measured against the Figma render to within 1.5px.
+
 ### Menu: new Figma styles (190:7729)
 - Fixed the glitch when switching between default and compact: the outgoing name (or eye) was lifted out of the layout and jumped outside the pill. Both are now always rendered and crossfade in place, clipped to the link.
 - Stroke 2px to 1px (`scale/1`, paddings follow).

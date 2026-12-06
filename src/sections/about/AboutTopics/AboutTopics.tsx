@@ -5,8 +5,11 @@ import { useMotionValueEvent, useScroll } from 'motion/react';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { breakpoints } from '@/tokens/tokens';
 import { about } from '@/content/about';
-import { SkillsGraph } from './SkillsGraph';
+import dynamic from 'next/dynamic';
 import styles from './AboutTopics.module.css';
+
+// the graph (and d3-force) is its own chunk, fetched only once the graph area is reached
+const SkillsGraph = dynamic(() => import('./SkillsGraph').then((m) => m.SkillsGraph), { ssr: false });
 
 const copy = about.topics;
 const total = copy.items.length;
@@ -22,7 +25,8 @@ const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(deskt
  * current topic is the block crossing the middle of the screen. The section slides up over the
  * hero (StickyStage on the page).
  * Mobile: a pinned card, one screen of scroll per topic, topics slide in one by one.
- * Every topic is in the page for screen readers.
+ * Every topic is in the page for screen readers. The graph loads (code and layout) only once its
+ * area scrolls into view, so it settles in front of the viewer.
  */
 export function AboutTopics() {
   const section = useRef<HTMLElement>(null);
@@ -35,6 +39,20 @@ export function AboutTopics() {
       if (n !== cur) setPrev(cur);
       return n;
     });
+  const graphArea = useRef<HTMLDivElement>(null);
+  const [graphReached, setGraphReached] = useState(false);
+  useEffect(() => {
+    const el = graphArea.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) {
+        setGraphReached(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
@@ -92,8 +110,8 @@ export function AboutTopics() {
             ))}
           </ol>
           <div className={styles.graph}>
-            <div className={styles.graphStick}>
-              <SkillsGraph nodes={copy.graph.nodes} links={copy.graph.links} activeHub={copy.items[index].hub} />
+            <div ref={graphArea} className={styles.graphStick} data-graph-area>
+              {graphReached && <SkillsGraph nodes={copy.graph.nodes} links={copy.graph.links} activeHub={copy.items[index].hub} />}
             </div>
           </div>
         </div>

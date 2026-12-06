@@ -158,6 +158,14 @@ test.describe('About topics and graph', () => {
     expect((await topics.boundingBox())!.y).toBeLessThan(540);
   });
 
+  test('the graph loads only once its area is reached', async ({ page }) => {
+    await page.goto('/about');
+    await page.waitForTimeout(800);
+    await expect(page.locator(`${section} svg`)).toHaveCount(0);
+    await page.locator(`${section} [data-graph-area]`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+  });
+
   test('graph: hovering a node highlights it and its neighbours; a node can be dragged', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'pointer');
     await page.emulateMedia({ reducedMotion: 'reduce' });

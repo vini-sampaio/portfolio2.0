@@ -48,7 +48,7 @@ Cursor-following effects (eyes, proximity headline): `useFrameLoop` + `damp(curr
 | About graph | d3-force layout settles (`motion.graph`), stops when settled; hover dims the rest (`--duration-fast`); drag reheats it. Reduced motion: laid out at once. |
 | About clock | Hands at the viewer's local time, turning at real speed (one turn per `--clock-minute-turn` / `--clock-hour-turn`). Reduced motion: still. |
 | About references | The images pop in one by one when the statement scrolls into view (`popIn`: scale from 0 with `transitions.playful`, `stagger('slow')`). The eight scattered images then drift up and down by `--float-distance` over `--float-duration` (`--ease-in-out`, alternate), each at its own phase; the inline ones stay still (annotation). Reduced motion: fade only, no drift. |
-| About brands gallery | Logos crossfade every `motion.carousel.interval`, paused on hover and focus; dots jump to a logo. Reduced motion: no auto-advance. |
+| About brands gallery | Every `motion.carousel.interval` the current logo slides out to the left and the next slides in from the right, inside the card window (`--duration-slow`, `--ease-out`); paused on hover and focus; dots jump to a logo. Reduced motion: no auto-advance, logos swap at once. |
 | Work detail images | Every image but the first rises and fades in when scrolled into view: `reveal`, `inView`, once. Reduced motion: fade only. |
 | Home My work cards | Appear one by one when the grid is reached: `reveal` (rise `--reveal-distance` and fade, `gentle` spring), `stagger('loose')`, once. Reduced motion: fade only. |
 | Home skills card tilt | Under the mouse a card leans toward it (`motion.tilt.max` degrees, `perspective`), same size; `snappy` spring. Reduced motion: none. |

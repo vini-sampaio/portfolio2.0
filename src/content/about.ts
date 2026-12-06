@@ -82,7 +82,7 @@ export const about = {
       /** Accessible name of each dot; {n} and {total} are filled in. */
       dotLabel: 'Show brand {n} of {total}',
       /** Placeholder: one logo from Figma, repeated for the eight dots until the real logos arrive. */
-      items: Array.from({ length: 8 }, () => ({ name: fpo('Cadillac'), logo: assets.about.heroBrand01 })),
+      items: [{ name: 'Cadillac', logo: assets.about.heroBrands.cadillac }, { name: 'Audi', logo: assets.about.heroBrands.audi }, { name: 'Chevrolet', logo: assets.about.heroBrands.chevrolet }, { name: 'Honda', logo: assets.about.heroBrands.honda }, { name: 'Acura', logo: assets.about.heroBrands.acura }, { name: 'AstraZeneca', logo: assets.about.heroBrands.astrazeneca }, { name: 'Whirlpool', logo: assets.about.heroBrands.whirlpool }],
     },
   },
 } as const;

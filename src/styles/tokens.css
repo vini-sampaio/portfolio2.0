@@ -375,8 +375,7 @@
   --about-card-width: 0.94em;
   --about-card-height: 0.85em;
   --about-card-radius: var(--radius-md);
-  --about-brand-logo-width: 80%;
-  --about-brand-logo-top: 48%;
+  --about-brand-logo-top: 42.8%;
   --about-brand-dots-bottom: 14.5%;
   --about-cats-slot: 2.158em;
   --about-cat-1-x: 0.66em;
@@ -515,6 +514,7 @@
     --about-globe-y: 0.482em;
     --about-globe-size: 0.908em;
     --about-card-radius: var(--radius-xs);
+    --about-brand-logo-top: 50%;
     --about-cats-slot: 1.648em;
     --about-cat-1-x: 0.485em;
     --about-cat-1-y: 0.496em;

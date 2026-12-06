@@ -76,7 +76,7 @@ Layers Figma places by hand (no auto layout) are measured in the Figma frames at
 
 | Group | Tokens |
 |---|---|
-| `about` | top, title-gap, bottom; line-gap-1 to 4; per graphic (clock, globe, card, cat-1, cat-2) slot, x, y, size (em of the statement); card width, height, radius; brand-logo-width, -top, brand-dots-bottom |
+| `about` | top, title-gap, bottom; line-gap-1 to 4; per graphic (clock, globe, card, cat-1, cat-2) slot, x, y, size (em of the statement); card width, height, radius; brand-logo-top, brand-dots-bottom |
 | `about-refs` | top, intro-gap, bottom; image-size; slot-1 to 4 width, inset, top (em of the statement); float-1 to 8 x, y (image centre from the statement's top centre, em); line-height-mobile |
 | `about-topics` | card-inset, card-height, text-inset, text-width, graph-left, graph-top (mobile), hub-scale, active-scale |
 | `skills` | `table-height`, `statement-width`, `bottom`; per card `card-N-x`, `-y`, `-rotate`; `stack-x`, `stack-y`; per word `word-N-x`, `-y`; mobile row `mobile-rotate-odd`, `-even`, `mobile-even-drop`, `mobile-inset`, `mobile-gap` |

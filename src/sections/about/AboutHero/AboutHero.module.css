@@ -182,23 +182,32 @@
 .logos {
   position: absolute;
   top: var(--about-brand-logo-top);
-  left: 50%;
-  width: var(--about-brand-logo-width);
-  aspect-ratio: 196 / 79;
-  transform: translate(-50%, -50%);
+  left: 0;
+  width: 100%;
+  aspect-ratio: 245 / 125;
+  overflow: hidden;
+  transform: translateY(-50%);
 }
 
+/* waiting logos sit hidden to the right; the current one is centred; the one that just left sits to the left */
 .logo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0;
+  object-fit: contain;
+  visibility: hidden;
+  transform: translateX(100%);
 }
 
 .logo[data-active] {
-  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.logo[data-leaving] {
+  visibility: visible;
+  transform: translateX(-100%);
 }
 
 .brandDots {
@@ -233,8 +242,10 @@
 }
 
 @media (--motion-ok) {
-  .logo {
-    transition: opacity var(--duration-base) var(--ease-standard);
+  /* only the entering and leaving logos animate; the others snap back to the right unseen */
+  .logo[data-active],
+  .logo[data-leaving] {
+    transition: transform var(--duration-slow) var(--ease-out);
   }
 
   .brandDot {
@@ -254,7 +265,4 @@
     display: none;
   }
 
-  .logos {
-    top: 50%;
-  }
 }

@@ -91,7 +91,7 @@
       "globe-size": { "desktop": "0.885em", "mobile": "0.908em" },
       "card-slot": "1.08em", "card-x": "0.47em", "card-y": "0.366em", "card-width": "0.94em", "card-height": "0.85em",
       "card-radius": { "desktop": "{radius/md}", "mobile": "{radius/xs}" },
-      "brand-logo-width": "80%", "brand-logo-top": "48%", "brand-dots-bottom": "14.5%",
+      "brand-logo-top": { "desktop": "42.8%", "mobile": "50%" }, "brand-dots-bottom": "14.5%",
       "cats-slot": { "desktop": "2.158em", "mobile": "1.648em" },
       "cat-1-x": { "desktop": "0.66em", "mobile": "0.485em" },
       "cat-1-y": { "desktop": "0.273em", "mobile": "0.496em" },

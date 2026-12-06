@@ -2,6 +2,11 @@
 
 ## 2026-12-06
 
+### About hero: real brand logos
+- Brands gallery uses the seven logos from Figma (`_logo_carousel_*`): Cadillac, Audi, Chevrolet, Honda, Acura, AstraZeneca, Whirlpool. FPO logo removed.
+- Transition: logos slide sideways inside the card (out to the left, in from the right) instead of crossfading.
+- Token `about.brand-logo-top` retuned for the 245x125 logo window; `brand-logo-width` removed.
+
 ### Phase 5: About personal references
 - `AboutReferences`: desktop intro and Display XL statement with three images in the gaps between the words and eight scattered around it; mobile Display M statement in blue on white with four images. Every image pops in one by one; only the scattered ones float.
 - Tokens: `composition.about-refs` (slots, image size, float positions in em of the statement, mobile line height), `motion.float` (`--float-distance`, `--float-duration`), `ease.in-out`, `stagger.slow`.

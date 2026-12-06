@@ -10,18 +10,21 @@ const copy = about.hero.brands;
 
 /**
  * Figma: the brands card in the About hero (307:5575), annotation: a gallery of real logos that
- * advances on its own and with the dots below. Logos crossfade. Auto-advance pauses while the card
- * is hovered or focused and is off under reduced motion. The dots are buttons (larger hit area than
+ * advances on its own and with the dots below. Auto-advance pauses while the card
+ * is hovered or focused and is off under reduced motion.
+ * Transition (review): the current logo slides out to the left inside the card window while the
+ * next one slides in from the right; under reduced motion they swap at once. The dots are buttons (larger hit area than
  * the drawn dot); on mobile the card has no room for them (Figma) and only the logo shows.
  */
 export function BrandsCard({ className }: { className?: string }) {
-  const [index, setIndex] = useState(0);
+  const [{ index, prev }, setState] = useState({ index: 0, prev: -1 });
+  const go = (next: number) => setState((st) => (next === st.index ? st : { index: next, prev: st.index }));
   const [paused, setPaused] = useState(false);
   const count = copy.items.length;
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), motion.carousel.interval * 1000);
+    const timer = setInterval(() => setState((st) => ({ index: (st.index + 1) % count, prev: st.index })), motion.carousel.interval * 1000);
     return () => clearInterval(timer);
   }, [paused, count]);
 
@@ -38,7 +41,7 @@ export function BrandsCard({ className }: { className?: string }) {
     >
       <div className={styles.logos}>
         {copy.items.map((brand, i) => (
-          <Image key={i} src={brand.logo} alt={i === index ? brand.name : ''} aria-hidden={i !== index || undefined} className={styles.logo} data-active={i === index || undefined} sizes="245px" />
+          <Image key={i} src={brand.logo} alt={i === index ? brand.name : ''} aria-hidden={i !== index || undefined} className={styles.logo} data-active={i === index || undefined} data-leaving={i === prev || undefined} sizes="245px" />
         ))}
       </div>
       <div className={styles.brandDots}>
@@ -50,7 +53,7 @@ export function BrandsCard({ className }: { className?: string }) {
             data-active={i === index || undefined}
             aria-label={copy.dotLabel.replace('{n}', String(i + 1)).replace('{total}', String(count))}
             aria-current={i === index || undefined}
-            onClick={() => setIndex(i)}
+            onClick={() => go(i)}
           />
         ))}
       </div>

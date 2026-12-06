@@ -1,0 +1,169 @@
+/*
+ * About personal references (Figma 152:7571 desktop, 165:999 mobile). Every value is a token;
+ * hand-placed images are composition tokens (--about-refs-*) in em of the statement, so they
+ * scale with the fluid display type. Only one statement shows per breakpoint (display: none also
+ * hides the other from screen readers).
+ */
+
+.section {
+  position: relative;
+  padding: var(--about-refs-top) var(--layout-margin-min) var(--about-refs-bottom);
+  overflow-x: clip;
+}
+
+.desktop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--about-refs-intro-gap);
+}
+
+.intro {
+  composes: type-body-l from global;
+  color: var(--body-body-inverted);
+  text-align: center;
+}
+
+.statement,
+.mobile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  white-space: pre;
+}
+
+.statement {
+  composes: type-display-xl from global;
+  color: var(--titles-titles-inverted);
+}
+
+.mobile {
+  composes: type-display-m from global;
+  display: none;
+  color: var(--titles-titles-secondary);
+}
+
+.line {
+  display: block;
+}
+
+/* ---------- slots: the gap an image takes in its line; the image hangs from the line top ---------- */
+
+.slot {
+  position: relative;
+  display: inline-block;
+  height: 0;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.slot[data-slot='1'] {
+  --_inset: var(--about-refs-slot-1-inset);
+  --_top: var(--about-refs-slot-1-top);
+
+  width: var(--about-refs-slot-1-width);
+}
+
+.slot[data-slot='2'] {
+  --_inset: var(--about-refs-slot-2-inset);
+  --_top: var(--about-refs-slot-2-top);
+
+  width: var(--about-refs-slot-2-width);
+}
+
+.slot[data-slot='3'] {
+  --_inset: var(--about-refs-slot-3-inset);
+  --_top: var(--about-refs-slot-3-top);
+
+  width: var(--about-refs-slot-3-width);
+}
+
+.slot[data-slot='4'] {
+  --_inset: var(--about-refs-slot-4-inset);
+  --_top: var(--about-refs-slot-4-top);
+
+  width: var(--about-refs-slot-4-width);
+}
+
+.inline,
+.drift {
+  display: block;
+  width: var(--about-refs-image-size);
+  height: var(--about-refs-image-size);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.inline {
+  position: absolute;
+  top: var(--_top);
+  left: var(--_inset);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- floating images (desktop): placed by their centre from the statement's top centre ---------- */
+
+.floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  top: var(--_y);
+  left: calc(50% + var(--_x));
+  translate: -50% -50%;
+}
+
+.float[data-float='1'] { --_x: var(--about-refs-float-1-x); --_y: var(--about-refs-float-1-y); --_phase: 0; }
+.float[data-float='2'] { --_x: var(--about-refs-float-2-x); --_y: var(--about-refs-float-2-y); --_phase: 0.62; }
+.float[data-float='3'] { --_x: var(--about-refs-float-3-x); --_y: var(--about-refs-float-3-y); --_phase: 0.25; }
+.float[data-float='4'] { --_x: var(--about-refs-float-4-x); --_y: var(--about-refs-float-4-y); --_phase: 0.87; }
+.float[data-float='5'] { --_x: var(--about-refs-float-5-x); --_y: var(--about-refs-float-5-y); --_phase: 0.44; }
+.float[data-float='6'] { --_x: var(--about-refs-float-6-x); --_y: var(--about-refs-float-6-y); --_phase: 0.12; }
+.float[data-float='7'] { --_x: var(--about-refs-float-7-x); --_y: var(--about-refs-float-7-y); --_phase: 0.75; }
+.float[data-float='8'] { --_x: var(--about-refs-float-8-x); --_y: var(--about-refs-float-8-y); --_phase: 0.33; }
+
+/* a slow drift up and down; each image starts at its own point of the loop. The pop-in scale is
+   on .drift (Motion), the drift on .float, so the two transforms never fight. */
+@media (--motion-ok) {
+  .float {
+    animation: drift var(--float-duration) var(--ease-in-out) calc(var(--float-duration) * var(--_phase) * -2) infinite alternate;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(calc(var(--float-distance) * -1));
+  }
+
+  to {
+    transform: translateY(var(--float-distance));
+  }
+}
+
+/* ---------- mobile ---------- */
+
+@media (--mobile) {
+  .section {
+    background: var(--background-background-primary);
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    line-height: var(--about-refs-line-height-mobile);
+  }
+}

@@ -113,6 +113,34 @@
       "hub-scale": "1.5",
       "active-scale": "3"
     },
+    "about-refs": {
+      "$comment": "About personal references (Figma Desktop-about 152:7571, Mobile-about 165:999). Images sit in slots in the statement lines (em of the statement, measured in Figma): slot-N width, inset from the slot start, top from the line top; mobile slots 2 and 4 hang outside the text (width 0). Floating images (desktop only): float-N-x/y is the centre of each image in em of the statement, from the statement's top centre, so they scale with the fluid type. line-height-mobile: Figma overrides Display M to 1.2 (57.6px) on mobile; nearest scale variable.",
+      "top": { "desktop": "{scale/360}", "mobile": "{scale/64}" },
+      "intro-gap": "{scale/12}",
+      "bottom": { "desktop": "{scale/368}", "mobile": "{scale/64}" },
+      "image-size": { "desktop": "0.992em", "mobile": "1.167em" },
+      "slot-1-width": { "desktop": "1.403em", "mobile": "1.538em" },
+      "slot-1-inset": { "desktop": "0.198em", "mobile": "0.225em" },
+      "slot-1-top": { "desktop": "0.117em", "mobile": "0.063em" },
+      "slot-2-width": { "desktop": "1.203em", "mobile": "0em" },
+      "slot-2-inset": { "desktop": "0.133em", "mobile": "0.208em" },
+      "slot-2-top": { "desktop": "0.058em", "mobile": "0.258em" },
+      "slot-3-width": { "desktop": "1.403em", "mobile": "0.96em" },
+      "slot-3-inset": { "desktop": "0.235em", "mobile": "-0.456em" },
+      "slot-3-top": { "desktop": "0.05em", "mobile": "0.038em" },
+      "slot-4-width": "0em",
+      "slot-4-inset": "0.21em",
+      "slot-4-top": "0.075em",
+      "line-height-mobile": "{scale/56}",
+      "float-1-x": "3.729em", "float-1-y": "4.504em",
+      "float-2-x": "-4.588em", "float-2-y": "3.879em",
+      "float-3-x": "-4.013em", "float-3-y": "1.688em",
+      "float-4-x": "4.721em", "float-4-y": "0.129em",
+      "float-5-x": "5.846em", "float-5-y": "2.271em",
+      "float-6-x": "-6.537em", "float-6-y": "2.004em",
+      "float-7-x": "7.829em", "float-7-y": "1.062em",
+      "float-8-x": "-7.612em", "float-8-y": "-0.446em"
+    },
     "skills": {
       "$comment": "Home skills section (Figma Desktop-home > Hero Image 74:1226, Mobile-home > Skills 133:265 and About 133:266). Desktop: cards and title words placed by hand on a table; x is from the section centre, y from the section top, card values are the card centre and rotation. stack-x and stack-y: where the cards start before the throw (the centre of the four). Cards moved toward the centre (review), each as far as it goes without touching another card or a word. Fixed size: the table fits from 1024 up. Mobile: a swipe row; odd and even cards tilt differently and even cards sit lower.",
       "table-height": "1059px",
@@ -151,7 +179,8 @@
       "out": [0.16, 1, 0.3, 1],
       "in": [0.7, 0, 0.84, 0],
       "overshoot": [0.34, 1.56, 0.64, 1],
-      "linear": [0, 0, 1, 1]
+      "linear": [0, 0, 1, 1],
+      "in-out": [0.37, 0, 0.63, 1]
     },
     "spring": {
       "$comment": "Motion springs. snappy for UI state, playful for hover and pops (visible overshoot), gentle for large moves, land for things thrown into place.",
@@ -194,6 +223,11 @@
       "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
       "interval": 3000
     },
+    "float": {
+      "$comment": "Floating images (About references): a slow drift of distance px each way over duration ms, alternating; each image starts at a different point of the loop.",
+      "distance": "{scale/12}",
+      "duration": 7000
+    },
     "graph": {
       "$comment": "About Obsidian-style graph (d3-force): link-distance and collide in px, charge is the many-body strength (negative pushes apart), gravity pulls every node gently to the centre (keeps unlinked nodes near), alpha-decay sets how fast it settles.",
       "link-distance": 84,
@@ -211,7 +245,8 @@
       "$comment": "Seconds between children.",
       "tight": 0.04,
       "base": 0.08,
-      "loose": 0.14
+      "loose": 0.14,
+      "slow": 0.24
     },
     "reveal": {
       "$comment": "Default scroll reveal: distance in px, and how much of the element must be visible.",

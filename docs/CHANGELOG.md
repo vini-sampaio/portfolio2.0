@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-06
+
+### Phase 5: About personal references
+- `AboutReferences`: desktop intro and Display XL statement with three images in the gaps between the words and eight scattered around it; mobile Display M statement in blue on white with four images. Every image pops in one by one; only the scattered ones float.
+- Tokens: `composition.about-refs` (slots, image size, float positions in em of the statement, mobile line height), `motion.float` (`--float-distance`, `--float-duration`), `ease.in-out`, `stagger.slow`.
+- Motion preset `popIn`.
+- FPO references images (inline, float, mobile) in `assets/about/`, registered in `assets/index.ts`.
+- `figma:compare --wait <ms>` for sections whose reveal takes longer than the default.
+- Tests: desktop images and floating, mobile statement and background, reduced motion stops the floating.
+
 ## 2026-12-05
 
 ### Phase 5: About skills and experience

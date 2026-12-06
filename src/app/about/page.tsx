@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MenuSpacer } from '@/components/Menu';
 import { about } from '@/content/about';
 import { AboutHero } from '@/sections/about/AboutHero';
+import { AboutReferences } from '@/sections/about/AboutReferences';
 import { AboutTopics } from '@/sections/about/AboutTopics';
 import styles from './page.module.css';
 
@@ -14,6 +15,7 @@ export default function AboutPage() {
       <MenuSpacer />
       <AboutHero />
       <AboutTopics />
+      <AboutReferences />
     </main>
   );
 }

@@ -32,6 +32,9 @@ const graphLinks: GraphLink[] = [
   ['Cillum', 'Fugiat'],
 ];
 
+/** A references line: words, and slots that hold an inline image (1 to 4, see --about-refs-slot-*). */
+export type RefsLinePart = string | { slot: 1 | 2 | 3 | 4 };
+
 /** About page copy (Figma Desktop-about 148:6090, Mobile-about 165:995). */
 export const about = {
   meta: { title: 'About me', description: fpo('Ten years designing for global brands, with two cats supervising.') },
@@ -48,6 +51,19 @@ export const about = {
     })),
     /** Obsidian-style graph, placeholder words (Figma annotation). */
     graph: { nodes: graphNodes, links: graphLinks },
+  },
+  references: {
+    intro: fpo('On top of my professional path, I still think'),
+    /** Desktop and mobile word the statement differently in Figma; each is read once by screen readers. */
+    desktop: {
+      statement: fpo('my references are products of my experiences'),
+      /** Figma's spaces are kept (they place the lines); slots hold the inline images. */
+      lines: [['   my', { slot: 1 }, 'references'], ['are products', { slot: 2 }], ['of', { slot: 3 }, 'my '], ['experiences']] satisfies RefsLinePart[][],
+    },
+    mobile: {
+      statement: fpo('I’m product of my experiences, which are my references'),
+      lines: [['I’m', { slot: 1 }, 'product'], ['of my', { slot: 2 }], [{ slot: 3 }, 'experiences,'], ['which are my'], ['references', { slot: 4 }]] satisfies RefsLinePart[][],
+    },
   },
   hero: {
     title: 'About me',

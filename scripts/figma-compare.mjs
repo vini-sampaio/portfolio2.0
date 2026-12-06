@@ -8,6 +8,7 @@
 // Options: --figma <png> (required)  --url <path> (default /)  --selector <css> (default: full page)
 //          --width <px> (default: width of the Figma image)  --base <url> (default http://localhost:3100)
 //          --keep-menu yes (keep the live menu, hidden by default; use when the Figma frame includes it)
+//          --wait <ms> (default 1200: time for reveals to finish after scrolling to the element)
 // Output in comparisons/ (gitignored): <name>-build.png, <name>.html (interactive overlay slider) and <name>.png (side by side).
 
 import { chromium } from '@playwright/test';
@@ -61,7 +62,7 @@ if (args.selector) {
       await new Promise((r) => setTimeout(r, 150));
     }
   });
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(Number(args.wait ?? 1200));
 }
 if (args.selector) await page.locator(args.selector).first().screenshot({ path: buildPath });
 else await page.screenshot({ path: buildPath, fullPage: true });

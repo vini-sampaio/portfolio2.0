@@ -96,3 +96,42 @@ test.describe('About topics and graph', () => {
     await expect.poll(() => hub.getAttribute('transform')).not.toBe(before);
   });
 });
+
+test.describe('About references', () => {
+  const section = '[data-section="about-references"]';
+
+  test('desktop: intro, statement heading, 3 inline images and 8 floating ones pop in; only the scattered ones float', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop layout');
+    await page.goto('/about');
+    await page.locator(section).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('heading', { level: 2, name: 'my references are products of my experiences' })).toBeVisible();
+    await expect(page.locator(`${section} p`)).toHaveText('On top of my professional path, I still think');
+    const inline = page.locator(`${section} h2:visible [data-slot] img`);
+    const floats = page.locator(`${section} [data-float]`);
+    await expect(inline).toHaveCount(3);
+    await expect(floats).toHaveCount(8);
+    // pop in one by one: the last one ends fully visible
+    await expect.poll(() => floats.last().locator('> span').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await floats.first().evaluate((el) => getComputedStyle(el).animationName)).toContain('drift');
+    expect(await inline.first().locator('xpath=../..').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    // the scattered images never cause horizontal scroll
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1920);
+  });
+
+  test('mobile: blue statement on white with 4 images; the desktop version is hidden', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'mobile layout');
+    await page.goto('/about');
+    await page.locator(section).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('heading', { level: 2, name: 'I’m product of my experiences, which are my references' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'my references are products of my experiences' })).toHaveCount(0);
+    await expect(page.locator(`${section} h2:visible [data-slot] img`)).toHaveCount(4);
+    expect(await page.locator(section).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+  });
+
+  test('reduced motion: the images do not float', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'floats are desktop only');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    expect(await page.locator(`${section} [data-float]`).first().evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  });
+});

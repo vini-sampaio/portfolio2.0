@@ -17,6 +17,12 @@ export const reveal: Variants = {
   visible: { opacity: 1, y: 0, transition: transitions.gentle },
 };
 
+/** Pop in: grow from nothing with a playful overshoot. Under reduced motion only the fade stays. */
+export const popIn: Variants = {
+  hidden: { opacity: 0, scale: 0 },
+  visible: { opacity: 1, scale: 1, transition: transitions.playful },
+};
+
 /** Parent for staggered children. */
 export const stagger = (gap: keyof typeof m.stagger = 'base'): Variants => ({
   hidden: {},

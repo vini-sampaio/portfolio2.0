@@ -31,7 +31,7 @@ Figma: Desktop-about `148:6090`, Mobile-about `165:995`. Sections live in `src/s
 |---|---|---|---|
 | Hero: "About me" and the statement with clock (real time), globe, brands gallery, cats | 148:6091 / 165:997 | review | review |
 | Skills and experience: topics on scroll with vertical dots, Obsidian-style graph | 152:7298 / 165:998 | review | review |
-| Personal references: statement with floating images | 152:7571 / 165:999 | todo | todo |
+| Personal references: statement with images in the gaps, eight floating around it (desktop); worded differently on mobile | 152:7571 / 165:999 | review | review |
 | Footer (component in the layout) | 208:2351 / 202:9745 | done | done |
 
 ## 4. Lab `/lab`

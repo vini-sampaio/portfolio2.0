@@ -2,6 +2,18 @@
 
 Short log of choices where Figma, the annotations and the rules disagreed, or where a default had to be picked. Newest first.
 
+## 2026-12-06 (Phase 5: About personal references)
+
+| Topic | Decision |
+|---|---|
+| Two statements | Desktop says "On top of my professional path, I still think / my references are products of my experiences"; mobile says "I’m product of my experiences, which are my references" with no intro. Both are built, one shown per breakpoint (display: none keeps screen readers to the visible one). Each statement is an h2 read once as a sentence. |
+| Images | A mood collage: decorative (empty alt). FPO until the final images land in `assets/about/`, same file names without `-fpo`. |
+| Pop-in order | Annotation: "pop up one by one". Reading order: the inline images first, then the scattered ones in Figma layer order, `stagger.slow` (0.24s) apart. |
+| Floating | Annotation: floating slowly, except the images after "my", "products" and "of". Values not in Figma: a 12px drift (`scale/12`) over 7s, alternate, each image at its own phase. Mobile images are all inline, so none float there. |
+| Float positions | Figma places them in page pixels; in code they are em of the statement from its top centre, so they follow the fluid type between 1024 and 1920. The two at the edges stay cut off by the viewport, as in Figma, with no horizontal scroll. |
+| Mobile line height | Figma overrides Display M to 1.2 (57.6px) on mobile, unlinked. Code uses `scale/56`, the nearest variable (the section is 4px shorter). Not yet bound in Figma. |
+| Spacing | Desktop top 362 and bottom 365 became `scale/360` and `scale/368`; mobile top 61 became `scale/64`. |
+
 ## 2026-12-05 (Phase 5: About skills and experience)
 
 | Topic | Decision |

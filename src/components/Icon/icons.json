@@ -1,7 +1,9 @@
 {
   "$comment": "Material Symbols used on the site. Add one with npm run icon:add -- <name> (names from fonts.google.com/icons, snake_case). Style, weight, grade, optical size and fill come from the icon group in tokens/code-tokens.json.",
   "icons": [
+    "arrow_outward",
     "check",
-    "chevron_right"
+    "chevron_right",
+    "content_copy"
   ]
 }

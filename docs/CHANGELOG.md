@@ -2,6 +2,12 @@
 
 ## 2026-12-06
 
+### Footer
+- The email is plain text, not a mailto link; Copy email copies it.
+- Copy email uses the `content_copy` icon (check while confirming).
+- LinkedIn (linkedin.com/in/vinicius-sampaio) and Instagram (instagram.com/viniplayground) are the real links, open in a new tab and show the `arrow_outward` icon; their accessible name adds "opens in a new tab". Resume keeps the chevron.
+- Icons added: `content_copy`, `arrow_outward`.
+
 ### About topics: the graph stirs on each topic change
 - Every topic change gives the graph nodes a small random push and reheats the layout (`motion.graph.topic-nudge` 6, `topic-alpha` 0.2), so it drifts and resettles like the load, but subtler. Reduced motion: still.
 

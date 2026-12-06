@@ -6,7 +6,7 @@ import { Button } from '../Button';
 
 type Labels = { copy: string; copied: string; copyFailed: string };
 
-/** Copies the email, confirms with "Copied" and a check for motion.duration.hold, and announces it. */
+/** Copies the email, shows the copy icon, confirms with "Copied" and a check for motion.duration.hold, and announces it. */
 export function CopyEmailButton({ email, labels }: { email: string; labels: Labels }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -31,7 +31,7 @@ export function CopyEmailButton({ email, labels }: { email: string; labels: Labe
         variant="secondary"
         surface="black"
         icon="trailing"
-        iconName={copied ? 'check' : 'chevron_right'}
+        iconName={copied ? 'check' : 'content_copy'}
         label={copied ? labels.copied : labels.copy}
         onClick={copy}
         data-copied={copied || undefined}

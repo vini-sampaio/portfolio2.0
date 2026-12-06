@@ -20,10 +20,12 @@ export const site = {
     copied: 'Copied',
     copyFailed: 'Could not copy the email',
     linksLabel: 'Elsewhere',
+    /** Added to the accessible name of links that open in a new tab. */
+    newTab: 'opens in a new tab',
     links: [
-      { id: 'linkedin', label: 'Linkedin', href: fpo('https://www.linkedin.com/') },
-      { id: 'instagram', label: 'Instagram', href: fpo('https://www.instagram.com/') },
-      { id: 'resume', label: 'Resume', href: fpo('/media/shared/shared-resume-fpo.pdf') },
+      { id: 'linkedin', label: 'Linkedin', href: 'https://www.linkedin.com/in/vinicius-sampaio/', newTab: true },
+      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/viniplayground', newTab: true },
+      { id: 'resume', label: 'Resume', href: fpo('/media/shared/shared-resume-fpo.pdf'), newTab: false },
     ],
   },
 } as const;

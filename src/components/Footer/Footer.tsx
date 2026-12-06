@@ -18,18 +18,24 @@ export function Footer() {
           {c.title}
         </h2>
         <div className={styles.emailRow}>
-          <a className={styles.email} href={`mailto:${c.email}`}>
+          {/* plain text, not a link (review); the button copies it */}
+          <p className={styles.email}>
             {local}
             <wbr />
             {domain}
-          </a>
+          </p>
           <CopyEmailButton email={c.email} labels={c} />
         </div>
       </div>
       <ul className={styles.links} aria-label={c.linksLabel}>
         {c.links.map((link) => (
           <li key={link.id}>
-            <Button variant="tertiary" surface="black" icon="trailing" label={link.label} href={link.href} />
+            {link.newTab ? (
+              // LinkedIn and Instagram open in a new tab, with the outward arrow
+              <Button variant="tertiary" surface="black" icon="trailing" iconName="arrow_outward" label={link.label} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}, ${c.newTab}`} />
+            ) : (
+              <Button variant="tertiary" surface="black" icon="trailing" label={link.label} href={link.href} />
+            )}
           </li>
         ))}
       </ul>

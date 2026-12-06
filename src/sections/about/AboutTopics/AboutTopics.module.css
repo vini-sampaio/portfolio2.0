@@ -154,8 +154,8 @@
 }
 
 .link {
-  stroke: var(--body-body-secondary);
-  stroke-opacity: var(--opacity-graph-link);
+  stroke: var(--about-topics-link-color);
+  stroke-width: var(--scale-1);
 }
 
 .node {
@@ -166,35 +166,34 @@
   cursor: grabbing;
 }
 
-.dot,
+/* Figma 417:5877: grey 16px dot, Body S word; the current topic's word is a blue 24px dot with a Body L word */
 .node circle {
-  fill: var(--titles-titles-secondary);
+  fill: var(--about-topics-dot-color);
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.node[data-hub] circle {
-  transform: scale(var(--about-topics-hub-scale));
-}
-
 .node[data-active] circle {
+  fill: var(--titles-titles-secondary);
   transform: scale(var(--about-topics-active-scale));
 }
 
 .label {
-  composes: type-caption from global;
-
-  /* Figma's graph labels are upright (the caption style is italic) */
-  font-style: normal;
-  fill: var(--body-body-secondary);
+  composes: type-body-s from global;
+  fill: var(--about-topics-word-color);
+  dominant-baseline: hanging;
   text-anchor: middle;
   pointer-events: none;
   user-select: none;
 }
 
-/* the current topic's word is highlighted */
 .node[data-active] .label {
-  fill: var(--titles-titles-secondary);
+  font-size: var(--body-l-font-size);
+  font-weight: var(--body-l-font-weight);
+  line-height: var(--body-l-line-height);
+  letter-spacing: var(--body-l-letter-spacing);
+  fill: var(--body-body-primary);
+  transform: translateY(var(--scale-8));
 }
 
 /* hover: the node, its links and neighbours stay; the rest dims */

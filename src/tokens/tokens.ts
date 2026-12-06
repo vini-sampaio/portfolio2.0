@@ -8,7 +8,7 @@ export const layout = {"contentMax":1312,"fluidReference":1312} as const;
 
 export const zIndex = {"below":-1,"base":0,"raised":1,"decoration":2,"menu":100,"overlay":200,"skipLink":300} as const;
 
-export const opacity = {"disabled":0.45,"dimmed":0.2,"graph-link":0.35} as const;
+export const opacity = {"disabled":0.45,"dimmed":0.2} as const;
 
 export const icon = {"style":"outlined","weight":300,"grade":-25,"opticalSize":24,"fill":0,"size":24,"sizeSmall":16} as const;
 
@@ -1998,11 +1998,6 @@ export const otherTokens = [
     "group": "opacity",
     "cssVar": "--opacity-dimmed",
     "value": "0.2"
-  },
-  {
-    "group": "opacity",
-    "cssVar": "--opacity-graph-link",
-    "value": "0.35"
   },
   {
     "group": "layout",

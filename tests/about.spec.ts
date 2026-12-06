@@ -133,8 +133,10 @@ test.describe('About topics and graph', () => {
       await expect.poll(() => activeTopic(page)).toBe(i);
       const active = page.locator(`${section} g[data-active]`);
       await expect(active).toHaveText(hubs[i]);
-      // the word is highlighted in blue
-      expect(await active.locator('text').evaluate((t) => getComputedStyle(t).fill)).toBe('rgb(0, 0, 255)');
+      // highlighted as in Figma 417:5877: blue dot, larger dark word
+      expect(await active.locator('circle').evaluate((c) => getComputedStyle(c).fill)).toBe('rgb(0, 0, 255)');
+      expect(await active.locator('text').evaluate((t) => getComputedStyle(t).fill)).toBe('rgb(34, 34, 34)');
+      expect(await active.locator('text').evaluate((t) => getComputedStyle(t).fontSize)).toBe('24px');
       graphTops.push(Math.round((await graph.boundingBox())!.y));
     }
     // the graph stays put while the blocks scroll

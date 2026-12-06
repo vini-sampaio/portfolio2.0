@@ -309,7 +309,6 @@
   --z-index-skip-link: 300;
   --opacity-disabled: 0.45;
   --opacity-dimmed: 0.2;
-  --opacity-graph-link: 0.35;
   --icon-size: var(--scale-24);
   --icon-size-small: var(--scale-16);
   --focus-ring-width: var(--scale-2);
@@ -399,8 +398,10 @@
   --about-topics-graph-width: 64.4%;
   --about-topics-graph-offset: var(--scale-48);
   --about-topics-graph-top: 45%;
-  --about-topics-hub-scale: 1.5;
-  --about-topics-active-scale: 3;
+  --about-topics-active-scale: 1.5;
+  --about-topics-word-color: var(--colors-neutral-700);
+  --about-topics-dot-color: var(--colors-neutral-900);
+  --about-topics-link-color: var(--colors-neutral-1300);
   --about-refs-top: var(--scale-360);
   --about-refs-intro-gap: var(--scale-12);
   --about-refs-bottom: var(--scale-368);

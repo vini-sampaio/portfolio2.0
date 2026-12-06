@@ -37,8 +37,7 @@
   "opacity": {
     "$comment": "disabled comes from the Button component description in Figma (45% layer opacity).",
     "disabled": 0.45,
-    "dimmed": 0.2,
-    "graph-link": 0.35
+    "dimmed": 0.2
   },
 
   "icon": {
@@ -103,7 +102,7 @@
       "cat-2-rotate": "6.99deg"
     },
     "about-topics": {
-      "$comment": "About skills and experience (Figma desktop work-content-blocks 415:5855, Mobile-about 165:998). Desktop (415:5855): a full-width white section; the topic blocks scroll in a column at the grid margin (Figma 414 wide to scale/416, 306 apart and 304 padding to scale/304) and the graph sticks on the right, from 718 of 1920 (graph-x) and 1237 wide (graph-width, past the right edge as in Figma, clipped), starting 45 above the section (graph-offset, scale/48), as tall as its 1237x995 proportion. Earlier desktop (152:7298, still used by mobile): a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph: hubs drawn larger (hub-scale), the hub of the current topic grows to active-scale.",
+      "$comment": "About skills and experience (Figma desktop work-content-blocks 415:5855, Mobile-about 165:998). Desktop (415:5855): a full-width white section; the topic blocks scroll in a column at the grid margin (Figma 414 wide to scale/416, 306 apart and 304 padding to scale/304) and the graph sticks on the right, from 718 of 1920 (graph-x) and 1237 wide (graph-width, past the right edge as in Figma, clipped), starting 45 above the section (graph-offset, scale/48), as tall as its 1237x995 proportion. Earlier desktop (152:7298, still used by mobile): a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph styles (Figma reference obsidian graphic 417:5877): words have a 16px dot (dot-color, Figma #999 unlinked = neutral/900) and a Body S label (word-color, neutral/700); the current topic's word is highlighted: 24px blue dot (active-scale 1.5) and a Body L label in Body/body-primary, 4px below; links are 1px lines (link-color, Figma #DDD unlinked = neutral/1300).",
       "card-inset": "{scale/120}",
       "card-height": "{scale/800}",
       "text-inset": "{scale/216}",
@@ -116,8 +115,10 @@
       "graph-width": "64.4%",
       "graph-offset": "{scale/48}",
       "graph-top": "45%",
-      "hub-scale": "1.5",
-      "active-scale": "3"
+      "active-scale": "1.5",
+      "word-color": "{colors/neutral/700}",
+      "dot-color": "{colors/neutral/900}",
+      "link-color": "{colors/neutral/1300}"
     },
     "about-refs": {
       "$comment": "About personal references (Figma Desktop-about 152:7571, Mobile-about 165:999). Images sit in slots in the statement lines (em of the statement, measured in Figma): slot-N width, inset from the slot start, top from the line top; mobile slots 2 and 4 hang outside the text (width 0). Floating images (desktop only): float-N-x/y is the centre of each image in em of the statement, from the statement's top centre, so they scale with the fluid type. line-height-mobile: Figma overrides Display M to 1.2 (57.6px) on mobile; nearest scale variable.",

@@ -165,8 +165,8 @@ export function SkillsGraph({ nodes, links, activeHub }: { nodes: readonly Graph
           onPointerUp={onUp}
           onPointerCancel={onUp}
         >
-          <circle className={styles.dot} r={px('scale/4')} />
-          <text className={styles.label} y={px('scale/16')}>
+          <circle r={px('scale/8')} />
+          <text className={styles.label} y={px('scale/8')}>
             {n.label}
           </text>
         </g>

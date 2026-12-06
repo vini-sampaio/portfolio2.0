@@ -67,4 +67,21 @@ test.describe('Menu', () => {
     await expect(page.locator('header nav')).toHaveAttribute('data-state', 'default');
     expect(await bad()).toBe(0);
   });
+
+  test('on About the menu is at the top however the page is reached (Next keeps the homepage hidden in the DOM)', async ({ page }, info) => {
+    const top = info.project.name === 'mobile' ? 16 : 32;
+    const barTop = () => page.locator('header [data-state]').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await page.goto('/about');
+    await expect.poll(barTop).toBe(top);
+    await page.goto('/');
+    await page.waitForTimeout(800);
+    const homeTop = await barTop();
+    expect(homeTop).toBeGreaterThan(top);
+    await page.locator('header').getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect.poll(barTop, { timeout: 4000 }).toBe(top);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect.poll(barTop, { timeout: 4000 }).toBe(homeTop);
+  });
 });

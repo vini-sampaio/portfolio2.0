@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### Menu on About
+- Fixed: arriving at About from the homepage (or with back/forward) left the menu at the homepage start (268px down). Next keeps the page you left in the DOM (hidden), so the homepage rule that sets `--menu-start` still matched; it now only matches a visible page.
+
 ### Page transition
 - `PageTransition` (root layout): on internal link clicks a black panel slides up from the bottom and covers the screen (600ms, ease.cover), the next page renders under it, then the panel slides up and off (1300ms, ease.uncover), after marimba.design (only the solid panel). Same-page anchors, new tabs, downloads, external links, modified clicks and back/forward are untouched. Reduced motion: a 200ms fade.
 - Tokens: `motion.page-transition` (cover, uncover, fade), `ease.cover`, `ease.uncover`.

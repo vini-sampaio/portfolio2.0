@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+### About topics: more space between blocks
+- Desktop gap between the topic text blocks 304 to 400 (`about-topics.blocks-gap`, `scale/400`).
+
 ### About hero: more space after "supervising"
 - Desktop bottom padding of the hero 304 to 440 (`about.bottom`, `scale/440`).
 

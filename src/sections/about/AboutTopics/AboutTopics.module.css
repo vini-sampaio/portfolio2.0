@@ -180,6 +180,10 @@
 
 .label {
   composes: type-body-s from global;
+
+  /* Figma 417:5882: 12px on a 16px line (scale/12, scale/16) */
+  font-size: var(--scale-12);
+  line-height: var(--scale-16);
   fill: var(--about-topics-word-color);
   dominant-baseline: hanging;
   text-anchor: middle;
@@ -193,7 +197,9 @@
   line-height: var(--body-l-line-height);
   letter-spacing: var(--body-l-letter-spacing);
   fill: var(--body-body-primary);
-  transform: translateY(var(--scale-8));
+
+  /* 4px under the 24px dot: 12 + 4 from the centre, the label starts at 4 */
+  transform: translateY(var(--scale-12));
 }
 
 /* hover: the node, its links and neighbours stay; the rest dims */

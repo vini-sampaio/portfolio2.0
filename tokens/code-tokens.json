@@ -102,7 +102,7 @@
       "cat-2-rotate": "6.99deg"
     },
     "about-topics": {
-      "$comment": "About skills and experience (Figma desktop work-content-blocks 415:5855, Mobile-about 165:998). Desktop (415:5855): a full-width white section; the topic blocks scroll in a column at the grid margin (Figma 414 wide to scale/416, 306 apart and 304 padding to scale/304) and the graph sticks on the right, from 718 of 1920 (graph-x) and 1237 wide (graph-width, past the right edge as in Figma, clipped), starting 45 above the section (graph-offset, scale/48), as tall as its 1237x995 proportion. Earlier desktop (152:7298, still used by mobile): a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph styles (Figma reference obsidian graphic 417:5877): words have a 16px dot (dot-color, Figma #999 unlinked = neutral/900) and a Body S label (word-color, neutral/700); the current topic's word is highlighted: 24px blue dot (active-scale 1.5) and a Body L label in Body/body-primary, 4px below; links are 1px lines (link-color, Figma #DDD unlinked = neutral/1300).",
+      "$comment": "About skills and experience (Figma desktop work-content-blocks 415:5855, Mobile-about 165:998). Desktop (415:5855): a full-width white section; the topic blocks scroll in a column at the grid margin (Figma 414 wide to scale/416, 306 apart and 304 padding to scale/304) and the graph sticks on the right, from 718 of 1920 (graph-x) and 1237 wide (graph-width, past the right edge as in Figma, clipped), starting 45 above the section (graph-offset, scale/48), as tall as its 1237x995 proportion. Earlier desktop (152:7298, still used by mobile): a white card inset from the page (Figma 123 to scale/120), 810 tall (scale/800), the topic text 218 from its left (scale/216) and 384 wide, the dots beside it, the graph from 560 (33.5% of the card) to the right edge. Mobile: full width, text below the stuck menu, the graph fills the screen from graph-top down (Figma's 355 tall graph had a 638 tall section; the pinned section is a full screen). Graph styles (Figma reference obsidian graphic 417:5877): words (Figma 417:5882) have an 8px dot (dot-color, Figma #BBB = neutral/1100) and a 12/16 Light label (word-color, neutral/700); the current topic's word is highlighted: 24px blue dot (active-scale 3) and a Body L label in Body/body-primary, 4px below; links are 1px lines (link-color, Figma #DDD unlinked = neutral/1300).",
       "card-inset": "{scale/120}",
       "card-height": "{scale/800}",
       "text-inset": "{scale/216}",
@@ -115,9 +115,9 @@
       "graph-width": "64.4%",
       "graph-offset": "{scale/48}",
       "graph-top": "45%",
-      "active-scale": "1.5",
+      "active-scale": "3",
       "word-color": "{colors/neutral/700}",
-      "dot-color": "{colors/neutral/900}",
+      "dot-color": "{colors/neutral/1100}",
       "link-color": "{colors/neutral/1300}"
     },
     "about-refs": {

@@ -5,6 +5,7 @@
 ### About topics: new desktop layout (Figma 415:5855)
 - Desktop: a full-width white section that slides up over the hero (like My work on the homepage). The three topic blocks scroll in a column on the left; the graph sticks on the right. The block crossing the middle of the screen is the current topic: its hub grows and its word turns blue. No dots on desktop. Mobile keeps the pinned card.
 - The references section has its own background above the held hero, so the hero no longer shows through behind it.
+- Non-selected graph words from Figma 417:5882: 8px #BBB dot (neutral/1100) and a 12/16 Light grey word; the highlighted word is unchanged (active-scale back to 3 for its 24px dot).
 - Graph styles from Figma 417:5877: 16px grey dots with Body S grey words, the current topic's word highlighted with a 24px blue dot and a Body L dark word, 1px light grey links. Tokens `about-topics` word-color, dot-color, link-color; active-scale 3 to 1.5; `hub-scale` and `opacity.graph-link` removed.
 - The graph (and d3-force) loads only when its area scrolls into view (`next/dynamic`, no SSR, IntersectionObserver) and starts 1s later (`motion.graph.start-delay`).
 - `HomeStage` moved to `src/components/StickyStage` (shared by the homepage and About).

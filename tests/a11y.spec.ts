@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/about', '/work/template', '/work/lix-app', '/work/gm-live', '/work/audi', '/work/chevrolet-latam', '/components', '/components/preview'];
+const pages = ['/', '/about', '/work/template', '/work/lix-app', '/work/gm-live', '/work/audi', '/work/chevrolet-latam', '/work/the-bar', '/work/chevy-ev', '/work/cheftime', '/work/oliver-press', '/components', '/components/preview'];
 
 for (const path of pages) {
   test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
@@ -15,7 +15,7 @@ for (const path of pages) {
   });
 }
 
-for (const path of ['/', '/about', '/work/template', '/work/lix-app', '/work/gm-live', '/work/audi', '/work/chevrolet-latam', '/components', '/components/preview']) {
+for (const path of ['/', '/about', '/work/template', '/work/lix-app', '/work/gm-live', '/work/audi', '/work/chevrolet-latam', '/work/the-bar', '/work/chevy-ev', '/work/cheftime', '/work/oliver-press', '/components', '/components/preview']) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     test(`no console errors or hydration mismatches on ${path} (${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });

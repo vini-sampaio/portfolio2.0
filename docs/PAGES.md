@@ -32,8 +32,12 @@ Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroS
 | Lix App | `/work/lix-app` | Live page vinisampaio.com/lix-app-new, up to its Projects section | review |
 | Audi Vehicle Detail Page | `/work/audi` | Live page vinisampaio.com/audi, up to its Projects section | review |
 | Chevrolet Latin America | `/work/chevrolet-latam` | Live page vinisampaio.com/chevrolet-latam, up to its Projects section | review |
+| Diageo The Bar | `/work/the-bar` | Live page vinisampaio.com/the-bar, up to its Projects section | review |
+| Chevrolet EV Showroom | `/work/chevy-ev` | Live page vinisampaio.com/chevy-ev, up to its Projects section | review |
+| ChefTime | `/work/cheftime` | Live page vinisampaio.com/cheftime, up to its Projects section | review |
+| Oliver Press | `/work/oliver-press` | Live page vinisampaio.com/oliver-press, up to its Projects section | review |
 
-The first four homepage cards link to GM Live Experience, Lix App, Audi and Chevrolet Latin America; the last two still lead to the template until their studies exist.
+The homepage cards are the case studies, in `caseStudies` order (`src/content/work/index.ts`). Other Projects on a study shows the next three in that order, wrapping around.
 
 ## 3. About `/about`
 

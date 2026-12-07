@@ -1,18 +1,22 @@
 import { fpo } from '../fpo';
 import { template } from './_template';
 import { audi } from './audi';
+import { cheftime } from './cheftime';
 import { chevroletLatam } from './chevrolet-latam';
+import { chevyEv } from './chevy-ev';
 import { gmLive } from './gm-live';
 import { lixApp } from './lix-app';
+import { oliverPress } from './oliver-press';
+import { theBar } from './the-bar';
 import type { CaseStudy } from './types';
 
 export type { CaseStudy, CaseStudySection } from './types';
 
 /**
- * Case studies, newest first. Each one is a content file in this folder plus an asset folder,
+ * Case studies, in homepage order. Each one is a content file in this folder plus an asset folder,
  * created by copying _template.ts (docs/CONTENT.md). They appear in project lists and at /work/<slug>.
  */
-export const caseStudies: CaseStudy[] = [gmLive, lixApp, audi, chevroletLatam];
+export const caseStudies: CaseStudy[] = [gmLive, lixApp, audi, chevroletLatam, theBar, chevyEv, cheftime, oliverPress];
 
 /** Every page under /work: the case studies plus the template (noindex, never listed). */
 export const workPages: CaseStudy[] = [...caseStudies, template];

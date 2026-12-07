@@ -34,16 +34,28 @@ function Section({ section, first }: { section: CaseStudySection; first: boolean
   return <WorkContentBlocks columns={section.columns} blocks={section.blocks} newTab={workDetail.newTab} />;
 }
 
+/** Cards in Other Projects (Figma shows three). */
+const otherProjectsCount = 3;
+
+/**
+ * Other Projects: the next three studies in homepage order, wrapping around, so every study is
+ * suggested from somewhere. The template (not listed) shows the first three.
+ */
+function otherProjects(study: (typeof workPages)[number]) {
+  const at = caseStudies.indexOf(study);
+  const others = at < 0 ? caseStudies : [...caseStudies.slice(at + 1), ...caseStudies.slice(0, at)];
+  return others.slice(0, otherProjectsCount);
+}
+
 /**
  * Work Detail (Figma Desktop-project 126:3931, Mobile-project 126:4322): hero, the study's
- * sections in order, then Other Projects (every other case study; the template shows FPO cards).
+ * sections in order, then Other Projects.
  */
 export default async function WorkPage({ params }: Props) {
   const { slug } = await params;
   const study = workPages.find((s) => s.slug === slug);
   if (!study) notFound();
-  const others = caseStudies.filter((s) => s.slug !== slug);
-  const cards = others.length > 0 ? others : study.noindex ? [study, study, study] : [];
+  const cards = otherProjects(study);
 
   return (
     <main id="main">

@@ -53,11 +53,11 @@ A case study is one content file, `src/content/work/<slug>.ts`, plus one asset f
    - `{ type: 'blocks', columns: 1 | 2 | 3 | 4, blocks: [{ eyebrow?, title, body }] }`: text columns
 5. Add the study to `caseStudies` in `src/content/work/index.ts` (newest first), run `npm run fpo` and `npm run check`.
 
-The homepage cards point at `/work/template` until the first case studies exist; then `home.work.projects` is replaced by `caseStudies`.
+The homepage cards are `caseStudies`, in order (`home.work.projects`).
 
 Case study options beyond Figma (see docs/DECISIONS.md):
 - `link: { label, href }` on the study (under the hero details), on an intro or detail block, or on a content block: the tertiary Button with the outward arrow; external links open in a new tab and say so to screen readers (`workDetail.newTab`).
 - A blank line (`\n\n`) in a summary or body splits paragraphs.
-- Homepage cards: a project in `home.work.projects` can take its card from a study (`lixApp.title`, `card.description`, `card.image`, `/work/<slug>`).
+- Homepage cards: each study's `card` (description, image) with its title and `/work/<slug>`.
 
-Studies: `src/content/work/<slug>.ts` with assets in `assets/work-detail/<slug>/` (gm-live, lix-app, audi, chevrolet-latam).
+Studies: `src/content/work/<slug>.ts` with assets in `assets/work-detail/<slug>/` (gm-live, lix-app, audi, chevrolet-latam, the-bar, chevy-ev, cheftime, oliver-press).

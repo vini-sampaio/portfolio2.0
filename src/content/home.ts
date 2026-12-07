@@ -1,10 +1,7 @@
 import type { Suit } from '@/components/CardHomeSkills';
 import type { StaticImageData } from 'next/image';
 import { fpo } from './fpo';
-import { audi } from './work/audi';
-import { chevroletLatam } from './work/chevrolet-latam';
-import { gmLive } from './work/gm-live';
-import { lixApp } from './work/lix-app';
+import { caseStudies } from './work';
 
 /** A headline line: text, or a slot where the hero places a graphic (the text around keeps its spaces as in Figma). */
 export type HeroLinePart = string | { slot: 'badge' | 'eye' | 'eye-lead' };
@@ -24,19 +21,12 @@ export const home = {
       mobile: [['Designer'], ['who ships'], ['scalable', { slot: 'badge' }, 'and '], ['eye', { slot: 'eye' }, 'catching'], ['experiences']],
     } satisfies Record<'desktop' | 'mobile', HeroLinePart[][]>,
   },
-  /** My work (Figma Desktop-home 74:1248, Mobile-home 133:267). Projects are placeholders until the case studies exist (Phase 4). */
+  /** My work (Figma Desktop-home 74:1248, Mobile-home 133:267). Projects are the case studies. */
   work: {
     id: 'work',
     title: 'My Work',
-    projects: [
-      // the first cards are the real case studies
-      { title: gmLive.title, description: gmLive.card.description, href: `/work/${gmLive.slug}`, image: gmLive.card.image as StaticImageData | undefined },
-      { title: lixApp.title, description: lixApp.card.description, href: `/work/${lixApp.slug}`, image: lixApp.card.image as StaticImageData | undefined },
-      { title: audi.title, description: audi.card.description, href: `/work/${audi.slug}`, image: audi.card.image as StaticImageData | undefined },
-      { title: chevroletLatam.title, description: chevroletLatam.card.description, href: `/work/${chevroletLatam.slug}`, image: chevroletLatam.card.image as StaticImageData | undefined },
-      { title: fpo('Facilisis non tristique'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
-      { title: fpo('Tincidunt eu nisl'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
-    ],
+    /** One card per case study, in caseStudies order (src/content/work/index.ts). */
+    projects: caseStudies.map((study) => ({ title: study.title, description: study.card.description, href: `/work/${study.slug}`, image: study.card.image as StaticImageData | undefined })),
   },
   /** Skill cards (Figma Desktop-home > Hero Image, card-home-skills). Order as in Figma, back to front. art: the image-slot artwork when it isn't the default. */
   skills: [

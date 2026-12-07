@@ -2,6 +2,12 @@
 
 ## 2026-12-07
 
+### Work: The Bar, Chevrolet EV Showroom, ChefTime, Oliver Press
+- `/work/the-bar`, `/work/chevy-ev`, `/work/cheftime` and `/work/oliver-press` from the live pages up to their Projects sections. Content in `src/content/work/`, assets in `assets/work-detail/<slug>/`. Vimeo videos appear as their stills; mockups the live pages slice are joined into one image each.
+- The homepage cards now come straight from `caseStudies` (eight studies, no placeholders left).
+- Other Projects shows three cards, as in Figma: the next three studies in homepage order, wrapping around (it listed every other study before).
+- Tests: the four pages, the card order, Other Projects per study; axe and console on the new routes.
+
 ### Work: Audi and Chevrolet Latin America
 - `/work/audi` (Audi Vehicle Detail Page) and `/work/chevrolet-latam` (Chevrolet Latin America) from the live pages (vinisampaio.com/audi, /chevrolet-latam) up to their Projects sections. Content `src/content/work/audi.ts`, `chevrolet-latam.ts`; assets `assets/work-detail/audi/` (6 images, 3 Vimeo stills) and `assets/work-detail/chevrolet-latam/` (7 images, the Vimeo still among them; the live page's sliced mockups joined into one image per page).
 - Homepage cards: GM Live Experience, Lix App, Audi, Chevrolet Latin America, then the two remaining placeholders. Other Projects lists the three other studies.

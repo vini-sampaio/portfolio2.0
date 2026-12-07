@@ -11,8 +11,8 @@ test.describe('Work detail template', () => {
       els.map((e) => (e.tagName === 'FIGURE' ? 'image' : e.tagName === 'HEADER' ? 'hero' : e.tagName === 'SECTION' && e.querySelector('h2')?.textContent === 'Other Projects' ? 'others' : e.tagName === 'SECTION' ? 'intro' : e.querySelector('hgroup') ? 'blocks' : 'spacer')),
     );
     expect(kinds).toEqual(['spacer', 'hero', 'image', 'intro', 'blocks', 'image', 'blocks', 'image', 'intro', 'blocks', 'others']);
-    // the real case studies (GM Live Experience, Lix App, Audi, Chevrolet Latin America)
-    await expect(page.getByRole('list', { name: 'Other Projects' }).getByRole('link')).toHaveCount(4);
+    // the first three case studies
+    await expect(otherProjects(page)).resolves.toEqual(['/work/gm-live', '/work/lix-app', '/work/audi']);
   });
 
   test('the template is not indexed; unknown studies are a 404', async ({ page }) => {
@@ -34,14 +34,10 @@ test.describe('Work detail template', () => {
     expect(box.width / box.height).toBeCloseTo(2752 / 1536, 1);
   });
 
-  test('homepage project cards: GM Live Experience, Lix App, Audi, Chevrolet Latin America, then the template', async ({ page }) => {
+  test('homepage project cards: one per case study, in order', async ({ page }) => {
     await page.goto('/');
-    const links = page.locator('#work li a');
-    await expect(links.nth(0)).toHaveAttribute('href', '/work/gm-live');
-    await expect(links.nth(1)).toHaveAttribute('href', '/work/lix-app');
-    await expect(links.nth(2)).toHaveAttribute('href', '/work/audi');
-    await expect(links.nth(3)).toHaveAttribute('href', '/work/chevrolet-latam');
-    await expect(links.nth(4)).toHaveAttribute('href', '/work/template');
+    const hrefs = await page.locator('#work li a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    expect(hrefs).toEqual(['/work/gm-live', '/work/lix-app', '/work/audi', '/work/chevrolet-latam', '/work/the-bar', '/work/chevy-ev', '/work/cheftime', '/work/oliver-press']);
   });
 });
 
@@ -129,7 +125,7 @@ test.describe('Audi Vehicle Detail Page case study', () => {
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual(['Personas', 'Benchmark Analysis', 'Card Sorting', 'Wireframes', 'Design System', 'UI', 'Other Projects']);
     await expect(page.locator('main figure img')).toHaveCount(9);
-    await expect(otherProjects(page)).resolves.toEqual(['/work/gm-live', '/work/lix-app', '/work/chevrolet-latam']);
+    await expect(otherProjects(page)).resolves.toEqual(['/work/chevrolet-latam', '/work/the-bar', '/work/chevy-ev']);
   });
 
   test('the third homepage card opens it', async ({ page }) => {
@@ -151,7 +147,7 @@ test.describe('Chevrolet Latin America case study', () => {
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual(['Style Guide', 'Digital Retail Platform', 'Mockups', 'Other Projects']);
     await expect(page.locator('main figure img')).toHaveCount(7);
-    await expect(otherProjects(page)).resolves.toEqual(['/work/gm-live', '/work/lix-app', '/work/audi']);
+    await expect(otherProjects(page)).resolves.toEqual(['/work/the-bar', '/work/chevy-ev', '/work/cheftime']);
   });
 
   test('the fourth homepage card opens it', async ({ page }) => {
@@ -163,4 +159,44 @@ test.describe('Chevrolet Latin America case study', () => {
     await expect(page).toHaveURL(/\/work\/chevrolet-latam$/);
     await expect(page.locator('h1:visible')).toHaveText('Chevrolet Latin America');
   });
+});
+
+// the studies with images only or few chapters: hero, chapters, images, the next three studies
+for (const study of [
+  { slug: 'the-bar', title: 'Diageo The Bar', meta: ['2022', 'UI / UX / Prototype', 'Diageo'], chapters: [], images: 5, others: ['chevy-ev', 'cheftime', 'oliver-press'] },
+  {
+    slug: 'chevy-ev',
+    title: 'Chevrolet EV Showroom',
+    meta: ['2022', 'UI/UX', 'Chevrolet'],
+    chapters: ['Information Architecture', 'Content Stacks', 'Wireframes', 'Mockups'],
+    images: 7,
+    others: ['cheftime', 'oliver-press', 'gm-live'],
+  },
+  { slug: 'cheftime', title: 'ChefTime', meta: ['2020', 'UI / UX / Prototype', 'Pão de Açúcar'], chapters: [], images: 7, others: ['oliver-press', 'gm-live', 'lix-app'] },
+  { slug: 'oliver-press', title: 'Oliver Press', meta: ['2020', 'UI / UX / Prototype', 'Personal Project'], chapters: [], images: 3, others: ['gm-live', 'lix-app', 'audi'] },
+]) {
+  test(`${study.title} case study: hero, chapters, images, the next three studies`, async ({ page }) => {
+    await page.goto(`/work/${study.slug}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(study.title);
+    await expect(page.locator('main header li')).toHaveText(study.meta);
+    expect(await page.locator('main section h2').allTextContents()).toEqual([...study.chapters, 'Other Projects']);
+    await expect(page.locator('main figure img')).toHaveCount(study.images);
+    await expect(otherProjects(page)).resolves.toEqual(study.others.map((slug) => `/work/${slug}`));
+  });
+}
+
+test('ChefTime: The Problem and The Solution side by side', async ({ page }) => {
+  await page.goto('/work/cheftime');
+  // the first h3s (the Other Projects cards follow)
+  expect((await page.locator('main h3').allTextContents()).slice(0, 2)).toEqual(['The Problem', 'The Solution']);
+});
+
+test('the last homepage card opens Oliver Press', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(800);
+  const card = page.locator('#work li').last();
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('a').first().click();
+  await expect(page).toHaveURL(/\/work\/oliver-press$/);
+  await expect(page.locator('h1:visible')).toHaveText('Oliver Press');
 });

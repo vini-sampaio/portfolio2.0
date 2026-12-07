@@ -77,6 +77,28 @@ import workDetailChevroletLatamMockupsEquinox from './work-detail/chevrolet-lata
 import workDetailChevroletLatamMockupsBrazilPerformance from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-performance.png';
 import workDetailChevroletLatamMockupsBrazilSafety from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-safety.png';
 import workDetailChevroletLatamMockupsColombia from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-colombia.png';
+import workDetailTheBarCover from './work-detail/the-bar/work-detail-the-bar-cover.jpg';
+import workDetailTheBarMenu from './work-detail/the-bar/work-detail-the-bar-menu.jpg';
+import workDetailTheBarMobile from './work-detail/the-bar/work-detail-the-bar-mobile.jpg';
+import workDetailTheBarDesktop from './work-detail/the-bar/work-detail-the-bar-desktop.jpg';
+import workDetailTheBarPalette from './work-detail/the-bar/work-detail-the-bar-palette.jpg';
+import workDetailChevyEvCover from './work-detail/chevy-ev/work-detail-chevy-ev-cover.jpg';
+import workDetailChevyEvSitemap from './work-detail/chevy-ev/work-detail-chevy-ev-sitemap.jpg';
+import workDetailChevyEvContentStacks from './work-detail/chevy-ev/work-detail-chevy-ev-content-stacks.jpg';
+import workDetailChevyEvWireframes from './work-detail/chevy-ev/work-detail-chevy-ev-wireframes.jpg';
+import workDetailChevyEvQuiz from './work-detail/chevy-ev/work-detail-chevy-ev-quiz.jpg';
+import workDetailChevyEvMockups from './work-detail/chevy-ev/work-detail-chevy-ev-mockups.jpg';
+import workDetailChevyEvCharging from './work-detail/chevy-ev/work-detail-chevy-ev-charging.jpg';
+import workDetailCheftimeCover from './work-detail/cheftime/work-detail-cheftime-cover.jpg';
+import workDetailCheftimeUserFlow from './work-detail/cheftime/work-detail-cheftime-user-flow.png';
+import workDetailCheftimeWireframes from './work-detail/cheftime/work-detail-cheftime-wireframes.jpg';
+import workDetailCheftimeStyleGuide from './work-detail/cheftime/work-detail-cheftime-style-guide.jpg';
+import workDetailCheftimeDesktopHome from './work-detail/cheftime/work-detail-cheftime-desktop-home.jpg';
+import workDetailCheftimeDesktopPages from './work-detail/cheftime/work-detail-cheftime-desktop-pages.jpg';
+import workDetailCheftimeMobile from './work-detail/cheftime/work-detail-cheftime-mobile.jpg';
+import workDetailOliverPressCover from './work-detail/oliver-press/work-detail-oliver-press-cover.jpg';
+import workDetailOliverPressHome from './work-detail/oliver-press/work-detail-oliver-press-home.jpg';
+import workDetailOliverPressInternal from './work-detail/oliver-press/work-detail-oliver-press-internal.jpg';
 import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
@@ -141,6 +163,40 @@ export const assets = {
       mockupsBrazilPerformance: workDetailChevroletLatamMockupsBrazilPerformance,
       mockupsBrazilSafety: workDetailChevroletLatamMockupsBrazilSafety,
       mockupsColombia: workDetailChevroletLatamMockupsColombia,
+    },
+    /** Diageo The Bar case study, from the live portfolio page (vinisampaio.com/the-bar); cover and menu are the stills of its Vimeo videos. The live page slices long mockups: mobile joins slices 01 and 02, desktop 03 to 07. */
+    theBar: {
+      cover: workDetailTheBarCover,
+      menu: workDetailTheBarMenu,
+      mobile: workDetailTheBarMobile,
+      desktop: workDetailTheBarDesktop,
+      palette: workDetailTheBarPalette,
+    },
+    /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); cover, quiz and charging are the stills of its Vimeo videos. */
+    chevyEv: {
+      cover: workDetailChevyEvCover,
+      sitemap: workDetailChevyEvSitemap,
+      contentStacks: workDetailChevyEvContentStacks,
+      wireframes: workDetailChevyEvWireframes,
+      quiz: workDetailChevyEvQuiz,
+      mockups: workDetailChevyEvMockups,
+      charging: workDetailChevyEvCharging,
+    },
+    /** ChefTime case study, from the live portfolio page (vinisampaio.com/cheftime); cover is the still of its Vimeo video. The live page slices long mockups: style-guide joins slices 03 and 04, desktop-home 07 and 08, desktop-pages 09 and 10, mobile 11 to 14. */
+    cheftime: {
+      cover: workDetailCheftimeCover,
+      userFlow: workDetailCheftimeUserFlow,
+      wireframes: workDetailCheftimeWireframes,
+      styleGuide: workDetailCheftimeStyleGuide,
+      desktopHome: workDetailCheftimeDesktopHome,
+      desktopPages: workDetailCheftimeDesktopPages,
+      mobile: workDetailCheftimeMobile,
+    },
+    /** Oliver Press case study, from the live portfolio page (vinisampaio.com/oliver-press); cover is the still of its Vimeo video. The live page slices long mockups: home joins slices 01 to 10, internal 11 to 13. */
+    oliverPress: {
+      cover: workDetailOliverPressCover,
+      home: workDetailOliverPressHome,
+      internal: workDetailOliverPressInternal,
     },
   },
   about: {

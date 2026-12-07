@@ -105,7 +105,7 @@ test.describe('Home My work', () => {
     await page.goto('/');
     const section = page.locator('#work');
     await expect(section.getByRole('heading', { level: 2, name: 'My Work' })).toBeVisible();
-    await expect(section.getByRole('list', { name: 'My Work' }).getByRole('listitem')).toHaveCount(6);
+    await expect(section.getByRole('list', { name: 'My Work' }).getByRole('listitem')).toHaveCount(8);
     await expect(page.locator('body > header nav a[href="/#work"]')).toHaveCount(1);
   });
 
@@ -113,7 +113,7 @@ test.describe('Home My work', () => {
     test.skip(isMobile(info.project.name), 'desktop grid');
     await page.goto('/');
     const widths = await page.locator('#work li').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
-    expect(widths).toEqual([869, 427, 427, 869, 869, 427]);
+    expect(widths).toEqual([869, 427, 427, 869, 869, 427, 427, 869]);
   });
 
   test('cards appear one by one once the section is reached', async ({ page }) => {

@@ -115,7 +115,7 @@ test.describe('About topics and graph', () => {
     await expect.poll(() => activeTopic(page)).toBe(0);
     await scrollThrough(page, 0.95);
     await expect.poll(() => activeTopic(page)).toBe(3);
-    await expect(page.locator(`${section} g[data-active]`)).toHaveText('Sed do');
+    await expect(page.locator(`${section} g[data-active]`)).toHaveText('Toolkit');
   });
 
   test('desktop: blocks scroll beside the sticky graph; the block in the middle of the screen highlights its word', async ({ page }, info) => {
@@ -127,7 +127,7 @@ test.describe('About topics and graph', () => {
     await expect(blocks.locator('h2')).toHaveText(['Work experience', 'What I do', 'How I work', 'Skills and tools']);
     await expect(page.locator(`${section} button:visible`)).toHaveCount(0);
     const graph = page.locator(`${section} svg`);
-    const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur', 'Sed do'];
+    const hubs = ['Experience', 'Design', 'Process', 'Toolkit'];
     const graphTops: number[] = [];
     for (let i = 0; i < 4; i++) {
       await blocks.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));

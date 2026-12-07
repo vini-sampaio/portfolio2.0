@@ -61,8 +61,36 @@ export function SkillsGraph({ nodes, links, activeHub }: { nodes: readonly Graph
     // labels stay inside: more room sideways (labels are wide) than up and down
     const padX = px('scale/64');
     const padY = px('scale/40');
-    // forces scale with the area, so a phone-sized graph is as airy as the desktop one
-    const fit = Math.max(0.7, Math.min(1, size.w / 1100));
+    // forces scale with the room each node gets, so a phone-sized graph packs tighter instead of
+    // pushing nodes against the edges
+    const fit = Math.max(0.25, Math.min(1, Math.sqrt((size.w * size.h) / simNodes.length / 25000)));
+
+    // start each word near its hub, the hubs spread around the centre and loose words on the
+    // outside, so the clusters settle apart instead of tangling
+    const hubList = simNodes.filter((n) => n.hub);
+    const hubIndex = new Map(hubList.map((h, i) => [h.id, i]));
+    const hubOf = new Map(hubIndex);
+    // only a direct link to a hub puts a word in its cluster (cross-links don't)
+    for (const [a, b] of links) {
+      if (hubIndex.has(a) && !hubIndex.has(b)) hubOf.set(b, hubIndex.get(a)!);
+      else if (hubIndex.has(b) && !hubIndex.has(a)) hubOf.set(a, hubIndex.get(b)!);
+    }
+    const cx = size.w / 2;
+    const cy = size.h / 2;
+    const ring = Math.min(size.w, size.h) * 0.25;
+    simNodes.forEach((n, i) => {
+      const group = hubOf.get(n.id);
+      const spread = (i * 2.399) % (Math.PI * 2);
+      if (group === undefined) {
+        n.x = cx + Math.cos(spread) * ring * 1.8;
+        n.y = cy + Math.sin(spread) * ring * 1.8;
+        return;
+      }
+      const angle = (group / Math.max(1, hubList.length)) * Math.PI * 2;
+      const r = n.hub ? 0 : ring * 0.4;
+      n.x = cx + Math.cos(angle) * ring + Math.cos(spread) * r;
+      n.y = cy + Math.sin(angle) * ring + Math.sin(spread) * r;
+    });
 
     const draw = () => {
       for (const n of simNodes) {

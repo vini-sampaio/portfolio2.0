@@ -2,6 +2,10 @@
 
 ## 2026-12-07
 
+### About graph: real words
+- Graph words from Figma 495:6153: hubs Experience, Design, Process, Toolkit with their words; personal words loose (pairs Brazil and Portuguese, Canada and English, Running and Marathon; Cooking alone at the edge); the cross-links from the notes (Honda and Design systems, Figma plugin and Figma MCP to Design engineering, Claude to AI workflows to Research, Lix to Design systems and Brazil, Supabase and Staging review, Obsidian and Reading as the bridge to personal life). "Design systems" and "Lix" added so those links exist.
+- `SkillsGraph`: words start near their hub (hubs around the centre, loose words outside) so 56 words settle into clusters, and forces scale with the room per word, so the phone graph packs tighter.
+
 ### About topics: real copy, four topics
 - The topic blocks take the Figma copy (415:5876): Work experience, What I do, How I work, Skills and tools. A fourth hub ("Sed do", placeholder) joins the graph, built from four of the loose words, so every topic still highlights its word.
 

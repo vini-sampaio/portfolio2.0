@@ -10,28 +10,42 @@ export type AboutLine = { parts: AboutLinePart[]; tone?: 'dark'; proximity?: boo
 export type GraphNode = { id: string; label: string; hub?: boolean };
 export type GraphLink = [string, string];
 
-const word = (w: string) => fpo(w);
-const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur', 'Sed do'];
+/**
+ * Graph words (Figma 495:6153). Each topic has a hub; its words hang from it. Personal words are
+ * loose: a few pairs and one or two left unconnected at the edges. Cross-links from the Figma notes
+ * tie the clusters together ("Design systems" and "Lix" are added so those links exist).
+ */
+const hubs = ['Experience', 'Design', 'Process', 'Toolkit'];
 const leaves: Record<string, string[]> = {
-  'Lorem ipsum': ['Adipiscing', 'Elit sed', 'Tempor', 'Incididunt', 'Labore', 'Magna aliqua', 'Ut enim'],
-  'Dolor sit': ['Minim veniam', 'Quis nostrud', 'Exercitation', 'Ullamco', 'Laboris', 'Nisi ut'],
-  Consectetur: ['Aliquip', 'Ex ea', 'Commodo', 'Consequat', 'Duis aute', 'Irure dolor', 'Reprehenderit'],
-  'Sed do': ['Voluptate', 'Velit esse', 'Cillum', 'Fugiat'],
+  Experience: ['Honda', 'Acura', 'Audi', 'GM', 'AstraZeneca', 'Sanofi', 'Whirlpool', 'Automotive', 'Healthcare', 'Consumer goods', 'Dentsu Studio', 'Banner production'],
+  Design: ['Design systems', 'Component libraries', 'Design tokens', 'Scaling', 'Brand migration', 'Visual design', 'Typography', 'Color', 'Design engineering', 'Handoff', 'Code'],
+  Process: ['Research', 'Context', 'User', 'Problem framing', 'Discovery', 'Staging review', 'QA', 'AI workflows'],
+  Toolkit: ['Claude', 'Claude Code', 'Figma', 'Figma MCP', 'Figma plugin', 'Figma Make', 'Supabase', 'Motion', '3D', 'Image editing', 'Obsidian'],
 };
-const loose = ['Nulla pariatur', 'Excepteur'];
+/** Not tied to a hub: personal words, and Lix (a bridge between design systems and Brazil). */
+const loose = ['Lix', 'Brazil', 'Portuguese', 'Canada', 'English', 'Running', 'Marathon', 'Cooking', 'Reading'];
 const graphNodes: GraphNode[] = [
-  ...hubs.map((h) => ({ id: h, label: word(h), hub: true })),
-  ...Object.values(leaves).flat().map((l) => ({ id: l, label: word(l) })),
-  ...loose.map((l) => ({ id: l, label: word(l) })),
+  ...hubs.map((h) => ({ id: h, label: h, hub: true })),
+  ...Object.values(leaves).flat().map((l) => ({ id: l, label: l })),
+  ...loose.map((l) => ({ id: l, label: l })),
 ];
 const graphLinks: GraphLink[] = [
   ...Object.entries(leaves).flatMap(([hub, ls]) => ls.map((l) => [hub, l] as GraphLink)),
-  ['Lorem ipsum', 'Dolor sit'],
-  ['Dolor sit', 'Consectetur'],
-  ['Consectetur', 'Sed do'],
-  ['Tempor', 'Minim veniam'],
-  ['Laboris', 'Aliquip'],
-  ['Voluptate', 'Velit esse'],
+  // cross-links (Figma notes)
+  ['Honda', 'Design systems'],
+  ['Figma plugin', 'Design engineering'],
+  ['Claude', 'AI workflows'],
+  ['AI workflows', 'Research'],
+  ['Figma MCP', 'Design engineering'],
+  ['Lix', 'Design systems'],
+  ['Lix', 'Brazil'],
+  ['Supabase', 'Staging review'],
+  // Obsidian bridges the toolkit and personal life
+  ['Obsidian', 'Reading'],
+  // personal: loose pairs; Cooking, Running and Marathon float at the edges
+  ['Brazil', 'Portuguese'],
+  ['Canada', 'English'],
+  ['Running', 'Marathon'],
 ];
 
 /** A references line: words, and slots that hold an inline image (1 to 4, see --about-refs-slot-*). */
@@ -45,7 +59,7 @@ export const about = {
     label: 'Skills and experience',
     counter: '{n}/{total}',
     dotLabel: 'Go to topic {n}: {title}',
-    /** Figma 415:5876. Each topic is tied to a hub of the graph (graph words are still placeholders). */
+    /** Figma 415:5876. Each topic is tied to a hub of the graph. */
     items: [
       {
         hub: hubs[0],
@@ -68,7 +82,7 @@ export const about = {
         body: 'Claude is my main tool for research, design and code. Figma is still where I explore early ideas, since nothing beats a canvas for trying things quickly. I also work with motion, 3D and image editing.',
       },
     ],
-    /** Obsidian-style graph, placeholder words (Figma annotation). */
+    /** Obsidian-style graph (Figma annotation; words from Figma 495:6153). */
     graph: { nodes: graphNodes, links: graphLinks },
   },
   references: {

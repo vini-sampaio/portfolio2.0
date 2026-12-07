@@ -22,7 +22,7 @@ export const motion = {
   eye: {"travelX":0.19,"travelY":0.18,"fullTravel":1.4,"follow":0.18,"return":0.06,"idleDelay":1500,"irisIdleScale":0.7},
   proximity: {"radius":1.416,"weightMax":700,"widthMax":125,"scaleMax":1.06,"tracking":-0.0772,"follow":0.2},
   tilt: {"max":12,"perspective":900},
-  carousel: {"interval":3},
+  carousel: {"interval":2},
   graph: {"startDelay":1000,"topicNudge":6,"topicAlpha":0.2,"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
   references: {"stayMin":3.6,"stayMax":8,"gapMin":0.3,"gapMax":1.4},
   pageTransition: {"cover":0.6,"uncover":1.3,"fade":0.2},

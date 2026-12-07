@@ -201,7 +201,8 @@
   transform: translateY(-50%);
 }
 
-/* waiting logos sit hidden to the right; the current one is centred; the one that just left sits to the left */
+/* waiting logos sit hidden on the side the next one enters from (--_dir: 1 right, -1 left); the
+   current one is centred; the one that just left sits on the other side */
 .logo {
   position: absolute;
   inset: 0;
@@ -209,7 +210,7 @@
   height: 100%;
   object-fit: contain;
   visibility: hidden;
-  transform: translateX(100%);
+  transform: translateX(calc(var(--_dir, 1) * 100%));
 }
 
 .logo[data-active] {
@@ -219,7 +220,7 @@
 
 .logo[data-leaving] {
   visibility: visible;
-  transform: translateX(-100%);
+  transform: translateX(calc(var(--_dir, 1) * -100%));
 }
 
 .brandDots {

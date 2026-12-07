@@ -232,7 +232,7 @@
     },
     "carousel": {
       "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
-      "interval": 3000
+      "interval": 2000
     },
     "page-transition": {
       "$comment": "Page transition (review, after marimba.design): a black panel slides up from the bottom to cover the screen (cover ms, ease.cover = cubic out), the new page renders under it, then it keeps going up and off the top (uncover ms, ease.uncover = cubic in-out). Reduced motion: the panel fades in and out (fade ms) instead of moving.",

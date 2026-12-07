@@ -67,7 +67,7 @@ test.describe('About hero', () => {
     await page.goto('/about');
     const gallery = page.getByRole('group', { name: 'Brands I worked with' });
     const dots = gallery.getByRole('button');
-    await expect(dots).toHaveCount(7);
+    await expect(dots).toHaveCount(8);
     await dots.nth(2).click();
     await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
     await expect(gallery.locator('img[data-active]')).toHaveCount(1);
@@ -85,6 +85,22 @@ test.describe('About hero', () => {
     // the old logo ends a full window to the left, clipped by the card
     await expect.poll(() => leaving.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41 / el.clientWidth)).toBeCloseTo(-1, 1);
     expect(await gallery.locator('img').first().evaluate((el) => getComputedStyle(el.parentElement!).overflow)).toBe('hidden');
+  });
+
+  test('brands gallery: a dot to the left slides the other way', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'dots are desktop only');
+    await page.goto('/about');
+    const gallery = page.getByRole('group', { name: 'Brands I worked with' });
+    await gallery.hover();
+    await gallery.getByRole('button').nth(4).click();
+    await expect(gallery.getByRole('button').nth(4)).toHaveAttribute('aria-current', 'true');
+    await page.waitForTimeout(800);
+    await gallery.getByRole('button').nth(1).click();
+    const leaving = gallery.locator('img[data-leaving]');
+    await expect(leaving).toHaveCount(1);
+    // the old logo leaves to the right, a full window away
+    await expect.poll(() => leaving.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41 / el.clientWidth)).toBeCloseTo(1, 1);
+    await expect(gallery.locator('img[data-active]')).toHaveAttribute('alt', 'Audi');
   });
 
   test('brands gallery advances on its own', async ({ page }) => {

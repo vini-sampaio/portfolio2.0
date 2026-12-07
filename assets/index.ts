@@ -14,6 +14,7 @@ import aboutHeroBrandChevrolet from './about/about-hero-brand-chevrolet.png';
 import aboutHeroBrandHonda from './about/about-hero-brand-honda.png';
 import aboutHeroBrandAcura from './about/about-hero-brand-acura.png';
 import aboutHeroBrandAstrazeneca from './about/about-hero-brand-astrazeneca.png';
+import aboutHeroBrandSanofi from './about/about-hero-brand-sanofi.png';
 import aboutHeroBrandWhirlpool from './about/about-hero-brand-whirlpool.png';
 import aboutReferencesFixed01 from './about/about-references-fixed-01.jpg';
 import aboutReferencesFixed02 from './about/about-references-fixed-02.jpg';
@@ -80,7 +81,7 @@ export const assets = {
   about: {
     /** Placeholder brand logo from the Figma About hero (cropped to the logo). */
     /** Brand logos from Figma (_logo_carousel_*, 245x125 at 2x), the logo placed in the carousel window. */
-    heroBrands: { cadillac: aboutHeroBrandCadillac, audi: aboutHeroBrandAudi, chevrolet: aboutHeroBrandChevrolet, honda: aboutHeroBrandHonda, acura: aboutHeroBrandAcura, astrazeneca: aboutHeroBrandAstrazeneca, whirlpool: aboutHeroBrandWhirlpool },
+    heroBrands: { cadillac: aboutHeroBrandCadillac, audi: aboutHeroBrandAudi, chevrolet: aboutHeroBrandChevrolet, honda: aboutHeroBrandHonda, acura: aboutHeroBrandAcura, astrazeneca: aboutHeroBrandAstrazeneca, sanofi: aboutHeroBrandSanofi, whirlpool: aboutHeroBrandWhirlpool },
     /** References from Figma (My references images 427:6034, 400px squares): fixed go with the words, random rotate around them. */
     referencesFixed: [aboutReferencesFixed01, aboutReferencesFixed02, aboutReferencesFixed03],
     referencesRandom: [aboutReferencesRandom01, aboutReferencesRandom02, aboutReferencesRandom03, aboutReferencesRandom04, aboutReferencesRandom05, aboutReferencesRandom06, aboutReferencesRandom07, aboutReferencesRandom08, aboutReferencesRandom09, aboutReferencesRandom10, aboutReferencesRandom11, aboutReferencesRandom12, aboutReferencesRandom13, aboutReferencesRandom14, aboutReferencesRandom15, aboutReferencesRandom16, aboutReferencesRandom17, aboutReferencesRandom18],

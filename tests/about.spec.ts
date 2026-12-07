@@ -110,12 +110,12 @@ test.describe('About topics and graph', () => {
     test.skip(info.project.name !== 'mobile', 'pinned card is the mobile layout');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/about');
-    await expect(page.locator(`${section} li`)).toHaveCount(3);
+    await expect(page.locator(`${section} li`)).toHaveCount(4);
     await scrollThrough(page, 0.05);
     await expect.poll(() => activeTopic(page)).toBe(0);
     await scrollThrough(page, 0.95);
-    await expect.poll(() => activeTopic(page)).toBe(2);
-    await expect(page.locator(`${section} g[data-active]`)).toHaveText('Consectetur');
+    await expect.poll(() => activeTopic(page)).toBe(3);
+    await expect(page.locator(`${section} g[data-active]`)).toHaveText('Sed do');
   });
 
   test('desktop: blocks scroll beside the sticky graph; the block in the middle of the screen highlights its word', async ({ page }, info) => {
@@ -123,12 +123,13 @@ test.describe('About topics and graph', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/about');
     const blocks = page.locator(`${section} li`);
-    await expect(blocks).toHaveCount(3);
+    await expect(blocks).toHaveCount(4);
+    await expect(blocks.locator('h2')).toHaveText(['Work experience', 'What I do', 'How I work', 'Skills and tools']);
     await expect(page.locator(`${section} button:visible`)).toHaveCount(0);
     const graph = page.locator(`${section} svg`);
-    const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur'];
+    const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur', 'Sed do'];
     const graphTops: number[] = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       await blocks.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));
       await expect.poll(() => activeTopic(page)).toBe(i);
       const active = page.locator(`${section} g[data-active]`);

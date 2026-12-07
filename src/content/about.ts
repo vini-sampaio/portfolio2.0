@@ -11,13 +11,14 @@ export type GraphNode = { id: string; label: string; hub?: boolean };
 export type GraphLink = [string, string];
 
 const word = (w: string) => fpo(w);
-const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur'];
+const hubs = ['Lorem ipsum', 'Dolor sit', 'Consectetur', 'Sed do'];
 const leaves: Record<string, string[]> = {
   'Lorem ipsum': ['Adipiscing', 'Elit sed', 'Tempor', 'Incididunt', 'Labore', 'Magna aliqua', 'Ut enim'],
   'Dolor sit': ['Minim veniam', 'Quis nostrud', 'Exercitation', 'Ullamco', 'Laboris', 'Nisi ut'],
   Consectetur: ['Aliquip', 'Ex ea', 'Commodo', 'Consequat', 'Duis aute', 'Irure dolor', 'Reprehenderit'],
+  'Sed do': ['Voluptate', 'Velit esse', 'Cillum', 'Fugiat'],
 };
-const loose = ['Voluptate', 'Velit esse', 'Cillum', 'Fugiat', 'Nulla pariatur', 'Excepteur'];
+const loose = ['Nulla pariatur', 'Excepteur'];
 const graphNodes: GraphNode[] = [
   ...hubs.map((h) => ({ id: h, label: word(h), hub: true })),
   ...Object.values(leaves).flat().map((l) => ({ id: l, label: word(l) })),
@@ -27,10 +28,10 @@ const graphLinks: GraphLink[] = [
   ...Object.entries(leaves).flatMap(([hub, ls]) => ls.map((l) => [hub, l] as GraphLink)),
   ['Lorem ipsum', 'Dolor sit'],
   ['Dolor sit', 'Consectetur'],
+  ['Consectetur', 'Sed do'],
   ['Tempor', 'Minim veniam'],
   ['Laboris', 'Aliquip'],
   ['Voluptate', 'Velit esse'],
-  ['Cillum', 'Fugiat'],
 ];
 
 /** A references line: words, and slots that hold an inline image (1 to 4, see --about-refs-slot-*). */
@@ -44,12 +45,29 @@ export const about = {
     label: 'Skills and experience',
     counter: '{n}/{total}',
     dotLabel: 'Go to topic {n}: {title}',
-    /** Placeholder topics (Figma copy); each is tied to a hub of the graph. */
-    items: hubs.map((hub) => ({
-      hub,
-      title: fpo('Lorem ipsum dolor sit amet, consectetur'),
-      body: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam'),
-    })),
+    /** Figma 415:5876. Each topic is tied to a hub of the graph (graph words are still placeholders). */
+    items: [
+      {
+        hub: hubs[0],
+        title: 'Work experience',
+        body: 'For over 10 years, I’ve worked on UI/UX for leading brands in automotive, healthcare and consumer goods, including Honda, Acura, Audi, GM, AstraZeneca, Sanofi and Whirlpool.',
+      },
+      {
+        hub: hubs[1],
+        title: 'What I do',
+        body: 'I have strong experience managing and scaling design systems, and my background as a visual designer helps me raise the visual quality of every project. On top of that, my design engineering skills bridge the gap between design and development.',
+      },
+      {
+        hub: hubs[2],
+        title: 'How I work',
+        body: "Especially now with AI, context is what holds the whole process together. That's why I put a lot of weight on research, so I deeply understand the problem and, above all, the user.",
+      },
+      {
+        hub: hubs[3],
+        title: 'Skills and tools',
+        body: 'Claude is my main tool for research, design and code. Figma is still where I explore early ideas, since nothing beats a canvas for trying things quickly. I also work with motion, 3D and image editing.',
+      },
+    ],
     /** Obsidian-style graph, placeholder words (Figma annotation). */
     graph: { nodes: graphNodes, links: graphLinks },
   },

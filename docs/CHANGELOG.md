@@ -3,7 +3,7 @@
 ## 2026-12-07
 
 ### About brands gallery
-- Sanofi logo added (Figma 495:6154), after AstraZeneca: eight logos.
+- Sanofi logo added (Figma 495:6154): eight logos, in the Figma order (row by row): Cadillac, AstraZeneca, Honda, Audi, Whirlpool, Acura, Chevrolet, Sanofi.
 - A logo every 2s (`motion.carousel.interval` 3000 to 2000).
 - Fixed: a dot to the left of the current logo now slides from the left (the old logo leaves right); a dot to the right and the auto-advance slide from the right. The waiting logos move to the entry side one frame before the slide.
 

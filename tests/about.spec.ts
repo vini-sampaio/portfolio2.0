@@ -72,7 +72,7 @@ test.describe('About hero', () => {
     await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
     await expect(gallery.locator('img[data-active]')).toHaveCount(1);
     expect(await gallery.locator('img').nth(2).getAttribute('data-active')).not.toBeNull();
-    await expect(gallery.locator('img[data-active]')).toHaveAttribute('alt', 'Chevrolet');
+    await expect(gallery.locator('img[data-active]')).toHaveAttribute('alt', 'Honda');
   });
 
   test('brands gallery: logos slide sideways inside the card', async ({ page }, info) => {
@@ -100,7 +100,7 @@ test.describe('About hero', () => {
     await expect(leaving).toHaveCount(1);
     // the old logo leaves to the right, a full window away
     await expect.poll(() => leaving.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41 / el.clientWidth)).toBeCloseTo(1, 1);
-    await expect(gallery.locator('img[data-active]')).toHaveAttribute('alt', 'Audi');
+    await expect(gallery.locator('img[data-active]')).toHaveAttribute('alt', 'AstraZeneca');
   });
 
   test('brands gallery advances on its own', async ({ page }) => {

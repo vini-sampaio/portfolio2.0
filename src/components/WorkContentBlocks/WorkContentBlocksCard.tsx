@@ -4,7 +4,8 @@ import styles from './WorkContentBlocks.module.css';
 export type WorkContentBlock = {
   /** Figma eyebrow (boolean property): shown when set. */
   eyebrow?: string;
-  title: string;
+  /** Optional for a closing paragraph with no heading (not in Figma). */
+  title?: string;
   /** Blank lines (\n\n) split paragraphs. */
   body: string;
   /** Optional link under the body (not in Figma; added for case studies, see docs/DECISIONS.md). */
@@ -15,10 +16,12 @@ export type WorkContentBlock = {
 export function WorkContentBlocksCard({ eyebrow, title, body, link, newTab = '' }: WorkContentBlock & { newTab?: string }) {
   return (
     <div className={styles.card}>
-      <hgroup className={styles.heading}>
-        {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
-        <h3 className={styles.title}>{title}</h3>
-      </hgroup>
+      {title ? (
+        <hgroup className={styles.heading}>
+          {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
+          <h3 className={styles.title}>{title}</h3>
+        </hgroup>
+      ) : null}
       <p className={styles.body}>{body}</p>
       {link ? <WorkLink {...link} newTab={newTab} /> : null}
     </div>

@@ -15,7 +15,7 @@ export function WorkContentBlocks({ columns, blocks, newTab, className }: WorkCo
   return (
     <div className={className ? `${styles.blocks} ${className}` : styles.blocks} data-columns={columns}>
       {blocks.map((block, i) => (
-        <WorkContentBlocksCard key={`${i}-${block.title}`} {...block} newTab={newTab} />
+        <WorkContentBlocksCard key={`${i}-${block.title ?? ''}`} {...block} newTab={newTab} />
       ))}
     </div>
   );

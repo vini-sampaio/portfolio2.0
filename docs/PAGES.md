@@ -28,9 +28,10 @@ Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroS
 
 | Study | Route | Source | Status |
 |---|---|---|---|
+| GM Live Experience | `/work/gm-live` | Live page vinisampaio.com/gm-live, up to its Projects section | review |
 | Lix App | `/work/lix-app` | Live page vinisampaio.com/lix-app-new, up to its Projects section | review |
 
-The second homepage card links to Lix App; the other cards still lead to the template until their studies exist.
+The first homepage card links to GM Live Experience and the second to Lix App; the other cards still lead to the template until their studies exist.
 
 ## 3. About `/about`
 

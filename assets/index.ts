@@ -37,6 +37,18 @@ import aboutReferencesRandom15 from './about/about-references-random-15.jpg';
 import aboutReferencesRandom16 from './about/about-references-random-16.jpg';
 import aboutReferencesRandom17 from './about/about-references-random-17.jpg';
 import aboutReferencesRandom18 from './about/about-references-random-18.jpg';
+import workDetailGmLiveCover from './work-detail/gm-live/work-detail-gm-live-cover.jpg';
+import workDetailGmLiveBrands from './work-detail/gm-live/work-detail-gm-live-brands.png';
+import workDetailGmLiveLiveTour from './work-detail/gm-live/work-detail-gm-live-live-tour.png';
+import workDetailGmLiveUserFlows from './work-detail/gm-live/work-detail-gm-live-user-flows.png';
+import workDetailGmLiveFoundations from './work-detail/gm-live/work-detail-gm-live-foundations.png';
+import workDetailGmLiveUiKits from './work-detail/gm-live/work-detail-gm-live-ui-kits.png';
+import workDetailGmLiveMockupsCadillac from './work-detail/gm-live/work-detail-gm-live-mockups-cadillac.png';
+import workDetailGmLiveMockupsChevrolet from './work-detail/gm-live/work-detail-gm-live-mockups-chevrolet.png';
+import workDetailGmLiveMockupsGmc from './work-detail/gm-live/work-detail-gm-live-mockups-gmc.png';
+import workDetailGmLiveMockupsBuick from './work-detail/gm-live/work-detail-gm-live-mockups-buick.png';
+import workDetailGmLiveMockupsGmEnergy from './work-detail/gm-live/work-detail-gm-live-mockups-gm-energy.png';
+import workDetailGmLiveClosedCaptions from './work-detail/gm-live/work-detail-gm-live-closed-captions.png';
 import workDetailLixAppCover from './work-detail/lix-app/work-detail-lix-app-cover.jpg';
 import workDetailLixAppDiscovery from './work-detail/lix-app/work-detail-lix-app-discovery.png';
 import workDetailLixAppTools from './work-detail/lix-app/work-detail-lix-app-tools.png';
@@ -61,6 +73,21 @@ export const assets = {
     template: {
       /** Placeholder gallery image from the Figma project page (2752x1536). */
       gallery01: workDetailTemplateGallery01Fpo,
+    },
+    /** GM Live Experience case study, from the live portfolio page (vinisampaio.com/gm-live); cover is the still of its Vimeo video. */
+    gmLive: {
+      cover: workDetailGmLiveCover,
+      brands: workDetailGmLiveBrands,
+      liveTour: workDetailGmLiveLiveTour,
+      userFlows: workDetailGmLiveUserFlows,
+      foundations: workDetailGmLiveFoundations,
+      uiKits: workDetailGmLiveUiKits,
+      mockupsCadillac: workDetailGmLiveMockupsCadillac,
+      mockupsChevrolet: workDetailGmLiveMockupsChevrolet,
+      mockupsGmc: workDetailGmLiveMockupsGmc,
+      mockupsBuick: workDetailGmLiveMockupsBuick,
+      mockupsGmEnergy: workDetailGmLiveMockupsGmEnergy,
+      closedCaptions: workDetailGmLiveClosedCaptions,
     },
     /** Lix App case study, from the live portfolio page (vinisampaio.com/lix-app-new); cover is the still of its Vimeo video. */
     lixApp: {

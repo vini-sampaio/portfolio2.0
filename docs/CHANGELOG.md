@@ -2,6 +2,12 @@
 
 ## 2026-12-07
 
+### Work: GM Live Experience
+- `/work/gm-live` from the live page (vinisampaio.com/gm-live) up to its Projects section: copy, 11 images, the Vimeo still as cover, the Medium link. Content `src/content/work/gm-live.ts`, assets `assets/work-detail/gm-live/`.
+- The first homepage card is GM Live Experience; Lix App stays second. Each study lists the other in Other Projects.
+- Content blocks can be untitled (the closing paragraph with its link).
+- Tests: GM page content, link and card; axe and console on `/work/gm-live`.
+
 ### Loading screen
 - `Loading` (Figma 500:6458), in the root layout: on the first visit of a browser session a blue screen with the homepage curves, the cursor-following eye and a percentage covers the site while it loads. The count follows the real progress (fonts, eager images, the load event) and takes at least 1.2s; at 100% the page transition covers it, it is removed, and the panel reveals the site. Scrolling is locked meanwhile. Reloads and later pages in the session skip it (an inline script marks `<html data-loaded>` before the first paint); without JavaScript it never shows.
 - `PageTransition` exposes `playPageTransition(underneath)` (used by link clicks and the loading screen).

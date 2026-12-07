@@ -1,5 +1,6 @@
 import { fpo } from '../fpo';
 import { template } from './_template';
+import { gmLive } from './gm-live';
 import { lixApp } from './lix-app';
 import type { CaseStudy } from './types';
 
@@ -9,7 +10,7 @@ export type { CaseStudy, CaseStudySection } from './types';
  * Case studies, newest first. Each one is a content file in this folder plus an asset folder,
  * created by copying _template.ts (docs/CONTENT.md). They appear in project lists and at /work/<slug>.
  */
-export const caseStudies: CaseStudy[] = [lixApp];
+export const caseStudies: CaseStudy[] = [gmLive, lixApp];
 
 /** Every page under /work: the case studies plus the template (noindex, never listed). */
 export const workPages: CaseStudy[] = [...caseStudies, template];

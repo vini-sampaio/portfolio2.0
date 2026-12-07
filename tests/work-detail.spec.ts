@@ -8,8 +8,8 @@ test.describe('Work detail template', () => {
       els.map((e) => (e.tagName === 'FIGURE' ? 'image' : e.tagName === 'HEADER' ? 'hero' : e.tagName === 'SECTION' && e.querySelector('h2')?.textContent === 'Other Projects' ? 'others' : e.tagName === 'SECTION' ? 'intro' : e.querySelector('hgroup') ? 'blocks' : 'spacer')),
     );
     expect(kinds).toEqual(['spacer', 'hero', 'image', 'intro', 'blocks', 'image', 'blocks', 'image', 'intro', 'blocks', 'others']);
-    // the real case studies (Lix App so far)
-    await expect(page.getByRole('list', { name: 'Other Projects' }).getByRole('link')).toHaveCount(1);
+    // the real case studies (GM Live Experience and Lix App)
+    await expect(page.getByRole('list', { name: 'Other Projects' }).getByRole('link')).toHaveCount(2);
   });
 
   test('the template is not indexed; unknown studies are a 404', async ({ page }) => {
@@ -31,11 +31,12 @@ test.describe('Work detail template', () => {
     expect(box.width / box.height).toBeCloseTo(2752 / 1536, 1);
   });
 
-  test('homepage project cards: the second leads to Lix App, the others to the template', async ({ page }) => {
+  test('homepage project cards: GM Live Experience, Lix App, then the template', async ({ page }) => {
     await page.goto('/');
     const links = page.locator('#work li a');
-    await expect(links.first()).toHaveAttribute('href', '/work/template');
+    await expect(links.nth(0)).toHaveAttribute('href', '/work/gm-live');
     await expect(links.nth(1)).toHaveAttribute('href', '/work/lix-app');
+    await expect(links.nth(2)).toHaveAttribute('href', '/work/template');
   });
 });
 
@@ -66,6 +67,7 @@ test.describe('Lix App case study', () => {
       'Designing in code',
       'How I used AI',
       'The new Lix',
+      'Other Projects',
     ]);
     await expect(page.locator('main figure img')).toHaveCount(12);
     for (const name of ['Try the app, opens in a new tab', 'Components preview page, opens in a new tab']) {
@@ -85,5 +87,31 @@ test.describe('Lix App case study', () => {
     await card.locator('a').first().click();
     await expect(page).toHaveURL(/\/work\/lix-app$/);
     await expect(page.locator('h1:visible')).toHaveText('Lix App');
+  });
+});
+
+test.describe('GM Live Experience case study', () => {
+  test('hero, chapters in order, images, Medium link, the other study', async ({ page }) => {
+    await page.goto('/work/gm-live');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('GM Live Experience');
+    await expect(page.locator('main header li')).toHaveText(['2025', 'UI / Prototype', 'General Motors']);
+    const chapters = await page.locator('main section h2').allTextContents();
+    expect(chapters.slice(0, 5)).toEqual(['The GM Live Experience', 'User Flows', 'Design System', 'Mockups', 'Appendix: Implementing Closed Captions']);
+    await expect(page.locator('main figure img')).toHaveCount(12);
+    await expect(page.locator('main h3', { hasText: 'Color and contrast' })).toBeVisible();
+    const medium = page.getByRole('link', { name: 'Implementing Closed Captions, opens in a new tab' });
+    await expect(medium).toHaveAttribute('href', /medium\.com/);
+    await expect(medium).toHaveAttribute('target', '_blank');
+    await expect(page.getByRole('list', { name: 'Other Projects' }).getByRole('link')).toHaveAttribute('href', '/work/lix-app');
+  });
+
+  test('the first homepage card opens it', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(800);
+    const card = page.locator('#work li').first();
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('a').first().click();
+    await expect(page).toHaveURL(/\/work\/gm-live$/);
+    await expect(page.locator('h1:visible')).toHaveText('GM Live Experience');
   });
 });

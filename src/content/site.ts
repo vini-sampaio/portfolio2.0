@@ -13,6 +13,8 @@ export const site = {
     // Lab is planned. Set enabled to true when the page exists.
     { id: 'lab', label: 'Lab', href: '/lab', enabled: false },
   ],
+  /** Loading screen (first visit of a session): accessible name of its progress bar. */
+  loading: { label: 'Loading the site', percent: '{n}%' },
   contact: {
     title: 'Say hi!',
     email: 'hi.vinisampaio@gmail.com',

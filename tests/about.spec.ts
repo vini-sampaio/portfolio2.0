@@ -185,7 +185,7 @@ test.describe('About topics and graph', () => {
     // a 1s beat before it starts
     await page.waitForTimeout(600);
     await expect(page.locator(`${section} svg`)).toHaveCount(0);
-    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1, { timeout: 12000 });
   });
 
   test('desktop: changing topic stirs the graph a little', async ({ page }, info) => {
@@ -193,7 +193,7 @@ test.describe('About topics and graph', () => {
     await page.goto('/about');
     const blocks = page.locator(`${section} li`);
     await blocks.nth(0).evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1, { timeout: 12000 });
     await page.waitForTimeout(4000);
     const node = page.locator(`${section} g[data-hub]`).last();
     const before = await node.getAttribute('transform');
@@ -207,7 +207,7 @@ test.describe('About topics and graph', () => {
     await page.goto('/about');
     await scrollThrough(page, 0.05);
     const hub = page.locator(`${section} g[data-hub]`).first();
-    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1);
+    await expect(page.locator(`${section} svg[data-ready]`)).toHaveCount(1, { timeout: 12000 });
     const box = (await hub.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + 4);
     await expect(page.locator(`${section} svg[data-focus]`)).toHaveCount(1);

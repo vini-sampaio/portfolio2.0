@@ -8,7 +8,11 @@ export default defineConfig({
   testMatch: '**/*.spec.ts',
   fullyParallel: true,
   reporter: [['list']],
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    // every test browser is a first visit: switch the loading screen off (tests/loading.spec.ts turns it back on)
+    storageState: { cookies: [], origins: [{ origin: `http://localhost:${PORT}`, localStorage: [{ name: 'site-loading-off', value: '1' }] }] },
+  },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1920, height: 1080 } } },
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },

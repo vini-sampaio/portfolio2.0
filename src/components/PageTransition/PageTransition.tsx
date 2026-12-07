@@ -12,6 +12,41 @@ const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()
 // links to files are downloads, not pages
 const isFile = (path: string) => /\.[a-z0-9]{2,5}$/i.test(path);
 
+// the mounted panel, so other parts of the site (the Loading screen) can play the same transition
+let mountedPanel: HTMLDivElement | null = null;
+let playing = false;
+
+/**
+ * Plays the transition: the panel covers the screen, `underneath` runs (navigate, remove the loading
+ * screen...), then the panel leaves. Reduced motion: a short fade. Resolves when the panel is gone.
+ */
+export async function playPageTransition(underneath: () => void | Promise<void>) {
+  const el = mountedPanel;
+  if (!el || playing) {
+    await underneath();
+    return;
+  }
+  playing = true;
+  const fade = reduced();
+  el.dataset.active = '';
+  if (fade) {
+    el.style.transform = 'none';
+    await animate(el, { opacity: [0, 1] }, { duration: t.fade });
+  } else {
+    el.style.opacity = '1';
+    await animate(el, { y: ['100%', '0%'] }, { duration: t.cover, ease: m.ease.cover });
+  }
+  await underneath();
+  await nextFrame();
+  await nextFrame();
+  if (fade) await animate(el, { opacity: [1, 0] }, { duration: t.fade });
+  else await animate(el, { y: ['0%', '-100%'] }, { duration: t.uncover, ease: m.ease.uncover });
+  delete el.dataset.active;
+  el.style.transform = '';
+  el.style.opacity = '';
+  playing = false;
+}
+
 /**
  * Transition between pages (review, after marimba.design): a black panel slides up from the
  * bottom and covers the screen, the next page renders under it, then the panel keeps going up and
@@ -24,13 +59,19 @@ export function PageTransition() {
   const panel = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const busy = useRef(false);
   // resolves when the new page is in place
   const arrived = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     arrived.current?.();
   }, [pathname]);
+
+  useEffect(() => {
+    mountedPanel = panel.current;
+    return () => {
+      mountedPanel = null;
+    };
+  }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -41,44 +82,22 @@ export function PageTransition() {
       if (url.origin !== window.location.origin || isFile(url.pathname)) return;
       // same page (an anchor or a reload of the same URL): no transition
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-      const el = panel.current;
-      if (!el || busy.current) {
-        if (busy.current) e.preventDefault();
-        return;
-      }
+      if (!panel.current) return;
       e.preventDefault();
-      busy.current = true;
-      void run(el, url.pathname + url.search + url.hash, url.pathname);
-    };
-
-    const run = async (el: HTMLDivElement, href: string, path: string) => {
-      const fade = reduced();
-      el.dataset.active = '';
-      if (fade) {
-        el.style.transform = 'none';
-        await animate(el, { opacity: [0, 1] }, { duration: t.fade });
-      } else {
-        el.style.opacity = '1';
-        await animate(el, { y: ['100%', '0%'] }, { duration: t.cover, ease: m.ease.cover });
-      }
-      // navigate under the panel and wait for the new page (or give up after a while)
-      const done = new Promise<void>((resolve) => {
-        arrived.current = () => {
-          if (window.location.pathname === path) resolve();
-        };
-        setTimeout(resolve, 4000);
+      if (playing) return;
+      const href = url.pathname + url.search + url.hash;
+      void playPageTransition(async () => {
+        // navigate under the panel and wait for the new page (or give up after a while)
+        const done = new Promise<void>((resolve) => {
+          arrived.current = () => {
+            if (window.location.pathname === url.pathname) resolve();
+          };
+          setTimeout(resolve, 4000);
+        });
+        router.push(href);
+        await done;
+        arrived.current = null;
       });
-      router.push(href);
-      await done;
-      arrived.current = null;
-      await nextFrame();
-      await nextFrame();
-      if (fade) await animate(el, { opacity: [1, 0] }, { duration: t.fade });
-      else await animate(el, { y: ['0%', '-100%'] }, { duration: t.uncover, ease: m.ease.uncover });
-      delete el.dataset.active;
-      el.style.transform = '';
-      el.style.opacity = '';
-      busy.current = false;
     };
 
     document.addEventListener('click', onClick, { capture: true });

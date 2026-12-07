@@ -305,6 +305,7 @@
   --z-index-raised: 1;
   --z-index-decoration: 2;
   --z-index-menu: 100;
+  --z-index-loading: 150;
   --z-index-overlay: 200;
   --z-index-skip-link: 300;
   --opacity-disabled: 0.45;
@@ -404,6 +405,8 @@
   --about-topics-word-color: var(--colors-neutral-700);
   --about-topics-dot-color: var(--colors-neutral-1100);
   --about-topics-link-color: var(--colors-neutral-1300);
+  --loading-eye-width: var(--scale-192);
+  --loading-gap: var(--scale-40);
   --about-refs-top: var(--scale-360);
   --about-refs-intro-gap: var(--scale-12);
   --about-refs-bottom: var(--scale-368);
@@ -533,6 +536,8 @@
     --about-cat-2-x: 1.293em;
     --about-cat-2-y: 0.468em;
     --about-cat-2-size: 0.709em;
+    --loading-eye-width: var(--scale-120);
+    --loading-gap: var(--scale-24);
     --about-refs-top: var(--scale-64);
     --about-refs-bottom: var(--scale-64);
     --about-refs-image-size: 1.167em;

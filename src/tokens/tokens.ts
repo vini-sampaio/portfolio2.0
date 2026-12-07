@@ -6,7 +6,7 @@ export const breakpoints = {"desktop":1024} as const;
 
 export const layout = {"contentMax":1312,"fluidReference":1312} as const;
 
-export const zIndex = {"below":-1,"base":0,"raised":1,"decoration":2,"menu":100,"overlay":200,"skipLink":300} as const;
+export const zIndex = {"below":-1,"base":0,"raised":1,"decoration":2,"menu":100,"loading":150,"overlay":200,"skipLink":300} as const;
 
 export const opacity = {"disabled":0.45,"dimmed":0.2} as const;
 
@@ -25,6 +25,7 @@ export const motion = {
   carousel: {"interval":2},
   graph: {"startDelay":1000,"topicNudge":6,"topicAlpha":0.2,"linkDistance":84,"charge":-220,"collide":38,"gravity":0.06,"alphaDecay":0.03},
   references: {"stayMin":3.6,"stayMax":8,"gapMin":0.3,"gapMax":1.4},
+  loading: {"minDuration":1.2,"follow":0.12},
   pageTransition: {"cover":0.6,"uncover":1.3,"fade":0.2},
   reveal: {"distance":32,"amount":0.2},
   smoothScroll: {"lerp":0.12,"wheelMultiplier":1},
@@ -2000,6 +2001,11 @@ export const otherTokens = [
     "group": "z-index",
     "cssVar": "--z-index-menu",
     "value": "100"
+  },
+  {
+    "group": "z-index",
+    "cssVar": "--z-index-loading",
+    "value": "150"
   },
   {
     "group": "z-index",

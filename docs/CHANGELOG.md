@@ -2,6 +2,12 @@
 
 ## 2026-12-07
 
+### Loading screen
+- `Loading` (Figma 500:6458), in the root layout: on the first visit of a browser session a blue screen with the homepage curves, the cursor-following eye and a percentage covers the site while it loads. The count follows the real progress (fonts, eager images, the load event) and takes at least 1.2s; at 100% the page transition covers it, it is removed, and the panel reveals the site. Scrolling is locked meanwhile. Reloads and later pages in the session skip it (an inline script marks `<html data-loaded>` before the first paint); without JavaScript it never shows.
+- `PageTransition` exposes `playPageTransition(underneath)` (used by link clicks and the loading screen).
+- Tokens: `composition.loading` (eye-width, gap), `motion.loading` (min-duration, follow), `z-index.loading` (150, between the menu and the transition panel).
+- Tests run with the loading screen off (`site-loading-off` in localStorage, playwright.config.ts); `tests/loading.spec.ts` checks a real first visit and a reload.
+
 ### About topics: more space above and below
 - Desktop padding above the first topic and below the last 304 to 400 (`about-topics.blocks-padding`, `scale/400`).
 

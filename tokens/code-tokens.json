@@ -30,6 +30,7 @@
     "raised": 1,
     "decoration": 2,
     "menu": 100,
+    "loading": 150,
     "overlay": 200,
     "skip-link": 300
   },
@@ -119,6 +120,11 @@
       "word-color": "{colors/neutral/700}",
       "dot-color": "{colors/neutral/1100}",
       "link-color": "{colors/neutral/1300}"
+    },
+    "loading": {
+      "$comment": "Loading screen (Figma 500:6458, desktop only): the eye (Figma 190 wide, nearest scale/192) above the percentage (Display S), 38 apart (scale/40), centred on the screen. Mobile has no frame: a smaller eye and gap.",
+      "eye-width": { "desktop": "{scale/192}", "mobile": "{scale/120}" },
+      "gap": { "desktop": "{scale/40}", "mobile": "{scale/24}" }
     },
     "about-refs": {
       "$comment": "About personal references (Figma Desktop-about 152:7571, Mobile-about 165:999). Images sit in slots in the statement lines (em of the statement, measured in Figma): slot-N width, inset from the slot start, top from the line top; mobile slots 2 and 4 hang outside the text (width 0). Floating images (desktop only): float-N-x/y is the centre of each image in em of the statement, from the statement's top centre, so they scale with the fluid type. line-height-mobile: Figma overrides Display M to 1.2 (57.6px) on mobile; nearest scale variable.",
@@ -233,6 +239,11 @@
     "carousel": {
       "$comment": "Auto-advancing galleries (About brands): ms each slide stays. Paused on hover, focus and under reduced motion.",
       "interval": 2000
+    },
+    "loading": {
+      "$comment": "Loading screen (Figma 500:6458): the percentage follows the real progress (fonts, eager images, the load event), easing toward it by follow per 60fps frame, and takes at least min-duration ms to reach 100 so it reads as a count. Then the page transition takes over.",
+      "min-duration": 1200,
+      "follow": 0.12
     },
     "page-transition": {
       "$comment": "Page transition (review, after marimba.design): a black panel slides up from the bottom to cover the screen (cover ms, ease.cover = cubic out), the new page renders under it, then it keeps going up and off the top (uncover ms, ease.uncover = cubic in-out). Reduced motion: the panel fades in and out (fade ms) instead of moving.",

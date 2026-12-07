@@ -4,11 +4,15 @@ import '@/styles/tokens.css';
 import '@/styles/typography.css';
 import '@/styles/globals.css';
 import { Footer } from '@/components/Footer';
+import { Loading, loadingScript } from '@/components/Loading';
 import { Menu } from '@/components/Menu';
 import { PageTransition } from '@/components/PageTransition';
 import { site } from '@/content/site';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { monaSans } from './fonts';
+
+// without JavaScript nothing would ever finish loading: no loading screen
+const noScriptStyle = '[data-loading]{display:none!important}';
 
 export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
@@ -17,7 +21,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={monaSans.variable}>
+    <html lang="en" className={monaSans.variable} suppressHydrationWarning>
+      <head>
+        {/* hides the loading screen before the first paint when this session already loaded the site */}
+        <script dangerouslySetInnerHTML={{ __html: loadingScript }} />
+        <noscript>
+          <style>{noScriptStyle}</style>
+        </noscript>
+      </head>
       <body>
         <a className="skip-link" href="#main">
           {site.skipLink}
@@ -27,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
           <Footer />
           <PageTransition />
+          <Loading />
         </MotionProvider>
       </body>
     </html>

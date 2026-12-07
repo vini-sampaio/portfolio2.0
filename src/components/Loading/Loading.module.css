@@ -1,0 +1,43 @@
+/*
+ * Loading (Figma 500:6458). A blue screen above the page (under the page transition panel) with the
+ * homepage signature curves, the eye and the percentage, centred. Every value is a token.
+ * Rendered with the page so it covers from the first paint; hidden before paint when the session
+ * has already loaded once (html[data-loaded], set by loadingScript) and without JavaScript.
+ */
+
+.loading {
+  position: fixed;
+  z-index: var(--z-index-loading);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--background-background-secondary);
+}
+
+:global(html[data-loaded]) .loading {
+  display: none;
+}
+
+/* the page doesn't scroll while it loads */
+:global(html:not([data-loaded])):has(.loading) {
+  overflow: hidden;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--loading-gap);
+}
+
+.eye {
+  width: var(--loading-eye-width);
+}
+
+.percent {
+  composes: type-display-s from global;
+  margin: 0;
+  color: var(--titles-titles-inverted);
+}

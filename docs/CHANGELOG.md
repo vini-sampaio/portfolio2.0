@@ -2,6 +2,9 @@
 
 ## 2026-12-07
 
+### About topics: more space above and below
+- Desktop padding above the first topic and below the last 304 to 400 (`about-topics.blocks-padding`, `scale/400`).
+
 ### About brands gallery
 - Sanofi logo added (Figma 495:6154): eight logos, in the Figma order (row by row): Cadillac, AstraZeneca, Honda, Audi, Whirlpool, Acura, Chevrolet, Sanofi.
 - A logo every 2s (`motion.carousel.interval` 3000 to 2000).

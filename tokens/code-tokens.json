@@ -110,7 +110,7 @@
       "graph-left": "33.5%",
       "blocks-width": "{scale/416}",
       "blocks-gap": "{scale/400}",
-      "blocks-padding": "{scale/304}",
+      "blocks-padding": "{scale/400}",
       "graph-x": "37.4%",
       "graph-width": "64.4%",
       "graph-offset": "{scale/48}",

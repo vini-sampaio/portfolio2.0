@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+### About hero: "10+ years"
+- The statement reads "10+ years designing" (Figma 307:5562). Desktop clock moved to follow the wider "10+" (`about.clock-x` desktop 0.445em to 0.498em), within 1px of Figma relative to the text. The Figma mobile frame still reads "+10"; the site uses "10+" on both (one statement).
+
 ## 2026-12-06
 
 ### Work: Lix App, the first case study

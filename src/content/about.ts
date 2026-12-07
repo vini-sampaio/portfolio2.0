@@ -69,9 +69,9 @@ export const about = {
   hero: {
     title: 'About me',
     /** The statement as read by screen readers (the visual lines are decorative copies). */
-    statement: '+10 years designing. Global brands. 2 cats supervising.',
+    statement: '10+ years designing. Global brands. 2 cats supervising.',
     lines: [
-      { parts: ['+10', { slot: 'clock' }, 'years'], proximity: true },
+      { parts: ['10+', { slot: 'clock' }, 'years'], proximity: true },
       { parts: ['designing'], proximity: true },
       { parts: ['Global', { slot: 'globe' }], tone: 'dark', proximity: true },
       { parts: [{ slot: 'brands' }, 'Brands'], tone: 'dark', proximity: true },

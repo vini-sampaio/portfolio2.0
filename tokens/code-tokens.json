@@ -81,7 +81,7 @@
       "bottom": { "desktop": "{scale/440}", "mobile": "{scale/104}" },
       "line-gap-1": "0.069em", "line-gap-2": "0.281em", "line-gap-3": "0.162em", "line-gap-4": "0.258em",
       "clock-slot": "0.977em",
-      "clock-x": { "desktop": "0.445em", "mobile": "0.472em" },
+      "clock-x": { "desktop": "0.498em", "mobile": "0.472em" },
       "clock-y": { "desktop": "0.469em", "mobile": "0.440em" },
       "clock-size": { "desktop": "0.885em", "mobile": "0.794em" },
       "globe-slot": { "desktop": "0.935em", "mobile": "0.882em" },

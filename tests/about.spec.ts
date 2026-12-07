@@ -4,7 +4,7 @@ test.describe('About hero', () => {
   test('h1 "About me"; the statement is read once as a sentence', async ({ page }) => {
     await page.goto('/about');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('About me');
-    await expect(page.locator('[data-section="about-hero"] .visually-hidden')).toHaveText('+10 years designing. Global brands. 2 cats supervising.');
+    await expect(page.locator('[data-section="about-hero"] .visually-hidden')).toHaveText('10+ years designing. Global brands. 2 cats supervising.');
     // the visual words are hidden from assistive tech
     const visible = await page.locator('[data-section="about-hero"] span[data-line] > span[aria-hidden="true"]').count();
     expect(visible).toBeGreaterThan(5);

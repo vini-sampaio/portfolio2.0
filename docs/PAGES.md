@@ -30,8 +30,10 @@ Sections, top to bottom (Figma): menu, `WorkHero`, full-width image, `WorkIntroS
 |---|---|---|---|
 | GM Live Experience | `/work/gm-live` | Live page vinisampaio.com/gm-live, up to its Projects section | review |
 | Lix App | `/work/lix-app` | Live page vinisampaio.com/lix-app-new, up to its Projects section | review |
+| Audi Vehicle Detail Page | `/work/audi` | Live page vinisampaio.com/audi, up to its Projects section | review |
+| Chevrolet Latin America | `/work/chevrolet-latam` | Live page vinisampaio.com/chevrolet-latam, up to its Projects section | review |
 
-The first homepage card links to GM Live Experience and the second to Lix App; the other cards still lead to the template until their studies exist.
+The first four homepage cards link to GM Live Experience, Lix App, Audi and Chevrolet Latin America; the last two still lead to the template until their studies exist.
 
 ## 3. About `/about`
 

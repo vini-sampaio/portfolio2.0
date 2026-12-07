@@ -60,4 +60,4 @@ Case study options beyond Figma (see docs/DECISIONS.md):
 - A blank line (`\n\n`) in a summary or body splits paragraphs.
 - Homepage cards: a project in `home.work.projects` can take its card from a study (`lixApp.title`, `card.description`, `card.image`, `/work/<slug>`).
 
-First real study: `src/content/work/lix-app.ts`, assets in `assets/work-detail/lix-app/`.
+Studies: `src/content/work/<slug>.ts` with assets in `assets/work-detail/<slug>/` (gm-live, lix-app, audi, chevrolet-latam).

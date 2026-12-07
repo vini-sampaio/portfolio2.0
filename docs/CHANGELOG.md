@@ -2,6 +2,11 @@
 
 ## 2026-12-07
 
+### Work: Audi and Chevrolet Latin America
+- `/work/audi` (Audi Vehicle Detail Page) and `/work/chevrolet-latam` (Chevrolet Latin America) from the live pages (vinisampaio.com/audi, /chevrolet-latam) up to their Projects sections. Content `src/content/work/audi.ts`, `chevrolet-latam.ts`; assets `assets/work-detail/audi/` (6 images, 3 Vimeo stills) and `assets/work-detail/chevrolet-latam/` (7 images, the Vimeo still among them; the live page's sliced mockups joined into one image per page).
+- Homepage cards: GM Live Experience, Lix App, Audi, Chevrolet Latin America, then the two remaining placeholders. Other Projects lists the three other studies.
+- Tests: both pages' content and cards; axe and console on both routes.
+
 ### Work: GM Live Experience
 - `/work/gm-live` from the live page (vinisampaio.com/gm-live) up to its Projects section: copy, 11 images, the Vimeo still as cover, the Medium link. Content `src/content/work/gm-live.ts`, assets `assets/work-detail/gm-live/`.
 - The first homepage card is GM Live Experience; Lix App stays second. Each study lists the other in Other Projects.

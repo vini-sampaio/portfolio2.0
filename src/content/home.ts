@@ -1,6 +1,8 @@
 import type { Suit } from '@/components/CardHomeSkills';
 import type { StaticImageData } from 'next/image';
 import { fpo } from './fpo';
+import { audi } from './work/audi';
+import { chevroletLatam } from './work/chevrolet-latam';
 import { gmLive } from './work/gm-live';
 import { lixApp } from './work/lix-app';
 
@@ -30,8 +32,8 @@ export const home = {
       // the first cards are the real case studies
       { title: gmLive.title, description: gmLive.card.description, href: `/work/${gmLive.slug}`, image: gmLive.card.image as StaticImageData | undefined },
       { title: lixApp.title, description: lixApp.card.description, href: `/work/${lixApp.slug}`, image: lixApp.card.image as StaticImageData | undefined },
-      { title: fpo('Consectetur adipiscing'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
-      { title: fpo('Cras libero orci'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
+      { title: audi.title, description: audi.card.description, href: `/work/${audi.slug}`, image: audi.card.image as StaticImageData | undefined },
+      { title: chevroletLatam.title, description: chevroletLatam.card.description, href: `/work/${chevroletLatam.slug}`, image: chevroletLatam.card.image as StaticImageData | undefined },
       { title: fpo('Facilisis non tristique'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
       { title: fpo('Tincidunt eu nisl'), description: fpo('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.'), href: fpo('/work/template') },
     ],

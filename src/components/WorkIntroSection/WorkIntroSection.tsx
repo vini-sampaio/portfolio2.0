@@ -14,7 +14,7 @@ export type WorkIntroSectionProps = {
   intro: WorkIntroBlock;
   /** Figma "Intro descriptive": H4 title, optional body. */
   detail?: WorkIntroBlock;
-  /** Small images beside the intro, two per row (Figma 588:1604, the Chevrolet flags). */
+  /** Small images beside the intro, in one row (Figma 588:1615, the Chevrolet flags). */
   media?: { image: StaticImageData; alt: string }[];
   /** Added to the accessible name of external links (from content). */
   newTab?: string;

@@ -13,7 +13,7 @@
   gap: var(--gap-xl);
 }
 
-/* With media: the text and the images side by side, in two columns (Figma 588:1604). */
+/* With media: the text and a row of images side by side, in two columns (Figma 588:1604). */
 .withMedia {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -23,7 +23,10 @@
 
 .media {
   display: grid;
-  grid-template-columns: repeat(2, var(--work-media-item-width));
+  /* one row (Figma 588:1615): each image up to item-width, sharing the room when it is short */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--work-media-item-width));
+  align-items: center;
   gap: var(--gap-lg);
   margin: 0;
   padding: 0;

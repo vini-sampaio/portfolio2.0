@@ -5,6 +5,11 @@
   margin: 0;
 }
 
+/* spaceAbove 'xl': extra room above the image. */
+.spaceAboveXl {
+  padding-top: var(--inset-xl);
+}
+
 .image {
   display: block;
   width: 100%;

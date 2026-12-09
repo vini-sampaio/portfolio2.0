@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function Section({ section, first }: { section: CaseStudySection; first: boolean }) {
   // images appear as they scroll in, except the one already on screen at the top
-  if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} appear={!first} />;
+  if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} appear={!first} spaceAbove={section.spaceAbove} />;
   if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} newTab={workDetail.newTab} />;
   return <WorkContentBlocks columns={section.columns} blocks={section.blocks} newTab={workDetail.newTab} />;
 }

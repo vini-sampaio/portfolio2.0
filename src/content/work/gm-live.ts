@@ -37,7 +37,7 @@ export const gmLive: CaseStudy = {
         body: 'The entire user experience was built around a detailed user flow that supported multiple entry points: direct access, scheduled sessions, and email invitations, each generating its own set of paths and edge cases. The flow grew even more complex at the end of the experience, where the approach shifts: users are guided into a shopping funnel and moved toward closer, more targeted communication with the brand.',
       },
     },
-    { type: 'image', image: img.userFlows, alt: 'Part of the user flow: reservation emails, modifying and cancelling a reservation, and the cancel survey' },
+    { type: 'image', image: img.userFlows, spaceAbove: 'xl', alt: 'Part of the user flow: reservation emails, modifying and cancelling a reservation, and the cancel survey' },
     {
       type: 'intro',
       intro: {

@@ -20,7 +20,7 @@ export const gmLive: CaseStudy = {
     image: img.card,
   },
   sections: [
-    { type: 'image', image: img.cover, alt: 'The GMC Live waiting screen on desktop: your tour will start in a moment, focused on the Canyon' },
+    { type: 'video', vimeoId: '1174934539', title: 'GM Live Experience: a live tour on desktop', ratio: '16 / 9' },
     {
       type: 'intro',
       intro: {

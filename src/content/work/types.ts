@@ -9,6 +9,8 @@ export type CaseStudySection =
   | { type: 'image'; image: StaticImageData; alt: string; /** Extra space above the image: inset/xl. */ spaceAbove?: 'xl' }
   /** Several images that appear together when scrolled into view. bleed: full page width, square corners. */
   | { type: 'images'; images: { image: StaticImageData; alt: string }[]; bleed?: boolean; spaceAbove?: 'xl' }
+  /** A Vimeo video in the image frame. ratio: the video's width / height, as CSS aspect-ratio ("16 / 9"). */
+  | { type: 'video'; vimeoId: string; title: string; ratio: string }
   /** work-intro-section: opens a chapter. */
   | { type: 'intro'; intro: WorkIntroBlock; detail?: WorkIntroBlock }
   /** work-content-blocks: 1 to 4 columns of text blocks. */

@@ -19,6 +19,8 @@ for (const path of ['/', '/about', '/work/template', '/work/lix-app', '/work/gm-
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     test(`no console errors or hydration mismatches on ${path} (${reducedMotion})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });
+      // a looping Vimeo video never lets the network go idle: stub the player
+      await page.route('https://player.vimeo.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '' }));
       const errors: string[] = [];
       page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
       page.on('pageerror', (e) => errors.push(e.message));

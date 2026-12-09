@@ -98,7 +98,8 @@ test.describe('GM Live Experience case study', () => {
     await expect(page.locator('main header li')).toHaveText(['2025', 'UI / Prototype', 'General Motors']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters.slice(0, 5)).toEqual(['The GM Live Experience', 'User Flows', 'Design System', 'Mockups', 'Appendix: Implementing Closed Captions']);
-    await expect(page.locator('main figure img')).toHaveCount(12);
+    await expect(page.locator('main figure img')).toHaveCount(11);
+    await expect(page.locator('main figure iframe')).toHaveAttribute('src', /player\.vimeo\.com\/video\/1174934539/);
     await expect(page.locator('main h3', { hasText: 'Color and contrast' })).toBeVisible();
     const medium = page.getByRole('link', { name: 'Implementing Closed Captions, opens in a new tab' });
     await expect(medium).toHaveAttribute('href', /medium\.com/);

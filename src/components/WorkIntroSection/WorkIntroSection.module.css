@@ -23,6 +23,7 @@
 
 .media {
   display: grid;
+
   /* one row (Figma 588:1615): each image up to item-width, sharing the room when it is short */
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, var(--work-media-item-width));

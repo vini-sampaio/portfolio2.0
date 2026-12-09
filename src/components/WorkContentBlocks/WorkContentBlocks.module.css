@@ -1,7 +1,7 @@
 /*
  * work-content-blocks (Figma 126:3344) and _work-content-blocks-card (126:3748). Every value is a token.
  * Desktop: a grid of 2, 3 or 4 equal columns (columns=1 is the two-column grid with one block).
- * Blocks are at most 600 wide and centred vertically in their row. Mobile: a stack, full width.
+ * Blocks are at most 600 wide and sit at the top of their row (Figma centres them; changed on request). Mobile: a stack, full width.
  */
 
 .blocks {
@@ -24,7 +24,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--gap-lg);
   max-width: var(--scale-600);
 }

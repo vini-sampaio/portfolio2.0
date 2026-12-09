@@ -198,3 +198,4 @@ Short log of choices where Figma, the annotations and the rules disagreed, or wh
 | Styling | CSS Modules + generated CSS variables, no Tailwind (same model as the Lix project). |
 | Style guide | `/components` ships to production, noindex, no menu link. |
 | Proposal token | `Accent/accent-orange (Option B proposal)` excluded until decided. |
+| Content block alignment | Blocks side by side align to the top of their row. Figma centres them vertically, which put eyebrows and titles out of line when the bodies differ in length. |

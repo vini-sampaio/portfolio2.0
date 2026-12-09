@@ -203,7 +203,7 @@ export const lixApp: CaseStudy = {
         body: 'Figma got the foundations. The screens were composed directly in code, using the wireframes as reference, and refined until they met my quality bar.',
       },
     },
-    { type: 'image', image: img.designingInCode, alt: 'Lix screens composed in code' },
+    { type: 'image', image: img.designingInCode, spaceAbove: 'xl', alt: 'Lix screens composed in code' },
     {
       type: 'callout',
       callout: {

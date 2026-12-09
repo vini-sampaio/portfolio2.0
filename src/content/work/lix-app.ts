@@ -158,7 +158,7 @@ export const lixApp: CaseStudy = {
         {
           title: 'Growing in code',
           body: "Once screens were built in code, code became the source of truth. New screens needed values Figma didn't have yet, so the rule was simple: never invent a value inline. Add it to tokens.json, regenerate, then use it. The spacing scale grew from 5 to 11 steps, and elevation, motion and opacity groups were added.",
-          link: { label: 'Components preview page', href: 'https://lix-components.vercel.app/#/' },
+          link: { label: 'Components preview page', href: 'https://lix-components.vercel.app/#/', variant: 'secondary' },
         },
       ],
     },

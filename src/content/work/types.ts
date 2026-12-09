@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import type { WorkLinkData } from '@/components/WorkLink';
 import type { WorkContentBlock } from '@/components/WorkContentBlocks';
 import type { WorkIntroBlock } from '@/components/WorkIntroSection';
+import type { WorkCalloutBlock } from '@/components/WorkCallout';
 
 /** One section of a case study page, in page order (Figma Desktop-project 126:3931). */
 export type CaseStudySection =
@@ -11,6 +12,8 @@ export type CaseStudySection =
   | { type: 'images'; images: { image: StaticImageData; alt: string }[]; bleed?: boolean; spaceAbove?: 'xl' }
   /** A Vimeo video in the image frame. ratio: the video's width / height, as CSS aspect-ratio ("16 / 9"). */
   | { type: 'video'; vimeoId: string; title: string; ratio: string }
+  /** how-i-used-ai (Figma 583:1584): an outlined card with a title and text side by side. */
+  | { type: 'callout'; callout: WorkCalloutBlock }
   /** work-intro-section: opens a chapter. */
   | { type: 'intro'; intro: WorkIntroBlock; detail?: WorkIntroBlock }
   /** work-content-blocks: 1 to 4 columns of text blocks. */

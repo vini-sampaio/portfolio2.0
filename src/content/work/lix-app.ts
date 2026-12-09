@@ -108,8 +108,8 @@ export const lixApp: CaseStudy = {
     },
     { type: 'image', image: img.roadmap, alt: 'The build roadmap in FigJam, from the spec to shipping' },
     {
-      type: 'intro',
-      intro: {
+      type: 'callout',
+      callout: {
         title: 'How I used AI',
         body: 'I planned the build with Claude and had it draw the roadmap in FigJam through Figma MCP. Then I used the board to track progress and keep each phase small enough to review.',
       },
@@ -164,8 +164,8 @@ export const lixApp: CaseStudy = {
     },
     { type: 'image', image: img.growingInCode, alt: 'The components preview page of the Lix design system in code' },
     {
-      type: 'intro',
-      intro: {
+      type: 'callout',
+      callout: {
         title: 'How I used AI',
         body: 'Variables came from Figma through Figma MCP, not copied by hand. I wrote two Claude Code skills: sync-figma-tokens re-syncs variables and guards against the traps that broke the pipeline before (lost alpha values, wrong text weights), and export-figma-icon exports icons as token-ready SVGs. Claude must tell me whenever it adds a token, so every addition to the system is reviewed.',
       },
@@ -205,8 +205,8 @@ export const lixApp: CaseStudy = {
     },
     { type: 'image', image: img.designingInCode, alt: 'Lix screens composed in code' },
     {
-      type: 'intro',
-      intro: {
+      type: 'callout',
+      callout: {
         title: 'How I used AI',
         body: 'Spec, tokens and components go in; a working screen comes out. Then the real design work starts: reviewing on the phone, giving specific feedback, and pushing back until it feels right. Claude writes the code; the decisions stay mine.',
       },

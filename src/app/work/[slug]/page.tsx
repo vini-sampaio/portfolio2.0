@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CardWork } from '@/components/CardWork';
 import { MenuSpacer } from '@/components/Menu';
 import { MyWork, myWorkCardSizes } from '@/components/MyWork';
+import { WorkCallout } from '@/components/WorkCallout';
 import { WorkContentBlocks } from '@/components/WorkContentBlocks';
 import { WorkHero } from '@/components/WorkHero';
 import { WorkIntroSection } from '@/components/WorkIntroSection';
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ section, first }: { section: CaseStudySection; first: boolean }) {
   // images appear as they scroll in, except the one already on screen at the top
   if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} appear={!first} spaceAbove={section.spaceAbove} />;
+  if (section.type === 'callout') return <WorkCallout title={section.callout.title} body={section.callout.body} />;
   if (section.type === 'video') return <WorkVideo vimeoId={section.vimeoId} title={section.title} ratio={section.ratio} />;
   if (section.type === 'images') return <WorkImageGroup images={section.images} bleed={section.bleed} spaceAbove={section.spaceAbove} />;
   if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} newTab={workDetail.newTab} />;

@@ -22,6 +22,7 @@ Status: `todo` · `building` · `review` (waiting for your review) · `done`
 | CardWork | card-work | 122:1728 | state (CSS), device | review |
 | WorkHero | Work-Hero | 126:4149 | device | review |
 | WorkIntroSection | work-intro-section | 126:4129 | device | review |
+| WorkCallout | how-i-used-ai | 583:1584 | device | review |
 | WorkContentBlocks | work-content-blocks | 126:3344 | columns, device | review |
 | WorkContentBlocksCard (in WorkContentBlocks/) | _work-content-blocks-card | 126:3748 | device, eyebrow | review |
 | MyWork | My work | 208:2195 | device | review |
@@ -203,3 +204,7 @@ Not a Figma component: the variable-font proximity effect from the hero title an
 ## CarouselDots, useActiveSlide
 
 `<CarouselDots count active tone="blue" | "white" />` with `useActiveSlide(trackRef, count)`: position dots under a scroll-snap row (My work, home skills). Decorative; the active dot is a `scale/32` pill animated by Motion.
+
+## WorkCallout
+
+`<WorkCallout title body />`: Figma how-i-used-ai (583:1584). A section padded `gap/xxl` and `layout/grid-margin`, holding a card with a `scale/1` `Stroke/stroke-tertiary` border, `radius/lg`, padding `inset/xl` (mobile `inset/md`). Desktop: title (H3, h2) and body (Body M, `Body/body-secondary`) in 0.8fr and 1fr columns, `gap/lg` apart; mobile: stacked. Case studies use it through the `callout` section.

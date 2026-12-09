@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- New WorkCallout (Figma how-i-used-ai 583:1584) and `callout` section: an outlined card, H3 title and Body M side by side on desktop, stacked on mobile. Lix's three How I used AI notes use it.
 - Links in chapter intros also hug their label on desktop. Lix's Try the app link in The new Lix is primary, with XL space under it.
 - Lix opens with its Vimeo video (1249150181) instead of the cover still, in the same video section as GM Live.
 - Case study links take an optional Button `variant`; in content blocks the link hugs its label on desktop. GM Live's Medium link is primary.

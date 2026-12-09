@@ -1,0 +1,36 @@
+/* how-i-used-ai (Figma 583:1584). Every value is a token. */
+
+.section {
+  padding: var(--gap-xxl) var(--layout-grid-margin);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: var(--gap-lg);
+  align-items: start;
+  padding: var(--inset-xl);
+  border: var(--scale-1) solid var(--stroke-stroke-tertiary);
+  border-radius: var(--radius-lg);
+}
+
+.title {
+  composes: type-h3 from global;
+  color: var(--titles-titles-primary);
+}
+
+.body {
+  composes: type-body-m from global;
+  color: var(--body-body-secondary);
+
+  /* blank lines in the content split paragraphs */
+  white-space: pre-line;
+}
+
+@media (--mobile) {
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--inset-md);
+  }
+}

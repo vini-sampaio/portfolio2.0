@@ -20,7 +20,7 @@ export const lixApp: CaseStudy = {
   link: tryTheApp,
   card: {
     description: 'How far can one designer take an idea when AI is part of the team? A design system built from scratch with AI tools, ending in a working prototype.',
-    image: img.theNewLix,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The Lix sign in screen on a phone, over a grid of glowing green lines' },

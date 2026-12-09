@@ -61,6 +61,7 @@ import workDetailLixAppFolderOrganization from './work-detail/lix-app/work-detai
 import workDetailLixAppRules from './work-detail/lix-app/work-detail-lix-app-rules.png';
 import workDetailLixAppDesigningInCode from './work-detail/lix-app/work-detail-lix-app-designing-in-code.png';
 import workDetailLixAppTheNewLix from './work-detail/lix-app/work-detail-lix-app-the-new-lix.png';
+import workDetailLixAppCard from './work-detail/lix-app/work-detail-lix-app-card.jpg';
 import workDetailAudiCover from './work-detail/audi/work-detail-audi-cover.jpg';
 import workDetailAudiPersonas from './work-detail/audi/work-detail-audi-personas.jpg';
 import workDetailAudiBenchmark from './work-detail/audi/work-detail-audi-benchmark.jpg';
@@ -141,6 +142,8 @@ export const assets = {
       rules: workDetailLixAppRules,
       designingInCode: workDetailLixAppDesigningInCode,
       theNewLix: workDetailLixAppTheNewLix,
+      /** Homepage and Other Projects card: the sign in screen on a phone in hand. */
+      card: workDetailLixAppCard,
     },
     /** Audi Vehicle Detail Page case study, from the live portfolio page (vinisampaio.com/audi); cover, ui-desktop and ui-mobile are the stills of its Vimeo videos. */
     audi: {

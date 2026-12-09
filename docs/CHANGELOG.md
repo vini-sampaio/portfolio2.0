@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09
+
+- Lix card (homepage and Other Projects) now uses its own image, the sign in screen on a phone in hand (`workDetail.lixApp.card`).
+
 ## 2026-12-07
 
 ### Work: The Bar, Chevrolet EV Showroom, ChefTime, Oliver Press

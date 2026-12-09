@@ -20,7 +20,7 @@ export const audi: CaseStudy = {
     image: img.card,
   },
   sections: [
-    { type: 'image', image: img.cover, alt: 'The Audi Q8 Vehicle Detail Page on desktop: the car on white, its key specs, the price and the purchase buttons' },
+    { type: 'video', vimeoId: '821259527', title: 'The Audi Q8 Vehicle Detail Page on desktop: the car on white, its key specs, the price and the purchase buttons', ratio: '1920 / 895' },
     {
       type: 'intro',
       intro: { title: 'Personas', body: 'Our work was guided by understanding user behaviors, goals, motivations, and pain points.' },

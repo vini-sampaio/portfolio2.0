@@ -126,7 +126,8 @@ test.describe('Audi Vehicle Detail Page case study', () => {
     await expect(page.locator('main header li')).toHaveText(['2022', 'UI / Prototype', 'Audi']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual(['Personas', 'Benchmark Analysis', 'Card Sorting', 'Wireframes', 'Design System', 'UI', 'Other Projects']);
-    await expect(page.locator('main figure img')).toHaveCount(9);
+    await expect(page.locator('main figure img')).toHaveCount(8);
+    await expect(page.locator('main figure iframe')).toHaveAttribute('src', /player\.vimeo\.com\/video\/821259527/);
     await expect(otherProjects(page)).resolves.toEqual(['/work/chevrolet-latam', '/work/the-bar', '/work/chevy-ev']);
   });
 

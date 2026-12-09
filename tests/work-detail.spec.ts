@@ -149,7 +149,8 @@ test.describe('Chevrolet Latin America case study', () => {
     await expect(page.locator('main header li')).toHaveText(['2022', 'UI', 'Chevrolet']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual(['Style Guide', 'Digital Retail Platform', 'Mockups', 'Other Projects']);
-    await expect(page.locator('main figure img')).toHaveCount(7);
+    await expect(page.locator('main figure img')).toHaveCount(6);
+    await expect(page.locator('main figure iframe')).toHaveAttribute('src', /player\.vimeo\.com\/video\/730609408/);
     await expect(otherProjects(page)).resolves.toEqual(['/work/the-bar', '/work/chevy-ev', '/work/cheftime']);
   });
 

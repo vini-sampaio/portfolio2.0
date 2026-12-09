@@ -6,7 +6,7 @@ import type { CaseStudy } from './types';
  * (vinisampaio.com/chevrolet-latam), up to its Projects section, in the same order. Paragraphs the
  * live page runs together are split with a blank line; its em dashes and spaced hyphens become
  * commas or parentheses. "Click here to check the Style Guide." is dropped: it links nowhere on the
- * live page. The Vimeo video appears as its still; the four country flags are left out (small
+ * live page. The Style Guide Vimeo video plays in a video section; the four country flags are left out (small
  * decorative images, the countries are named in the summary); long mockups the live page slices
  * are joined into one image each.
  */
@@ -31,7 +31,7 @@ export const chevroletLatam: CaseStudy = {
         body: "The Chevrolet website runs on a platform called Quantum, so there is a style guide used globally. Before starting the design for Brazil, we scanned the USA and Canada's websites, countries that are close to the client's headquarters and have the most updated components, in order to search what they've been doing and bring it to ours so that we could have more and better components available, expanding our possibilities. After this search, we updated our style guide and this has improved our process and results a lot.",
       },
     },
-    { type: 'image', image: img.styleGuide, alt: 'The font families page of the Chevrolet style guide' },
+    { type: 'video', vimeoId: '730609408', title: 'The Chevrolet style guide: its font families, colors and components', ratio: '16 / 9' },
     {
       type: 'intro',
       intro: {

@@ -74,7 +74,6 @@ import workDetailAudiUiMobile from './work-detail/audi/work-detail-audi-ui-mobil
 import workDetailAudiUiPage from './work-detail/audi/work-detail-audi-ui-page.jpg';
 import workDetailAudiCard from './work-detail/audi/work-detail-audi-card.jpg';
 import workDetailChevroletLatamCover from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-cover.jpg';
-import workDetailChevroletLatamStyleGuide from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-style-guide.jpg';
 import workDetailChevroletLatamWireframes from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-wireframes.jpg';
 import workDetailChevroletLatamMockupsEquinox from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-equinox.jpg';
 import workDetailChevroletLatamMockupsBrazilPerformance from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-performance.png';
@@ -168,10 +167,9 @@ export const assets = {
       /** Homepage and Other Projects card: the Audi Q8 Vehicle Detail Page on a dark background. */
       card: workDetailAudiCard,
     },
-    /** Chevrolet Latin America case study, from the live portfolio page (vinisampaio.com/chevrolet-latam); style-guide is the still of its Vimeo video. The live page slices long mockups: mockups-equinox joins slices 03 to 11, brazil-safety 13 and 14, colombia 15 and 16. */
+    /** Chevrolet Latin America case study, from the live portfolio page (vinisampaio.com/chevrolet-latam); its Style Guide video plays from Vimeo. The live page slices long mockups: mockups-equinox joins slices 03 to 11, brazil-safety 13 and 14, colombia 15 and 16. */
     chevroletLatam: {
       cover: workDetailChevroletLatamCover,
-      styleGuide: workDetailChevroletLatamStyleGuide,
       wireframes: workDetailChevroletLatamWireframes,
       mockupsEquinox: workDetailChevroletLatamMockupsEquinox,
       mockupsBrazilPerformance: workDetailChevroletLatamMockupsBrazilPerformance,

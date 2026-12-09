@@ -3,6 +3,7 @@
 ## 2026-12-09
 
 - Audi opens with its intro video (Vimeo 821259527, 1920 by 895) instead of the cover still.
+- XL space under the text of each Audi chapter (Personas, Benchmark Analysis, Card Sorting, Wireframes, Design System, UI).
 - Lix's Components preview page link is a secondary button.
 - XL space under Lix's Designing in code text.
 - Content blocks side by side now align to the top of their row instead of centring vertically.

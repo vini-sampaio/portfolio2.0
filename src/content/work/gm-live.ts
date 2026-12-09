@@ -17,7 +17,7 @@ export const gmLive: CaseStudy = {
   meta: ['2025', 'UI / Prototype', 'General Motors'],
   card: {
     description: "General Motors' virtual showroom: brand specialists guide customers through every model over live video and chat.",
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The GMC Live waiting screen on desktop: your tour will start in a moment, focused on the Canyon' },

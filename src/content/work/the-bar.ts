@@ -17,7 +17,7 @@ export const theBar: CaseStudy = {
   meta: ['2022', 'UI / UX / Prototype', 'Diageo'],
   card: {
     description: 'A concept liquor e-commerce for Diageo, with the brand and shopping experience tailored to each kind of persona.',
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The Bar home page on desktop: a Blue Friday offer on Johnnie Walker Blue Label, next to a glass of whisky' },

@@ -49,6 +49,7 @@ import workDetailGmLiveMockupsGmc from './work-detail/gm-live/work-detail-gm-liv
 import workDetailGmLiveMockupsBuick from './work-detail/gm-live/work-detail-gm-live-mockups-buick.png';
 import workDetailGmLiveMockupsGmEnergy from './work-detail/gm-live/work-detail-gm-live-mockups-gm-energy.png';
 import workDetailGmLiveClosedCaptions from './work-detail/gm-live/work-detail-gm-live-closed-captions.png';
+import workDetailGmLiveCard from './work-detail/gm-live/work-detail-gm-live-card.jpg';
 import workDetailLixAppCover from './work-detail/lix-app/work-detail-lix-app-cover.jpg';
 import workDetailLixAppDiscovery from './work-detail/lix-app/work-detail-lix-app-discovery.png';
 import workDetailLixAppTools from './work-detail/lix-app/work-detail-lix-app-tools.png';
@@ -71,6 +72,7 @@ import workDetailAudiDesignSystem from './work-detail/audi/work-detail-audi-desi
 import workDetailAudiUiDesktop from './work-detail/audi/work-detail-audi-ui-desktop.jpg';
 import workDetailAudiUiMobile from './work-detail/audi/work-detail-audi-ui-mobile.jpg';
 import workDetailAudiUiPage from './work-detail/audi/work-detail-audi-ui-page.jpg';
+import workDetailAudiCard from './work-detail/audi/work-detail-audi-card.jpg';
 import workDetailChevroletLatamCover from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-cover.jpg';
 import workDetailChevroletLatamStyleGuide from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-style-guide.jpg';
 import workDetailChevroletLatamWireframes from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-wireframes.jpg';
@@ -78,11 +80,13 @@ import workDetailChevroletLatamMockupsEquinox from './work-detail/chevrolet-lata
 import workDetailChevroletLatamMockupsBrazilPerformance from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-performance.png';
 import workDetailChevroletLatamMockupsBrazilSafety from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-safety.png';
 import workDetailChevroletLatamMockupsColombia from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-colombia.png';
+import workDetailChevroletLatamCard from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-card.jpg';
 import workDetailTheBarCover from './work-detail/the-bar/work-detail-the-bar-cover.jpg';
 import workDetailTheBarMenu from './work-detail/the-bar/work-detail-the-bar-menu.jpg';
 import workDetailTheBarMobile from './work-detail/the-bar/work-detail-the-bar-mobile.jpg';
 import workDetailTheBarDesktop from './work-detail/the-bar/work-detail-the-bar-desktop.jpg';
 import workDetailTheBarPalette from './work-detail/the-bar/work-detail-the-bar-palette.jpg';
+import workDetailTheBarCard from './work-detail/the-bar/work-detail-the-bar-card.jpg';
 import workDetailChevyEvCover from './work-detail/chevy-ev/work-detail-chevy-ev-cover.jpg';
 import workDetailChevyEvSitemap from './work-detail/chevy-ev/work-detail-chevy-ev-sitemap.jpg';
 import workDetailChevyEvContentStacks from './work-detail/chevy-ev/work-detail-chevy-ev-content-stacks.jpg';
@@ -90,6 +94,7 @@ import workDetailChevyEvWireframes from './work-detail/chevy-ev/work-detail-chev
 import workDetailChevyEvQuiz from './work-detail/chevy-ev/work-detail-chevy-ev-quiz.jpg';
 import workDetailChevyEvMockups from './work-detail/chevy-ev/work-detail-chevy-ev-mockups.jpg';
 import workDetailChevyEvCharging from './work-detail/chevy-ev/work-detail-chevy-ev-charging.jpg';
+import workDetailChevyEvCard from './work-detail/chevy-ev/work-detail-chevy-ev-card.jpg';
 import workDetailCheftimeCover from './work-detail/cheftime/work-detail-cheftime-cover.jpg';
 import workDetailCheftimeUserFlow from './work-detail/cheftime/work-detail-cheftime-user-flow.png';
 import workDetailCheftimeWireframes from './work-detail/cheftime/work-detail-cheftime-wireframes.jpg';
@@ -97,9 +102,11 @@ import workDetailCheftimeStyleGuide from './work-detail/cheftime/work-detail-che
 import workDetailCheftimeDesktopHome from './work-detail/cheftime/work-detail-cheftime-desktop-home.jpg';
 import workDetailCheftimeDesktopPages from './work-detail/cheftime/work-detail-cheftime-desktop-pages.jpg';
 import workDetailCheftimeMobile from './work-detail/cheftime/work-detail-cheftime-mobile.jpg';
+import workDetailCheftimeCard from './work-detail/cheftime/work-detail-cheftime-card.jpg';
 import workDetailOliverPressCover from './work-detail/oliver-press/work-detail-oliver-press-cover.jpg';
 import workDetailOliverPressHome from './work-detail/oliver-press/work-detail-oliver-press-home.jpg';
 import workDetailOliverPressInternal from './work-detail/oliver-press/work-detail-oliver-press-internal.jpg';
+import workDetailOliverPressCard from './work-detail/oliver-press/work-detail-oliver-press-card.jpg';
 import workDetailTemplateGallery01Fpo from './work-detail/template/work-detail-gallery-01-fpo.jpg';
 
 export const assets = {
@@ -127,6 +134,8 @@ export const assets = {
       mockupsBuick: workDetailGmLiveMockupsBuick,
       mockupsGmEnergy: workDetailGmLiveMockupsGmEnergy,
       closedCaptions: workDetailGmLiveClosedCaptions,
+      /** Homepage and Other Projects card: a Cadillac live tour on a tablet in hand. */
+      card: workDetailGmLiveCard,
     },
     /** Lix App case study, from the live portfolio page (vinisampaio.com/lix-app-new); cover is the still of its Vimeo video. */
     lixApp: {
@@ -156,6 +165,8 @@ export const assets = {
       uiDesktop: workDetailAudiUiDesktop,
       uiMobile: workDetailAudiUiMobile,
       uiPage: workDetailAudiUiPage,
+      /** Homepage and Other Projects card: the Audi Q8 Vehicle Detail Page on a dark background. */
+      card: workDetailAudiCard,
     },
     /** Chevrolet Latin America case study, from the live portfolio page (vinisampaio.com/chevrolet-latam); style-guide is the still of its Vimeo video. The live page slices long mockups: mockups-equinox joins slices 03 to 11, brazil-safety 13 and 14, colombia 15 and 16. */
     chevroletLatam: {
@@ -166,6 +177,8 @@ export const assets = {
       mockupsBrazilPerformance: workDetailChevroletLatamMockupsBrazilPerformance,
       mockupsBrazilSafety: workDetailChevroletLatamMockupsBrazilSafety,
       mockupsColombia: workDetailChevroletLatamMockupsColombia,
+      /** Homepage and Other Projects card: the Bolt EV page on a phone, the car breaking out of the screen. */
+      card: workDetailChevroletLatamCard,
     },
     /** Diageo The Bar case study, from the live portfolio page (vinisampaio.com/the-bar); cover and menu are the stills of its Vimeo videos. The live page slices long mockups: mobile joins slices 01 and 02, desktop 03 to 07. */
     theBar: {
@@ -174,6 +187,8 @@ export const assets = {
       mobile: workDetailTheBarMobile,
       desktop: workDetailTheBarDesktop,
       palette: workDetailTheBarPalette,
+      /** Homepage and Other Projects card: the Blue Friday banner with a Blue Label bottle breaking out of the page. */
+      card: workDetailTheBarCard,
     },
     /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); cover, quiz and charging are the stills of its Vimeo videos. */
     chevyEv: {
@@ -184,6 +199,8 @@ export const assets = {
       quiz: workDetailChevyEvQuiz,
       mockups: workDetailChevyEvMockups,
       charging: workDetailChevyEvCharging,
+      /** Homepage and Other Projects card: the home charging page on a phone, at an angle. */
+      card: workDetailChevyEvCard,
     },
     /** ChefTime case study, from the live portfolio page (vinisampaio.com/cheftime); cover is the still of its Vimeo video. The live page slices long mockups: style-guide joins slices 03 and 04, desktop-home 07 and 08, desktop-pages 09 and 10, mobile 11 to 14. */
     cheftime: {
@@ -194,12 +211,16 @@ export const assets = {
       desktopHome: workDetailCheftimeDesktopHome,
       desktopPages: workDetailCheftimeDesktopPages,
       mobile: workDetailCheftimeMobile,
+      /** Homepage and Other Projects card: the Real Food hero on dark red, with risotto and mushrooms. */
+      card: workDetailCheftimeCard,
     },
     /** Oliver Press case study, from the live portfolio page (vinisampaio.com/oliver-press); cover is the still of its Vimeo video. The live page slices long mockups: home joins slices 01 to 10, internal 11 to 13. */
     oliverPress: {
       cover: workDetailOliverPressCover,
       home: workDetailOliverPressHome,
       internal: workDetailOliverPressInternal,
+      /** Homepage and Other Projects card: the home page framed by colorful brand shapes. */
+      card: workDetailOliverPressCard,
     },
   },
   about: {

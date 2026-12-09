@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Every other card (GM Live, Audi, Chevrolet, The Bar, Chevy EV, ChefTime, Oliver Press) now uses its own square image, `work-detail-<slug>-card.jpg`, registered as `workDetail.<study>.card`.
 - Lix card (homepage and Other Projects) now uses its own image, the sign in screen on a phone in hand (`workDetail.lixApp.card`).
 
 ## 2026-12-07

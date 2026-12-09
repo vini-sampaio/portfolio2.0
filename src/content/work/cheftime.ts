@@ -19,7 +19,7 @@ export const cheftime: CaseStudy = {
   meta: ['2020', 'UI / UX / Prototype', 'Pão de Açúcar'],
   card: {
     description: 'A new website for a food brand in the middle of a rebranding: blog, information source and e-commerce for meals and recipe boxes.',
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The ChefTime home page on desktop: Real food for your all moments, over a plate of mushroom risotto' },

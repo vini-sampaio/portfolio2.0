@@ -17,7 +17,7 @@ export const audi: CaseStudy = {
   meta: ['2022', 'UI / Prototype', 'Audi'],
   card: {
     description: 'A cleaner, more visual Vehicle Detail Page for Audi, built on research to help the brand stand out against North American competitors.',
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The Audi Q8 Vehicle Detail Page on desktop: the car on white, its key specs, the price and the purchase buttons' },

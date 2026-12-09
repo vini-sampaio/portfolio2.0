@@ -17,7 +17,7 @@ export const oliverPress: CaseStudy = {
   meta: ['2020', 'UI / UX / Prototype', 'Personal Project'],
   card: {
     description: 'An institutional website for a Brazilian PR company: a colorful rebrand turned into a fun, diverse and inclusive design.',
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'The Oliver Press home page on desktop: a group of smiling women under the headline about diverse perspectives in communication' },

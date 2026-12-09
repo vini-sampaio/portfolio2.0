@@ -17,7 +17,7 @@ export const chevyEv: CaseStudy = {
   meta: ['2022', 'UI/UX', 'Chevrolet'],
   card: {
     description: 'A support tool for Chevrolet dealers to showcase the EV universe: the electric models, their ecosystem and its benefits.',
-    image: img.cover,
+    image: img.card,
   },
   sections: [
     { type: 'image', image: img.cover, alt: 'Showroom Chevrolet: pages of the EV site on mobile and desktop, laid out at an angle' },

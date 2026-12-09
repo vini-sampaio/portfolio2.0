@@ -344,6 +344,7 @@
   --clock-hour-turn: 43200000ms;
 
   /* Composition (hand-placed Figma layers) */
+  --work-media-item-width: 140px;
   --work-video-width: 80vw;
   --hero-menu-start-min: var(--inset-lg);
   --hero-menu-gap: var(--gap-md);

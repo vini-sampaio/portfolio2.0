@@ -80,6 +80,10 @@ import workDetailChevroletLatamMockupsBrazilPerformance from './work-detail/chev
 import workDetailChevroletLatamMockupsBrazilSafety from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-brazil-safety.png';
 import workDetailChevroletLatamMockupsColombia from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-mockups-colombia.png';
 import workDetailChevroletLatamCard from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-card.jpg';
+import workDetailChevroletLatamFlagBrazil from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-flag-brazil.png';
+import workDetailChevroletLatamFlagArgentina from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-flag-argentina.png';
+import workDetailChevroletLatamFlagColombia from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-flag-colombia.png';
+import workDetailChevroletLatamFlagChile from './work-detail/chevrolet-latam/work-detail-chevrolet-latam-flag-chile.png';
 import workDetailTheBarCover from './work-detail/the-bar/work-detail-the-bar-cover.jpg';
 import workDetailTheBarMenu from './work-detail/the-bar/work-detail-the-bar-menu.jpg';
 import workDetailTheBarMobile from './work-detail/the-bar/work-detail-the-bar-mobile.jpg';
@@ -177,6 +181,8 @@ export const assets = {
       mockupsColombia: workDetailChevroletLatamMockupsColombia,
       /** Homepage and Other Projects card: the Bolt EV page on a phone, the car breaking out of the screen. */
       card: workDetailChevroletLatamCard,
+      /** The four countries of the Digital Retail Platform (Figma 588:1604), 280 by 192. */
+      flags: { brazil: workDetailChevroletLatamFlagBrazil, argentina: workDetailChevroletLatamFlagArgentina, colombia: workDetailChevroletLatamFlagColombia, chile: workDetailChevroletLatamFlagChile },
     },
     /** Diageo The Bar case study, from the live portfolio page (vinisampaio.com/the-bar); cover and menu are the stills of its Vimeo videos. The live page slices long mockups: mobile joins slices 01 and 02, desktop 03 to 07. */
     theBar: {

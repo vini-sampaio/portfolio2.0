@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Intro sections take optional `media`: small images beside the text, two per row, 140 wide (`--work-media-item-width`), stacked under it on mobile. Chevrolet's Digital Retail Platform shows the flags of Brazil, Argentina, Colombia and Chile (Figma 588:1604).
 - Video sections take `spaceAbove` too. XL space under Chevrolet's Style Guide, Digital Retail Platform and Mockups text.
 - Chevrolet's Style Guide chapter plays its Vimeo video (730609408) instead of the still.
 - Fix: scroll reveals now trigger when an element's top is 20% up the screen, not when 20% of the element is visible. Images taller than five screens (Chevrolet's Equinox mockups) never appeared, leaving a huge gap under Mockups.

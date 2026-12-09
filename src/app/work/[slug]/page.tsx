@@ -35,7 +35,7 @@ function Section({ section, first }: { section: CaseStudySection; first: boolean
   if (section.type === 'callout') return <WorkCallout title={section.callout.title} body={section.callout.body} />;
   if (section.type === 'video') return <WorkVideo vimeoId={section.vimeoId} title={section.title} ratio={section.ratio} spaceAbove={section.spaceAbove} />;
   if (section.type === 'images') return <WorkImageGroup images={section.images} bleed={section.bleed} spaceAbove={section.spaceAbove} />;
-  if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} newTab={workDetail.newTab} />;
+  if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} media={section.media} newTab={workDetail.newTab} />;
   return <WorkContentBlocks columns={section.columns} blocks={section.blocks} newTab={workDetail.newTab} />;
 }
 

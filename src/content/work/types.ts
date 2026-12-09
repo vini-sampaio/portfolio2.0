@@ -15,7 +15,7 @@ export type CaseStudySection =
   /** how-i-used-ai (Figma 583:1584): an outlined card with a title and text side by side. */
   | { type: 'callout'; callout: WorkCalloutBlock }
   /** work-intro-section: opens a chapter. */
-  | { type: 'intro'; intro: WorkIntroBlock; detail?: WorkIntroBlock }
+  | { type: 'intro'; intro: WorkIntroBlock; detail?: WorkIntroBlock; /** Small images beside the intro (the Chevrolet flags). */ media?: { image: StaticImageData; alt: string }[] }
   /** work-content-blocks: 1 to 4 columns of text blocks. */
   | { type: 'blocks'; columns: 1 | 2 | 3 | 4; blocks: WorkContentBlock[] };
 

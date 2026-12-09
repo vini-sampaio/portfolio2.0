@@ -23,7 +23,7 @@ test.describe('WorkIntroSection', () => {
     const both = page.locator('[data-demo="work-intro-section"]');
     await expect(both.getByRole('heading', { level: 2 })).toHaveCount(1);
     await expect(both.getByRole('heading', { level: 3 })).toHaveCount(1);
-    const widths = await both.locator('section > div').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+    const widths = await both.locator('section > div > div').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
     for (const w of widths) expect(w).toBeLessThanOrEqual(600);
     const only = page.locator('[data-demo="work-intro-section-intro-only"]');
     await expect(only.getByRole('heading')).toHaveCount(1);

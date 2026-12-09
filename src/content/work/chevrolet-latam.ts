@@ -6,8 +6,8 @@ import type { CaseStudy } from './types';
  * (vinisampaio.com/chevrolet-latam), up to its Projects section, in the same order. Paragraphs the
  * live page runs together are split with a blank line; its em dashes and spaced hyphens become
  * commas or parentheses. "Click here to check the Style Guide." is dropped: it links nowhere on the
- * live page. The Style Guide Vimeo video plays in a video section; the four country flags are left out (small
- * decorative images, the countries are named in the summary); long mockups the live page slices
+ * live page. The Style Guide Vimeo video plays in a video section; the four country flags sit beside the Digital Retail
+ * Platform text (Figma 588:1604); long mockups the live page slices
  * are joined into one image each.
  */
 const img = assets.workDetail.chevroletLatam;
@@ -38,6 +38,12 @@ export const chevroletLatam: CaseStudy = {
         title: 'Digital Retail Platform',
         body: 'With a strategy and Style guide developed, we tested a lot of possibilities in some wireframes to create a standard structure considering it would have to be adapted for each country and its different goals and needs. For this standardization, we set up some rules that have been applied on all car pages to improve the experience in different aspects.',
       },
+      media: [
+        { image: img.flags.brazil, alt: 'Flag of Brazil' },
+        { image: img.flags.argentina, alt: 'Flag of Argentina' },
+        { image: img.flags.colombia, alt: 'Flag of Colombia' },
+        { image: img.flags.chile, alt: 'Flag of Chile' },
+      ],
     },
     { type: 'image', image: img.wireframes, spaceAbove: 'xl', alt: 'Wireframes of the standard car page: the nameplate banner, key attributes, a color picker and the other versions' },
     {

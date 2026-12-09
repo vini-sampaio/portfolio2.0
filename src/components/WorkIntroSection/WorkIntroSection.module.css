@@ -7,6 +7,35 @@
   padding: var(--scale-176) var(--layout-grid-margin) var(--scale-0);
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xl);
+}
+
+/* With media: the text and the images side by side, in two columns (Figma 588:1604). */
+.withMedia {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-grid-gutter-extra);
+  align-items: center;
+}
+
+.media {
+  display: grid;
+  grid-template-columns: repeat(2, var(--work-media-item-width));
+  gap: var(--gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mediaImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .block {
   display: flex;
   flex-direction: column;
@@ -39,6 +68,12 @@
 }
 
 @media (--mobile) {
+  .withMedia {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .section {
     padding-top: var(--scale-80);
   }

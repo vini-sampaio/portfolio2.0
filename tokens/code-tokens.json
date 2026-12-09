@@ -59,6 +59,10 @@
 
   "composition": {
     "$comment": "Layers that Figma places by hand (no auto layout), measured in the Figma frames at 1920 (desktop) and 390 (mobile). Sizes inside text are em of that text, so they scale with it. Emitted as --<group>-<name>.",
+    "work-media": {
+      "$comment": "Small images beside a chapter intro (Figma work-content-blocks 588:1604, the Chevrolet flags): each 140 wide (asked for; Figma 280 at 2x), two per row.",
+      "item-width": "140px"
+    },
     "work-video": {
       "$comment": "Case study video (WorkVideo): its width on the page, centred. Desktop 80% of the screen; mobile keeps the image frame (full width inside the grid gutter).",
       "width": { "desktop": "80vw", "mobile": "100%" }

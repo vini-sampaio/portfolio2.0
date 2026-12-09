@@ -23,7 +23,11 @@ export function WorkContentBlocksCard({ eyebrow, title, body, link, newTab = '' 
         </hgroup>
       ) : null}
       <p className={styles.body}>{body}</p>
-      {link ? <WorkLink {...link} newTab={newTab} /> : null}
+      {link ? (
+        <div className={styles.link}>
+          <WorkLink {...link} newTab={newTab} />
+        </div>
+      ) : null}
     </div>
   );
 }

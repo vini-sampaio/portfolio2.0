@@ -98,7 +98,7 @@ export const gmLive: CaseStudy = {
       blocks: [
         {
           body: 'This project reinforced that accessibility decisions made for a specific feature often carry principles that strengthen the entire product. The full breakdown of our research and design process is available in the original article on Medium:',
-          link: { label: 'Implementing Closed Captions', href: 'https://medium.com/@vinisampaio/implementing-closed-captions-8fc8fd489d65' },
+          link: { label: 'Implementing Closed Captions', href: 'https://medium.com/@vinisampaio/implementing-closed-captions-8fc8fd489d65', variant: 'primary' },
         },
       ],
     },

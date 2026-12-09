@@ -21,13 +21,21 @@ export function WorkIntroSection({ intro, detail, newTab = '', className }: Work
       <div className={styles.block}>
         <h2 className={styles.introTitle}>{intro.title}</h2>
         {intro.body ? <p className={styles.body}>{intro.body}</p> : null}
-        {intro.link ? <WorkLink {...intro.link} newTab={newTab} /> : null}
+        {intro.link ? (
+          <div className={styles.link}>
+            <WorkLink {...intro.link} newTab={newTab} />
+          </div>
+        ) : null}
       </div>
       {detail ? (
         <div className={styles.block}>
           <h3 className={styles.detailTitle}>{detail.title}</h3>
           {detail.body ? <p className={styles.body}>{detail.body}</p> : null}
-          {detail.link ? <WorkLink {...detail.link} newTab={newTab} /> : null}
+          {detail.link ? (
+          <div className={styles.link}>
+            <WorkLink {...detail.link} newTab={newTab} />
+          </div>
+        ) : null}
         </div>
       ) : null}
     </section>

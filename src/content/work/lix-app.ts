@@ -216,9 +216,9 @@ export const lixApp: CaseStudy = {
       intro: {
         title: 'The new Lix',
         body: 'The project is getting real. I set the visual direction, made the product and accessibility calls, and held the quality bar. AI sped up the rest: writing the spec, pulling tokens, and scaffolding components and screens. Together, we moved at a speed one designer couldn’t reach alone.',
-        link: tryTheApp,
+        link: { ...tryTheApp, variant: 'primary' },
       },
     },
-    { type: 'image', image: img.theNewLix, alt: 'Five screens of the new Lix app: scan, discard map, points, sign in and point earned' },
+    { type: 'image', image: img.theNewLix, spaceAbove: 'xl', alt: 'Five screens of the new Lix app: scan, discard map, points, sign in and point earned' },
   ],
 };

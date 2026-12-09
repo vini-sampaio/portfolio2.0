@@ -14,6 +14,12 @@
   max-width: var(--scale-600);
 }
 
+/* The link hugs its label on desktop; on mobile it spans the block. */
+.link {
+  display: flex;
+  align-items: flex-start;
+}
+
 .introTitle {
   composes: type-display-s from global;
   color: var(--titles-titles-primary);
@@ -35,5 +41,10 @@
 @media (--mobile) {
   .section {
     padding-top: var(--scale-80);
+  }
+
+  .link {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

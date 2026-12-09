@@ -45,7 +45,7 @@ export const gmLive: CaseStudy = {
         body: "The GM Live Experience pages existed as separate websites and iframes embedded within each brand's .ca websites, and the design systems for these two products were entirely disconnected. One of my most important contributions during this period was creating and managing the UI Kits used by our internal team. Before this work, design components were broadly inconsistent, and collaboration with developers and the .ca teams involved significant friction.\n\nI began by implementing UI Kits that reflected the visual foundations and components already established on each brand's .ca website, then layered in the exclusive GM Live Experience components built specifically for our product. I also monitored updates to the .ca Design Systems on an ongoing basis to keep our kits in sync.\n\nSince the brands shared many foundational styles, I created a shared variables file covering colors, font sizes, spacing, and corner radii. Each brand's UI Kit was then linked to this foundation file, ensuring all components were built consistently from the same shared base.",
       },
     },
-    { type: 'image', image: img.foundations, alt: 'Shared variables: primitive values and semantic token names mapped to each brand' },
+    { type: 'image', image: img.foundations, spaceAbove: 'xl', alt: 'Shared variables: primitive values and semantic token names mapped to each brand' },
     { type: 'image', image: img.uiKits, alt: 'Pages from the brand UI Kits: typography, iconography, text fields, buttons and the EV savings estimator' },
     {
       type: 'intro',
@@ -54,7 +54,7 @@ export const gmLive: CaseStudy = {
         body: 'The complexity of the user flow required producing a large volume of mockups, each adapted to the specific business goals and user characteristics of individual brands. I also supported the UX research team by building prototypes used in usability testing sessions.',
       },
     },
-    { type: 'image', image: img.mockupsCadillac, alt: 'Cadillac Live mockups on desktop and mobile' },
+    { type: 'image', image: img.mockupsCadillac, spaceAbove: 'xl', alt: 'Cadillac Live mockups on desktop and mobile' },
     { type: 'image', image: img.mockupsChevrolet, alt: 'Chevrolet Live mockups on desktop and mobile' },
     { type: 'image', image: img.mockupsGmc, alt: 'GMC Live mockups on desktop and mobile' },
     { type: 'image', image: img.mockupsBuick, alt: 'Buick Live mockups on desktop and mobile' },
@@ -66,7 +66,7 @@ export const gmLive: CaseStudy = {
         body: 'Toward the end of my time on GM Live Experience, the team took on an additional challenge: integrating closed captions into the platform. Given that the product already served users across multiple brands with distinct visual guidelines, this feature added a meaningful layer of accessibility to the live streaming experience.\n\nThe project introduced a set of constraints unlike anything in our typical design workflow. Captions had to be generated in real time, with a high standard of accuracy to avoid potential legal issues from misspelled words, and adapted to the desktop viewport across all GM brands.\n\nOur process began with a benchmark of leading video conferencing platforms like Microsoft Teams, Google Meet, and Zoom, followed by in-depth desk research focused on accessibility best practices. The key design decisions that came out of this work were:',
       },
     },
-    { type: 'image', image: img.closedCaptions, alt: 'A live tour with closed captions on: two centred lines on a dark background above the controls' },
+    { type: 'image', image: img.closedCaptions, spaceAbove: 'xl', alt: 'A live tour with closed captions on: two centred lines on a dark background above the controls' },
     {
       type: 'blocks',
       columns: 3,

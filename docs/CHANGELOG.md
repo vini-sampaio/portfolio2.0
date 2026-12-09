@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- The case study video is 60% of the screen wide on desktop, centred (`--work-video-width`); mobile keeps the full frame.
 - New `video` section (WorkVideo): a Vimeo player in the image frame, muted autoplay loop with controls, click to play under reduced motion. GM Live opens with its video (Vimeo 1174934539) instead of the cover still.
 - New `images` section (WorkImageGroup): images that appear together on scroll, optionally `bleed` (full page width, square corners). GM Live's foundations and UI kits images use it.
 - Image sections take an optional `spaceAbove: 'xl'` (inset/xl above the image); On GM Live it sits under the text of The GM Live Experience, User Flows, Design System, Mockups and the Appendix.

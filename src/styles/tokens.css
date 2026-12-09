@@ -344,6 +344,7 @@
   --clock-hour-turn: 43200000ms;
 
   /* Composition (hand-placed Figma layers) */
+  --work-video-width: 60vw;
   --hero-menu-start-min: var(--inset-lg);
   --hero-menu-gap: var(--gap-md);
   --hero-lines: 4;
@@ -506,6 +507,7 @@
     --body-s-font-size: var(--scale-12);
     --body-s-line-height: var(--scale-16);
     --frame-unit: calc(100vw / 390);
+    --work-video-width: 100%;
     --hero-menu-start-min: var(--inset-sm);
     --hero-menu-gap: var(--gap-xl);
     --hero-lines: 5;

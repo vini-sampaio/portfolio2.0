@@ -28,7 +28,7 @@ export const gmLive: CaseStudy = {
         body: "GM Live Experience is General Motors' virtual showroom, where brand specialists (Chevrolet, Cadillac, Buick, GMC, and GM Energy) guide customers through each model in the automaker's portfolio. Users can interact with specialists through live video and chat, asking questions and receiving answers in real time. The experience is designed to deepen the user's connection with the brand and nurture them into a potential car buyer.",
       },
     },
-    { type: 'image', image: img.brands, alt: 'The five brands: Chevrolet, Cadillac, GMC, Buick and GM Energy' },
+    { type: 'image', image: img.brands, spaceAbove: 'xl', alt: 'The five brands: Chevrolet, Cadillac, GMC, Buick and GM Energy' },
     { type: 'image', image: img.liveTour, alt: 'A customer on a tablet watching a live EV tour, connected to the specialist presenting the vehicle in the showroom' },
     {
       type: 'intro',

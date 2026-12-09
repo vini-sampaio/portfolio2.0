@@ -2,7 +2,7 @@
 
 ## 2026-12-09
 
-- Image sections take an optional `spaceAbove: 'xl'` (inset/xl above the image); On GM Live it sits under the text of User Flows, Design System, Mockups and the Appendix.
+- Image sections take an optional `spaceAbove: 'xl'` (inset/xl above the image); On GM Live it sits under the text of The GM Live Experience, User Flows, Design System, Mockups and the Appendix.
 - Every other card (GM Live, Audi, Chevrolet, The Bar, Chevy EV, ChefTime, Oliver Press) now uses its own square image, `work-detail-<slug>-card.jpg`, registered as `workDetail.<study>.card`.
 - Lix card (homepage and Other Projects) now uses its own image, the sign in screen on a phone in hand (`workDetail.lixApp.card`).
 

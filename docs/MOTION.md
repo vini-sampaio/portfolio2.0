@@ -18,7 +18,7 @@
 | Spring | snappy (UI state), playful (hover and pops, visible overshoot), gentle (large moves, reveals), land (things thrown into place) | `transitions.*` from `@/motion` |
 | Stagger | tight 0.04s, base 0.08s, loose 0.14s | `stagger('base')` variants |
 | Scale | press 0.96, hover 1.04 | `--motion-scale-*`, `motion.scale.*`, `pop` preset |
-| Reveal | distance 32px, amount 0.2 | `reveal` variants with `inView` |
+| Reveal | distance 32px, appears when its top is 20% up the screen (amount 0.2, as a screen margin) | `reveal` variants with `inView` |
 | Smooth scroll | Lenis lerp 0.12 | MotionProvider |
 
 See and play them all on `/components#motion`.

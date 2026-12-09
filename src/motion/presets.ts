@@ -30,8 +30,12 @@ export const stagger = (gap: keyof typeof m.stagger = 'base'): Variants => ({
   visible: { transition: { staggerChildren: m.stagger[gap] } },
 });
 
-/** Default whileInView options for reveals. */
-export const inView = { once: true, amount: m.reveal.amount } as const;
+/**
+ * Default whileInView options for reveals: an element appears once its top has come
+ * reveal.amount of the way up the screen. Measured against the screen, not the element, so
+ * images taller than the screen still appear (a share of the element could never be in view).
+ */
+export const inView = { once: true, amount: 'some', margin: `0px 0px -${m.reveal.amount * 100}% 0px` } as const;
 
 /** Hover and press micro-interaction with a touch of overshoot. */
 export const pop = {

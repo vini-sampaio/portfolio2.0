@@ -291,7 +291,7 @@
       "slow": 0.24
     },
     "reveal": {
-      "$comment": "Default scroll reveal: distance in px, and how much of the element must be visible.",
+      "$comment": "Default scroll reveal: distance in px, and how far up the screen (share of its height) an element's top must come before it appears.",
       "distance": "{scale/32}",
       "amount": 0.2
     },

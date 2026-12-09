@@ -31,7 +31,7 @@ export const chevroletLatam: CaseStudy = {
         body: "The Chevrolet website runs on a platform called Quantum, so there is a style guide used globally. Before starting the design for Brazil, we scanned the USA and Canada's websites, countries that are close to the client's headquarters and have the most updated components, in order to search what they've been doing and bring it to ours so that we could have more and better components available, expanding our possibilities. After this search, we updated our style guide and this has improved our process and results a lot.",
       },
     },
-    { type: 'video', vimeoId: '730609408', title: 'The Chevrolet style guide: its font families, colors and components', ratio: '16 / 9' },
+    { type: 'video', vimeoId: '730609408', spaceAbove: 'xl', title: 'The Chevrolet style guide: its font families, colors and components', ratio: '16 / 9' },
     {
       type: 'intro',
       intro: {
@@ -39,7 +39,7 @@ export const chevroletLatam: CaseStudy = {
         body: 'With a strategy and Style guide developed, we tested a lot of possibilities in some wireframes to create a standard structure considering it would have to be adapted for each country and its different goals and needs. For this standardization, we set up some rules that have been applied on all car pages to improve the experience in different aspects.',
       },
     },
-    { type: 'image', image: img.wireframes, alt: 'Wireframes of the standard car page: the nameplate banner, key attributes, a color picker and the other versions' },
+    { type: 'image', image: img.wireframes, spaceAbove: 'xl', alt: 'Wireframes of the standard car page: the nameplate banner, key attributes, a color picker and the other versions' },
     {
       type: 'intro',
       intro: {
@@ -50,6 +50,7 @@ export const chevroletLatam: CaseStudy = {
     {
       type: 'image',
       image: img.mockupsEquinox,
+      spaceAbove: 'xl',
       alt: 'The full Equinox 2022 page for Brazil on mobile and desktop, from the banner through design, technology, convenience, safety and performance to the footer, with notes on the decisions: a taller banner that invites scrolling, more car pictures as in the USA and Canada, and three content areas per feature with the rest in a modal',
     },
     { type: 'image', image: img.mockupsBrazilPerformance, alt: 'Brazil: the S10 performance section on desktop and the Onix design section on mobile' },

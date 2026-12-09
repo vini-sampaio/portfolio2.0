@@ -19,12 +19,12 @@ import styles from './WorkVideo.module.css';
  * browser), in a frame that already holds its size. Plays muted on a loop with Vimeo's controls (so it can be paused); with reduced
  * motion it waits for the viewer to press play. dnt: no Vimeo tracking cookies.
  */
-export function WorkVideo({ vimeoId, title, ratio }: { vimeoId: string; title: string; ratio: string }) {
+export function WorkVideo({ vimeoId, title, ratio, spaceAbove }: { vimeoId: string; title: string; ratio: string; spaceAbove?: 'xl' }) {
   const reduce = useSyncExternalStore(subscribe, getReduce, getServerReduce);
   const params = reduce ? 'dnt=1' : 'autoplay=1&muted=1&loop=1&autopause=0&dnt=1';
   const src = reduce === null ? undefined : `https://player.vimeo.com/video/${vimeoId}?${params}`;
   return (
-    <figure className={styles.frame}>
+    <figure className={spaceAbove ? `${styles.frame} ${styles.spaceAboveXl}` : styles.frame}>
       <iframe
         className={styles.video}
         style={{ aspectRatio: ratio }}

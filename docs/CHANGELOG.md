@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Video sections take `spaceAbove` too. XL space under Chevrolet's Style Guide, Digital Retail Platform and Mockups text.
 - Chevrolet's Style Guide chapter plays its Vimeo video (730609408) instead of the still.
 - Fix: scroll reveals now trigger when an element's top is 20% up the screen, not when 20% of the element is visible. Images taller than five screens (Chevrolet's Equinox mockups) never appeared, leaving a huge gap under Mockups.
 - Audi opens with its intro video (Vimeo 821259527, 1920 by 895) instead of the cover still.

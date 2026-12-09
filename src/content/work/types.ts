@@ -11,7 +11,7 @@ export type CaseStudySection =
   /** Several images that appear together when scrolled into view. bleed: full page width, square corners. */
   | { type: 'images'; images: { image: StaticImageData; alt: string }[]; bleed?: boolean; spaceAbove?: 'xl' }
   /** A Vimeo video in the image frame. ratio: the video's width / height, as CSS aspect-ratio ("16 / 9"). */
-  | { type: 'video'; vimeoId: string; title: string; ratio: string }
+  | { type: 'video'; vimeoId: string; title: string; ratio: string; /** Extra space above the video: inset/xl. */ spaceAbove?: 'xl' }
   /** how-i-used-ai (Figma 583:1584): an outlined card with a title and text side by side. */
   | { type: 'callout'; callout: WorkCalloutBlock }
   /** work-intro-section: opens a chapter. */

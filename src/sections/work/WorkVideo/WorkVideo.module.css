@@ -13,3 +13,8 @@
   border: 0;
   border-radius: var(--radius-xl);
 }
+
+/* spaceAbove 'xl': extra room above the video. */
+.spaceAboveXl {
+  padding-top: var(--inset-xl);
+}

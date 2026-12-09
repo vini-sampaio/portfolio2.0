@@ -1,4 +1,4 @@
-/* Work video: centred, composition/work-video width (60% of the screen on desktop), in the work image frame (inset by layout/grid-gutter, radius/xl) around a Vimeo player. */
+/* Work video: centred, composition/work-video width (80% of the screen on desktop), in the work image frame (inset by layout/grid-gutter, radius/xl) around a Vimeo player. */
 
 .frame {
   padding-inline: var(--layout-grid-gutter);

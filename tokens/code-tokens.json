@@ -60,8 +60,8 @@
   "composition": {
     "$comment": "Layers that Figma places by hand (no auto layout), measured in the Figma frames at 1920 (desktop) and 390 (mobile). Sizes inside text are em of that text, so they scale with it. Emitted as --<group>-<name>.",
     "work-video": {
-      "$comment": "Case study video (WorkVideo): its width on the page, centred. Desktop 60% of the screen; mobile keeps the image frame (full width inside the grid gutter).",
-      "width": { "desktop": "60vw", "mobile": "100%" }
+      "$comment": "Case study video (WorkVideo): its width on the page, centred. Desktop 80% of the screen; mobile keeps the image frame (full width inside the grid gutter).",
+      "width": { "desktop": "80vw", "mobile": "100%" }
     },
     "hero": {
       "$comment": "Home hero. The hero fills the screen and the menu plus headline sit vertically centred in it: menu-gap between them (Figma), lines = headline lines (4 desktop, 5 mobile), menu-start-min = the highest the menu may start on short screens (its stick position). The badge and eyes sit in slots inside the headline lines: slot = the gap between the words, inset = from the slot start, top = from the line top. eye-lead hangs left of the word eye (desktop only).",

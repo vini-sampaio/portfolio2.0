@@ -19,3 +19,28 @@ export function WorkImage({ image, alt, priority, appear, spaceAbove }: { image:
     </motion.figure>
   );
 }
+
+/**
+ * A group of images that appear together, as one reveal, when scrolled into view (the first is
+ * the trigger). bleed: full page width with square corners, no gutter inset.
+ */
+export function WorkImageGroup({
+  images,
+  bleed,
+  spaceAbove,
+}: {
+  images: { image: StaticImageData; alt: string }[];
+  bleed?: boolean;
+  spaceAbove?: 'xl';
+}) {
+  const className = [styles.frame, bleed && styles.bleed, spaceAbove && styles.spaceAboveXl].filter(Boolean).join(' ');
+  return (
+    <motion.div className={className} variants={reveal} initial="hidden" whileInView="visible" viewport={inView}>
+      {images.map(({ image, alt }) => (
+        <figure key={image.src} className={styles.groupItem}>
+          <Image src={image} alt={alt} sizes="100vw" placeholder="blur" className={bleed ? styles.imageSquare : styles.image} />
+        </figure>
+      ))}
+    </motion.div>
+  );
+}

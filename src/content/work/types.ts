@@ -7,6 +7,8 @@ import type { WorkIntroBlock } from '@/components/WorkIntroSection';
 export type CaseStudySection =
   /** Full-width image between sections (Figma "image" frame). alt from content; decorative images use ''. */
   | { type: 'image'; image: StaticImageData; alt: string; /** Extra space above the image: inset/xl. */ spaceAbove?: 'xl' }
+  /** Several images that appear together when scrolled into view. bleed: full page width, square corners. */
+  | { type: 'images'; images: { image: StaticImageData; alt: string }[]; bleed?: boolean; spaceAbove?: 'xl' }
   /** work-intro-section: opens a chapter. */
   | { type: 'intro'; intro: WorkIntroBlock; detail?: WorkIntroBlock }
   /** work-content-blocks: 1 to 4 columns of text blocks. */

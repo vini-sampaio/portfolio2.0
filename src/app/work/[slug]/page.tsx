@@ -7,7 +7,7 @@ import { WorkContentBlocks } from '@/components/WorkContentBlocks';
 import { WorkHero } from '@/components/WorkHero';
 import { WorkIntroSection } from '@/components/WorkIntroSection';
 import { type CaseStudySection, caseStudies, workDetail, workPages } from '@/content/work';
-import { WorkImage } from '@/sections/work/WorkImage';
+import { WorkImage, WorkImageGroup } from '@/sections/work/WorkImage';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ section, first }: { section: CaseStudySection; first: boolean }) {
   // images appear as they scroll in, except the one already on screen at the top
   if (section.type === 'image') return <WorkImage image={section.image} alt={section.alt} priority={first} appear={!first} spaceAbove={section.spaceAbove} />;
+  if (section.type === 'images') return <WorkImageGroup images={section.images} bleed={section.bleed} spaceAbove={section.spaceAbove} />;
   if (section.type === 'intro') return <WorkIntroSection intro={section.intro} detail={section.detail} newTab={workDetail.newTab} />;
   return <WorkContentBlocks columns={section.columns} blocks={section.blocks} newTab={workDetail.newTab} />;
 }

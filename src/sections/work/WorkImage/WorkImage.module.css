@@ -16,3 +16,19 @@
   height: auto;
   border-radius: var(--radius-xl);
 }
+
+/* WorkImageGroup: images stacked with no gap, revealed together. */
+.groupItem {
+  margin: 0;
+}
+
+/* bleed: the full page width, no gutter inset. */
+.bleed {
+  padding-inline: 0;
+}
+
+.imageSquare {
+  display: block;
+  width: 100%;
+  height: auto;
+}

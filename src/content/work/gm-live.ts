@@ -45,8 +45,15 @@ export const gmLive: CaseStudy = {
         body: "The GM Live Experience pages existed as separate websites and iframes embedded within each brand's .ca websites, and the design systems for these two products were entirely disconnected. One of my most important contributions during this period was creating and managing the UI Kits used by our internal team. Before this work, design components were broadly inconsistent, and collaboration with developers and the .ca teams involved significant friction.\n\nI began by implementing UI Kits that reflected the visual foundations and components already established on each brand's .ca website, then layered in the exclusive GM Live Experience components built specifically for our product. I also monitored updates to the .ca Design Systems on an ongoing basis to keep our kits in sync.\n\nSince the brands shared many foundational styles, I created a shared variables file covering colors, font sizes, spacing, and corner radii. Each brand's UI Kit was then linked to this foundation file, ensuring all components were built consistently from the same shared base.",
       },
     },
-    { type: 'image', image: img.foundations, spaceAbove: 'xl', alt: 'Shared variables: primitive values and semantic token names mapped to each brand' },
-    { type: 'image', image: img.uiKits, alt: 'Pages from the brand UI Kits: typography, iconography, text fields, buttons and the EV savings estimator' },
+    {
+      type: 'images',
+      bleed: true,
+      spaceAbove: 'xl',
+      images: [
+        { image: img.foundations, alt: 'Shared variables: primitive values and semantic token names mapped to each brand' },
+        { image: img.uiKits, alt: 'Pages from the brand UI Kits: typography, iconography, text fields, buttons and the EV savings estimator' },
+      ],
+    },
     {
       type: 'intro',
       intro: {

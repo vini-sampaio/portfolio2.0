@@ -1,1 +1,1 @@
-export { WorkImage } from './WorkImage';
+export { WorkImage, WorkImageGroup } from './WorkImage';

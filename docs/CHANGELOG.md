@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Lix opens with its Vimeo video (1249150181) instead of the cover still, in the same video section as GM Live.
 - Case study links take an optional Button `variant`; in content blocks the link hugs its label on desktop. GM Live's Medium link is primary.
 - The case study video is 80% of the screen wide on desktop, centred (`--work-video-width`); mobile keeps the full frame.
 - New `video` section (WorkVideo): a Vimeo player in the image frame, muted autoplay loop with controls, click to play under reduced motion. GM Live opens with its video (Vimeo 1174934539) instead of the cover still.

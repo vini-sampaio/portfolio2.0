@@ -70,7 +70,8 @@ test.describe('Lix App case study', () => {
       'The new Lix',
       'Other Projects',
     ]);
-    await expect(page.locator('main figure img')).toHaveCount(12);
+    await expect(page.locator('main figure img')).toHaveCount(11);
+    await expect(page.locator('main figure iframe')).toHaveAttribute('src', /player\.vimeo\.com\/video\/1249150181/);
     for (const name of ['Try the app, opens in a new tab', 'Components preview page, opens in a new tab']) {
       const link = page.getByRole('link', { name }).first();
       await expect(link).toHaveAttribute('target', '_blank');

@@ -23,7 +23,7 @@ export const lixApp: CaseStudy = {
     image: img.card,
   },
   sections: [
-    { type: 'image', image: img.cover, alt: 'The Lix sign in screen on a phone, over a grid of glowing green lines' },
+    { type: 'video', vimeoId: '1249150181', title: 'The Lix app: the sign in screen on a phone, over a grid of glowing green lines', ratio: '16 / 9' },
     {
       type: 'blocks',
       columns: 2,

@@ -45,10 +45,6 @@ export const home = {
     /** Mobile: the group of dots under the cards; each dot is named by its card. */
     dotsLabel: 'Choose a card',
     statement: fpo('Over 10 ears of experience Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non.'),
-    /** Mobile only in Figma. */
-    body: fpo(
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur faucibus dictum tortor. Nam varius, ligula nec scelerisque varius, elit purus tempus ipsum, vestibulum suscipit enim nisl sed risus. Aliquam non placerat nisi. Maecenas elementum accumsan blandit. Sed neque quam, rhoncus a tincidunt id, mattis faucibus ligula.',
-    ),
     cta: 'More About Me',
     ctaHref: '/about',
   },

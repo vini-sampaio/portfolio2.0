@@ -166,9 +166,6 @@
   text-align: center;
 }
 
-.body {
-  display: none;
-}
 
 .about .ctaMobile {
   display: none;
@@ -284,14 +281,6 @@
     text-align: left;
   }
 
-  .body {
-    display: block;
-    color: var(--body-body-inverted);
-    font-size: var(--body-m-font-size);
-    font-weight: var(--body-m-font-weight);
-    line-height: var(--body-m-line-height);
-    letter-spacing: var(--body-m-letter-spacing);
-  }
 
   .about .ctaDesktop {
     display: none;

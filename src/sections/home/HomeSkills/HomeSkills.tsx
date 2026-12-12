@@ -19,7 +19,7 @@ function Artwork({ art }: { art: 'eye' | 'blocks' | 'components' | 'code' }) {
  * Figma: Desktop-home > Hero Image (74:1226), Mobile-home > Skills (133:265) and About (133:266).
  * Desktop: the title's four words and the four skill cards placed on a table (composition tokens
  * --skills-*), then the statement and the About button. Mobile: title, a swipe row of cards,
- * the statement, a paragraph and a full-width button.
+ * the statement and a full-width button (no paragraph, as on desktop).
  * The title is an h2 read once; its visual copies (words, lines) are hidden from assistive tech.
  * Each card tilts toward the pointer (TiltCard).
  */
@@ -52,7 +52,6 @@ export function HomeSkills() {
       </div>
       <div className={styles.about}>
         <p className={styles.statement}>{copy.statement}</p>
-        <p className={styles.body}>{copy.body}</p>
         <Button href={copy.ctaHref} icon="trailing" label={copy.cta} className={styles.ctaDesktop} />
         <Button href={copy.ctaHref} label={copy.cta} className={styles.ctaMobile} />
       </div>

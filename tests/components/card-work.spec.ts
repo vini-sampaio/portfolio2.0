@@ -12,12 +12,12 @@ const lift = (card: import('@playwright/test').Locator) =>
   });
 
 test.describe('CardWork', () => {
-  test('one link covers the card, named by its title, described by the description, no other controls', async ({ page }) => {
+  test('one link covers the card, named by its button label (See + title), described by the description, no other controls', async ({ page }) => {
     await page.goto('/components#component-card-work');
     const card = page.locator('[data-demo="card-work-hover"]');
     const link = card.getByRole('link');
     await expect(link).toHaveCount(1);
-    await expect(link).toHaveAccessibleName('Lorem ipsum dolor');
+    await expect(link).toHaveAccessibleName('See Lorem ipsum dolor');
     await expect(link).toHaveAccessibleDescription(/^Lorem ipsum dolor sit amet/);
     await expect(card.getByRole('button')).toHaveCount(0);
     await expect(card.getByRole('heading', { name: 'Lorem ipsum dolor' })).toBeVisible();

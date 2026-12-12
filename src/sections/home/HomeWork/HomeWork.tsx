@@ -30,7 +30,7 @@ export function HomeWork() {
             title={project.title}
             description={project.description}
             image={('image' in project && project.image) || assets.shared.workCardPhoneFpo}
-            cta={workDetail.cardCta}
+            cta={workDetail.cardCta(project.title)}
             sizes={`${mobile}, ${isWide(i) ? '46vw' : '23vw'}`}
           />
         ))}

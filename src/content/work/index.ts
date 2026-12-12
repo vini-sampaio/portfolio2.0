@@ -1,4 +1,3 @@
-import { fpo } from '../fpo';
 import { template } from './_template';
 import { audi } from './audi';
 import { cheftime } from './cheftime';
@@ -29,6 +28,9 @@ export const workDetail = {
   newTab: 'opens in a new tab',
   /** Title of the My work section at the end of a case study. */
   otherProjects: 'Other Projects',
-  /** Label of the button drawn in each project card (Figma text, to confirm). */
-  cardCta: fpo('More About Me'),
+  /**
+   * Label of the button drawn in each project card, naming the project. It is also the card link's
+   * accessible name, so the visible label and the name always match (WCAG 2.5.3).
+   */
+  cardCta: (title: string) => `See ${title}`,
 } as const;

@@ -112,7 +112,7 @@ export const styleguide = {
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl.',
       descriptionLong:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non tristique ut, tincidunt eu nisl. Curabitur accumsan eget diam eu mollis. Ut auctor pharetra lectus.',
-      cta: 'More About Me',
+      cta: 'See Lorem ipsum dolor',
       href: '/components#component-card-work',
     },
   },

@@ -13,7 +13,7 @@ export type CardWorkProps = {
   description: string;
   /** Static import from assets/index.ts. Decorative: the title names the link. */
   image: StaticImageData;
-  /** Label of the button drawn in the card (icon only on desktop, with the label on mobile). */
+  /** Label of the button drawn in the card (icon only on desktop, with the label on mobile). Also the link's accessible name: name the project ("See Lix App"). */
   cta: string;
   /** next/image sizes. The parent grid knows the real width; pass it from there. */
   sizes?: string;
@@ -28,7 +28,7 @@ const defaultSizes = `(width < ${breakpoints.desktop}px) 100vw, 50vw`;
 
 /**
  * Figma: card-work (122:1728). The whole card is clickable: an empty link covers it, named by the
- * title and described by the description (the accessible card pattern; no nested controls, and the
+ * cta ("See <project>", the label drawn on the button) and described by the description (the accessible card pattern; no nested controls, and the
  * visible text stays plain text). The button is a presentational look-alike.
  *
  * Desktop: the image covers the card (state=default). On hover or keyboard focus it lifts by the
@@ -101,8 +101,8 @@ export function CardWork({
           </div>
         </div>
       </div>
-      {/* The link covers the card: named by the title, described by the description, no text of its own. */}
-      <Link href={href} className={styles.link} aria-labelledby={titleId} aria-describedby={descriptionId} />
+      {/* The link covers the card: named by the cta, described by the description, no text of its own. */}
+      <Link href={href} className={styles.link} aria-label={cta} aria-describedby={descriptionId} />
     </div>
   );
 }

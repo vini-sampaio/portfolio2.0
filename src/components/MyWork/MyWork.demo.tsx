@@ -22,7 +22,7 @@ export function MyWorkDemo({ preview }: { preview?: boolean }) {
               title={project.title}
               description={card.description}
               image={assets.shared.workCardPhoneFpo}
-              cta={workDetail.cardCta}
+              cta={workDetail.cardCta(project.title)}
               sizes={myWorkCardSizes}
               data-force-state={i === 0 ? 'hover' : undefined}
             />

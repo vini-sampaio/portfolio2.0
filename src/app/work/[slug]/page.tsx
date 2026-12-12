@@ -78,7 +78,7 @@ export default async function WorkPage({ params }: Props) {
               title={other.title}
               description={other.card.description}
               image={other.card.image}
-              cta={workDetail.cardCta}
+              cta={workDetail.cardCta(other.title)}
               sizes={myWorkCardSizes}
             />
           ))}

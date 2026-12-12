@@ -14,7 +14,7 @@ export const gmLive: CaseStudy = {
   title: 'GM Live Experience',
   summary:
     "My role in this project was to design all mockups and prototypes, and to manage the UI Kits across multiple brands. This work was grounded in an analysis of business goals and user needs, gathered through usability testing, for each brand within GM Live Experience, a live streaming tool that connects users with specialists to explore each brand's vehicle lineup in depth.",
-  meta: ['2025', 'UI / Prototype', 'General Motors'],
+  meta: ['2025', 'UI/UX / Design System / Prototype', 'General Motors'],
   card: {
     description: "General Motors' virtual showroom: brand specialists guide customers through every model over live video and chat.",
     image: img.card,

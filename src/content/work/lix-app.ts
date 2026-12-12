@@ -16,7 +16,7 @@ export const lixApp: CaseStudy = {
   title: 'Lix App',
   summary:
     'Lix is a personal project I developed together with three other talented designers.\n\nWe first built it in 2019 as the final project for a course. Seven years later, I came back to Lix as an MVP experiment: how far can one designer take an idea when AI is part of the team? It turned into an exercise in building and scaling a design system from scratch with AI tools, and it ended with a working prototype.',
-  meta: ['2026', 'Design Engineer', 'Personal Project'],
+  meta: ['2026', 'UI/UX / Design Engineer', 'Personal Project'],
   link: tryTheApp,
   card: {
     description: 'How far can one designer take an idea when AI is part of the team? A design system built from scratch with AI tools, ending in a working prototype.',

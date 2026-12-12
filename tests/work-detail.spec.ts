@@ -55,7 +55,7 @@ test.describe('Lix App case study', () => {
   test('hero, content from the live page in order, links open in a new tab', async ({ page }) => {
     await page.goto('/work/lix-app');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lix App');
-    await expect(page.locator('main header li')).toHaveText(['2026', 'Design Engineer', 'Personal Project']);
+    await expect(page.locator('main header li')).toHaveText(['2026', 'UI/UX / Design Engineer', 'Personal Project']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual([
       'Discovery',
@@ -96,7 +96,7 @@ test.describe('GM Live Experience case study', () => {
   test('hero, chapters in order, images, Medium link, the other study', async ({ page }) => {
     await page.goto('/work/gm-live');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('GM Live Experience');
-    await expect(page.locator('main header li')).toHaveText(['2025', 'UI / Prototype', 'General Motors']);
+    await expect(page.locator('main header li')).toHaveText(['2025', 'UI/UX / Design System / Prototype', 'General Motors']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters.slice(0, 5)).toEqual(['The GM Live Experience', 'User Flows', 'Design System', 'Mockups', 'Appendix: Implementing Closed Captions']);
     await expect(page.locator('main figure img')).toHaveCount(11);
@@ -171,7 +171,7 @@ for (const study of [
   {
     slug: 'chevy-ev',
     title: 'Chevrolet EV Showroom',
-    meta: ['2022', 'UI/UX', 'Chevrolet'],
+    meta: ['2022', 'UI/UX / Prototype', 'Chevrolet'],
     chapters: ['Information Architecture', 'Content Stacks', 'Wireframes', 'Mockups'],
     images: 5,
     others: ['cheftime', 'oliver-press', 'gm-live'],

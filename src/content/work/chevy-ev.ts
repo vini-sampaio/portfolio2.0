@@ -14,7 +14,7 @@ export const chevyEv: CaseStudy = {
   title: 'Chevrolet EV Showroom',
   summary:
     'Chevrolet Showroom is a 2.0 version of a project designed for two different user groups: car dealers and their customers. Its goal is to serve as a support tool for dealers, helping them showcase and explain the EV universe of Chevrolet. This includes not only electric models but also the broader ecosystem and its associated benefits.\n\nMy role in this project involved creating the UI and making visual decisions, including mockups, prototypes, animations, microinteractions, managing the UI kit, and curating assets. Throughout this process, I collaborated closely with the UX designer and the development team.',
-  meta: ['2022', 'UI/UX', 'Chevrolet'],
+  meta: ['2022', 'UI/UX / Prototype', 'Chevrolet'],
   card: {
     description: 'A support tool for Chevrolet dealers to showcase the EV universe: the electric models, their ecosystem and its benefits.',
     image: img.card,

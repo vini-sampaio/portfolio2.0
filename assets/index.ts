@@ -93,7 +93,6 @@ import workDetailChevyEvContentStacks from "./work-detail/chevy-ev/work-detail-c
 import workDetailChevyEvWireframes from "./work-detail/chevy-ev/work-detail-chevy-ev-wireframes.jpg";
 import workDetailChevyEvQuiz from "./work-detail/chevy-ev/work-detail-chevy-ev-quiz.jpg";
 import workDetailChevyEvMockups from "./work-detail/chevy-ev/work-detail-chevy-ev-mockups.jpg";
-import workDetailChevyEvCharging from "./work-detail/chevy-ev/work-detail-chevy-ev-charging.jpg";
 import workDetailChevyEvCard from "./work-detail/chevy-ev/work-detail-chevy-ev-card.jpg";
 import workDetailCheftimeCover from "./work-detail/cheftime/work-detail-cheftime-cover.jpg";
 import workDetailCheftimeUserFlow from "./work-detail/cheftime/work-detail-cheftime-user-flow.png";
@@ -195,14 +194,13 @@ export const assets = {
       /** Homepage and Other Projects card: the Blue Friday banner with a Blue Label bottle breaking out of the page. */
       card: workDetailTheBarCard,
     },
-    /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); quiz and charging are the stills of its Vimeo videos (the intro video replaces the cover). */
+    /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); quiz is the still of its Vimeo video (the intro and menu videos replace the cover and charging stills). */
     chevyEv: {
       sitemap: workDetailChevyEvSitemap,
       contentStacks: workDetailChevyEvContentStacks,
       wireframes: workDetailChevyEvWireframes,
       quiz: workDetailChevyEvQuiz,
       mockups: workDetailChevyEvMockups,
-      charging: workDetailChevyEvCharging,
       /** Homepage and Other Projects card: the home charging page on a phone, at an angle. */
       card: workDetailChevyEvCard,
     },

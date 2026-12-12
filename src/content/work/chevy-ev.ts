@@ -4,8 +4,8 @@ import type { CaseStudy } from "./types";
 /**
  * Chevrolet EV Showroom. Copy and images from the live portfolio page (vinisampaio.com/chevy-ev),
  * up to its Projects section, in the same order. The two paragraphs the live summary runs together
- * are split with a blank line. The intro Vimeo video plays at the top; the other two appear as their
- * stills (the charger quiz and charging page in Mockups).
+ * are split with a blank line. The intro and menu Vimeo videos play (top, and last in Mockups); the
+ * charger quiz appears as its still.
  */
 const img = assets.workDetail.chevyEv;
 
@@ -83,9 +83,11 @@ export const chevyEv: CaseStudy = {
       alt: "Mockups: the home charging page on desktop with the three charger types, and the incentives and savings estimator pages on mobile",
     },
     {
-      type: "image",
-      image: img.charging,
-      alt: "The home charging page on desktop, Drive with confidence, with its navigation menus open",
+      type: "video",
+      vimeoId: "912383316",
+      ratio: "1920 / 796",
+      title:
+        "The home charging page on desktop, Drive with confidence, with its navigation menus open",
     },
   ],
 };

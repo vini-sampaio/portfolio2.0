@@ -173,7 +173,7 @@ for (const study of [
     title: 'Chevrolet EV Showroom',
     meta: ['2022', 'UI/UX', 'Chevrolet'],
     chapters: ['Information Architecture', 'Content Stacks', 'Wireframes', 'Mockups'],
-    images: 6,
+    images: 5,
     others: ['cheftime', 'oliver-press', 'gm-live'],
   },
   { slug: 'cheftime', title: 'ChefTime', meta: ['2020', 'UI / UX / Prototype', 'Pão de Açúcar'], chapters: [], images: 7, others: ['oliver-press', 'gm-live', 'lix-app'] },

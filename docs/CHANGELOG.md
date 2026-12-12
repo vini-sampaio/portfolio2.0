@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Chevrolet EV Showroom's last image is its menu Vimeo video (912383316); the charging still is deleted.
 - XL space under Chevrolet EV Showroom's Information Architecture text.
 - Chevrolet EV Showroom plays its intro Vimeo video (912329837) instead of the cover still, which is deleted.
 - The Bar's three images below the videos (mobile, desktop, palette) form one group: revealed together, joined with only the outer corners rounded.

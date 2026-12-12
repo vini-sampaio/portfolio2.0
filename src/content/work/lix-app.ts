@@ -22,6 +22,7 @@ export const lixApp: CaseStudy = {
     description: 'How far can one designer take an idea when AI is part of the team? A design system built from scratch with AI tools, ending in a working prototype.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '1249150181', title: 'The Lix app: the sign in screen on a phone, over a grid of glowing green lines', ratio: '16 / 9' },
     {

@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile Lix: every image spans the page with square corners (mobileBleed).
 - Other Projects (every case study): the dots under the cards are buttons too, named by their project, that bring the card into view, as on the home skills. MyWork takes dotLabels and dotsLabel.
 - Mobile GM Live: every image spans the page with square corners. Case studies take `mobileBleed` (sets data-mobile-bleed on <main>; WorkImage drops the gutter and radius on mobile).
 - Mobile About: the references section follows desktop: the intro line, the same wording ("my references are products of my experiences"), white on blue, in Display M with mobile line breaks and four images.

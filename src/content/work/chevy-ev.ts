@@ -38,6 +38,7 @@ export const chevyEv: CaseStudy = {
     {
       type: "image",
       image: img.sitemap,
+      spaceAbove: "xl",
       alt: "The new site map, its pages grouped in color coded branches",
     },
     {

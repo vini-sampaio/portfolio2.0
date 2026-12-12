@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- XL space under Chevrolet EV Showroom's Information Architecture text.
 - Chevrolet EV Showroom plays its intro Vimeo video (912329837) instead of the cover still, which is deleted.
 - The Bar's three images below the videos (mobile, desktop, palette) form one group: revealed together, joined with only the outer corners rounded.
 - The Bar plays its two Vimeo videos (685217854 navigation, 685854579 menu) instead of the stills, with XL space between them and below the second. The stills are deleted.

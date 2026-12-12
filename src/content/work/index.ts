@@ -28,6 +28,8 @@ export const workDetail = {
   newTab: 'opens in a new tab',
   /** Title of the My work section at the end of a case study. */
   otherProjects: 'Other Projects',
+  /** Mobile: the group of dots under the Other Projects cards; each dot is named by its project. */
+  projectDots: 'Choose a project',
   /**
    * Label of the button drawn in each project card, naming the project. It is also the card link's
    * accessible name, so the visible label and the name always match (WCAG 2.5.3).

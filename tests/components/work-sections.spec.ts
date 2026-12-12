@@ -65,8 +65,9 @@ test.describe('MyWork', () => {
     const list = section.getByRole('list', { name: 'Other Projects' });
     await expect(list.getByRole('listitem')).toHaveCount(3);
     await expect(list.getByRole('link')).toHaveCount(3);
-    await expect(section.locator('[data-dots]')).toHaveAttribute('aria-hidden', 'true');
-    await expect(section.locator('[data-dots] > span')).toHaveCount(3);
+    // buttons named by their project (shown on mobile only)
+    const dots = section.locator('[data-dots][aria-label="Choose a project"] button[aria-label]');
+    await expect(dots).toHaveCount(3);
   });
 
   test('desktop: three equal columns; the hovered narrow card keeps the photo covering its width', async ({ page }, info) => {
@@ -89,11 +90,21 @@ test.describe('MyWork', () => {
     await page.goto(preview);
     const track = page.locator('[data-demo="my-work"] ul');
     await track.scrollIntoViewIfNeeded();
-    const dots = page.locator('[data-demo="my-work"] [data-dots] > span');
+    const dots = page.locator('[data-demo="my-work"] [data-dots] > button > span');
     const active = () => dots.evaluateAll((els) => els.findIndex((e) => e.hasAttribute('data-active')));
     await expect.poll(active).toBe(0);
     await track.evaluate((ul) => ul.scrollTo({ left: ul.clientWidth * 2, behavior: 'instant' }));
     await expect.poll(active).toBe(2);
     await expect.poll(() => dots.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))).toEqual([8, 8, 32]);
+  });
+
+  test('mobile: the dots are buttons named by their project that bring the card into view', async ({ page }, info) => {
+    test.skip(!isMobile(info.project.name), 'mobile carousel');
+    await page.goto('/work/gm-live');
+    const buttons = page.getByRole('group', { name: 'Choose a project' }).getByRole('button');
+    await expect(buttons).toHaveCount(3);
+    await buttons.nth(2).scrollIntoViewIfNeeded();
+    await buttons.nth(2).click();
+    await expect(buttons.nth(2)).toHaveAttribute('aria-current', 'true');
   });
 });

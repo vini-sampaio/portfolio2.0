@@ -203,7 +203,7 @@ Not a Figma component: the variable-font proximity effect from the hero title an
 
 ## CarouselDots, useActiveSlide
 
-`<CarouselDots count active tone="blue" | "white" onSelect? labels? label? />` with `useActiveSlide(trackRef, count)`: position dots under a scroll-snap row (My work, home skills). Decorative unless `onSelect` is passed (home skills): then each dot is a button named by `labels[i]`, `aria-current` on the active one, with a 24px target. The active dot is a `scale/32` pill animated by Motion.
+`<CarouselDots count active tone="blue" | "white" onSelect? labels? label? />` with `useActiveSlide(trackRef, count)`: position dots under a scroll-snap row (My work, home skills). Decorative unless `onSelect` is passed (home skills, Other Projects): then each dot is a button named by `labels[i]`, `aria-current` on the active one, with a 24px target. The active dot is a `scale/32` pill animated by Motion.
 
 ## WorkCallout
 

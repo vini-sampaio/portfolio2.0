@@ -14,7 +14,7 @@ export function MyWorkDemo({ preview }: { preview?: boolean }) {
     <>
       {preview ? null : <DemoNote>{copy.note}</DemoNote>}
       <div className={preview ? undefined : styles.sectionFrame} data-demo="my-work">
-        <MyWork title={workDetail.otherProjects}>
+        <MyWork title={workDetail.otherProjects} dotLabels={copy.projects.map((project) => project.title)} dotsLabel={workDetail.projectDots}>
           {copy.projects.map((project, i) => (
             <CardWork
               key={project.title}

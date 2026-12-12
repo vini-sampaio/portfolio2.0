@@ -70,7 +70,7 @@ export default async function WorkPage({ params }: Props) {
         <Section key={i} section={section} first={i === 0} />
       ))}
       {cards.length > 0 ? (
-        <MyWork title={workDetail.otherProjects}>
+        <MyWork title={workDetail.otherProjects} dotLabels={cards.map((other) => other.title)} dotsLabel={workDetail.projectDots}>
           {cards.map((other, i) => (
             <CardWork
               key={i}

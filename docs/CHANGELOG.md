@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile 404: the 404 is larger (scale/120, about 290 wide).
 - New 404 page: on blue, a Display XXL 404 whose 0 is the home hero eye (composition/not-found tokens, in em), the line "This page doesn’t exist, or it moved." and a Back to home button. Copy in site.notFound.
 - Fix: the skill card dots showed on desktop under the hero (CarouselDots' own display won over the hide). Now mobile only.
 - Mobile Audi: no space between the three UI images (desktop keeps XL). Image sections take spaceAbove: 'xl-desktop'.

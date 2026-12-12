@@ -43,3 +43,10 @@
   margin: 0 0 var(--gap-md);
   color: var(--body-body-inverted);
 }
+
+/* mobile: the 404 larger than Display XXL (composition/not-found/code-size-mobile) */
+@media (--mobile) {
+  .code {
+    font-size: var(--not-found-code-size-mobile);
+  }
+}

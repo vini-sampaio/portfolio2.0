@@ -73,7 +73,7 @@ export const curves: Curve[] = [
     id: 'right-signature',
     device: 'mobile',
     edge: 'right',
-    top: 314.9,
+    top: 620,
     width: 59,
     height: 360,
     paint: 'fill',

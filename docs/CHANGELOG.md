@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile home: the right curve moves down (top 314.9 to 620 frame px) so it no longer overlaps the hero headline.
 - Meta: GM Live is UI/UX / Design System / Prototype, Lix UI/UX / Design Engineer, Chevrolet EV Showroom UI/UX / Prototype.
 - Home skill cards: Visual Design shows the eye and UX/UI the linked blocks, exported from Figma (126:1867, 126:1872) upright, at their Figma widths. The kettle artwork is removed.
 - The home always opens at the top (no scroll restored on reload or Back, unless the URL has a #section), and the skill cards wait for the loading screen to go before they can be thrown, so the throw is seen on every load. Loading sets html[data-loaded] and fires `site:loaded` when it goes.

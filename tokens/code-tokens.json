@@ -179,7 +179,7 @@
       "word-4-x": "161px", "word-4-y": "854px",
       "mobile-rotate-odd": "-5.2deg",
       "mobile-rotate-even": "9.35deg",
-      "mobile-even-drop": "{scale/72}",
+      "mobile-even-drop": "{scale/0}",
       "mobile-inset": "{scale/12}",
       "mobile-gap": "{scale/64}"
     }

@@ -470,7 +470,7 @@
   --skills-word-4-y: 854px;
   --skills-mobile-rotate-odd: -5.2deg;
   --skills-mobile-rotate-even: 9.35deg;
-  --skills-mobile-even-drop: var(--scale-72);
+  --skills-mobile-even-drop: var(--scale-0);
   --skills-mobile-inset: var(--scale-12);
   --skills-mobile-gap: var(--scale-64);
 }

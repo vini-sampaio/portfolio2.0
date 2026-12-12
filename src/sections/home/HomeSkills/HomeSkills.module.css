@@ -242,7 +242,7 @@
   .dots {
     display: flex;
     justify-content: center;
-    margin-top: var(--gap-xl);
+    margin-top: var(--gap-md);
   }
 
   .cards::-webkit-scrollbar {

@@ -67,7 +67,7 @@ export const audi: CaseStudy = {
       },
     },
     { type: 'image', image: img.uiDesktop, spaceAbove: 'xl', alt: 'The Audi A7 Sportback Vehicle Detail Page on desktop, with a 3D view of the car' },
-    { type: 'image', image: img.uiMobile, spaceAbove: 'xl', alt: 'The Audi e-tron GT on mobile: the exterior gallery, the vehicle details and a full screen image' },
-    { type: 'image', image: img.uiPage, spaceAbove: 'xl', alt: 'The full Vehicle Detail Page on desktop: the car and price, similar vehicles to compare, and a satisfaction survey' },
+    { type: 'image', image: img.uiMobile, spaceAbove: 'xl-desktop', alt: 'The Audi e-tron GT on mobile: the exterior gallery, the vehicle details and a full screen image' },
+    { type: 'image', image: img.uiPage, spaceAbove: 'xl-desktop', alt: 'The full Vehicle Detail Page on desktop: the car and price, similar vehicles to compare, and a satisfaction survey' },
   ],
 };

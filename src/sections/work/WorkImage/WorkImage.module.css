@@ -10,6 +10,13 @@
   padding-top: var(--inset-xl);
 }
 
+/* spaceAbove 'xl-desktop': the same room on desktop only; on mobile the image touches the one above. */
+@media (--desktop) {
+  .spaceAboveXlDesktop {
+    padding-top: var(--inset-xl);
+  }
+}
+
 .image {
   display: block;
   width: 100%;

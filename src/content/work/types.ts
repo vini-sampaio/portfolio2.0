@@ -7,7 +7,7 @@ import type { WorkCalloutBlock } from '@/components/WorkCallout';
 /** One section of a case study page, in page order (Figma Desktop-project 126:3931). */
 export type CaseStudySection =
   /** Full-width image between sections (Figma "image" frame). alt from content; decorative images use ''. */
-  | { type: 'image'; image: StaticImageData; alt: string; /** Extra space above the image: inset/xl. */ spaceAbove?: 'xl' }
+  | { type: 'image'; image: StaticImageData; alt: string; /** Extra space above the image: inset/xl ('xl-desktop': desktop only). */ spaceAbove?: 'xl' | 'xl-desktop' }
   /** Several images that appear together when scrolled into view. bleed: full page width, square corners. */
   | { type: 'images'; images: { image: StaticImageData; alt: string }[]; bleed?: boolean; spaceAbove?: 'xl' }
   /** A Vimeo video in the image frame. ratio: the video's width / height, as CSS aspect-ratio ("16 / 9"). */

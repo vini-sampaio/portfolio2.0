@@ -97,6 +97,7 @@ import workDetailChevyEvCard from "./work-detail/chevy-ev/work-detail-chevy-ev-c
 import workDetailCheftimeUserFlow from "./work-detail/cheftime/work-detail-cheftime-user-flow.png";
 import workDetailCheftimeWireframes from "./work-detail/cheftime/work-detail-cheftime-wireframes.jpg";
 import workDetailCheftimeStyleGuide from "./work-detail/cheftime/work-detail-cheftime-style-guide.jpg";
+import workDetailCheftimeDesktopHomeTop from "./work-detail/cheftime/work-detail-cheftime-desktop-home-top.jpg";
 import workDetailCheftimeDesktopHome from "./work-detail/cheftime/work-detail-cheftime-desktop-home.jpg";
 import workDetailCheftimeDesktopPages from "./work-detail/cheftime/work-detail-cheftime-desktop-pages.jpg";
 import workDetailCheftimeMobile from "./work-detail/cheftime/work-detail-cheftime-mobile.jpg";
@@ -208,6 +209,8 @@ export const assets = {
       userFlow: workDetailCheftimeUserFlow,
       wireframes: workDetailCheftimeWireframes,
       styleGuide: workDetailCheftimeStyleGuide,
+      /** The top of the desktop home page: the hero, what we do and how to buy it. */
+      desktopHomeTop: workDetailCheftimeDesktopHomeTop,
       desktopHome: workDetailCheftimeDesktopHome,
       desktopPages: workDetailCheftimeDesktopPages,
       mobile: workDetailCheftimeMobile,

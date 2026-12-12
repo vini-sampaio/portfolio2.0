@@ -60,6 +60,10 @@ export const cheftime: CaseStudy = {
           alt: "The style guide: orange, dark red and greyscale palettes, three font families with their weights, and primary and secondary buttons",
         },
         {
+          image: img.desktopHomeTop,
+          alt: "The top of the desktop home page: Real food for your all moments over a mushroom risotto, what we do (to cook, just to warm up, ready to eat) and how to buy it",
+        },
+        {
           image: img.desktopHome,
           alt: "The end of the desktop home page: articles and recipes, the newsletter sign up and the footer",
         },

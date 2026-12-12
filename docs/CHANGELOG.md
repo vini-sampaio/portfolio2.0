@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- ChefTime: the top of the desktop home page (`work-detail-cheftime-desktop-home-top.jpg`) joins the image group, above the end of the home page.
 - ChefTime's six images below The Problem and The Solution form one group: revealed together, joined with only the outer corners rounded.
 - ChefTime plays its home page Vimeo video (695262900) instead of the cover still, which is deleted.
 - Chevrolet EV Showroom's last image is its menu Vimeo video (912383316); the charging still is deleted.

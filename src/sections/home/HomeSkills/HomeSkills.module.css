@@ -164,6 +164,7 @@
   composes: type-h2 from global;
   color: var(--titles-titles-inverted);
   text-align: center;
+  text-wrap: balance;
 }
 
 
@@ -277,8 +278,10 @@
     margin-top: var(--scale-64);
   }
 
+  /* seven lines on mobile, past what balance handles: pretty keeps the last word company */
   .statement {
     text-align: left;
+    text-wrap: pretty;
   }
 
 

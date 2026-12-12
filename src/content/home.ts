@@ -1,6 +1,5 @@
 import type { Suit } from '@/components/CardHomeSkills';
 import type { StaticImageData } from 'next/image';
-import { fpo } from './fpo';
 import { caseStudies } from './work';
 
 /** A headline line: text, or a slot where the hero places a graphic (the text around keeps its spaces as in Figma). */
@@ -44,7 +43,7 @@ export const home = {
     listLabel: 'Skills',
     /** Mobile: the group of dots under the cards; each dot is named by its card. */
     dotsLabel: 'Choose a card',
-    statement: fpo('Over 10 ears of experience Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non.'),
+    statement: 'Over a decade crafting digital products for global brands, with an eye for visual detail and the skills to ship in code.',
     cta: 'More About Me',
     ctaHref: '/about',
   },

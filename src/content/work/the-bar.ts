@@ -19,6 +19,7 @@ export const theBar: CaseStudy = {
     description: 'A concept liquor e-commerce for Diageo, with the brand and shopping experience tailored to each kind of persona.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '685217854', title: 'The Bar home page on desktop: a Blue Friday offer on Johnnie Walker Blue Label, next to a glass of whisky', ratio: '1920 / 920' },
     { type: 'video', vimeoId: '685854579', title: 'The menu prototype on desktop, over the Blue Friday banner', ratio: '1920 / 896', spaceAbove: 'xl' },

@@ -19,6 +19,7 @@ export const oliverPress: CaseStudy = {
     description: 'An institutional website for a Brazilian PR company: a colorful rebrand turned into a fun, diverse and inclusive design.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '682954283', ratio: '16 / 9', title: 'The Oliver Press home page on desktop: a group of smiling women under the headline about diverse perspectives in communication' },
     {

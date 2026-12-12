@@ -19,6 +19,7 @@ export const audi: CaseStudy = {
     description: 'A cleaner, more visual Vehicle Detail Page for Audi, built on research to help the brand stand out against North American competitors.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '821259527', title: 'The Audi Q8 Vehicle Detail Page on desktop: the car on white, its key specs, the price and the purchase buttons', ratio: '1920 / 895' },
     {

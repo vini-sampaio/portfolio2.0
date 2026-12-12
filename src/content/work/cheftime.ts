@@ -21,6 +21,7 @@ export const cheftime: CaseStudy = {
     description: 'A new website for a food brand in the middle of a rebranding: blog, information source and e-commerce for meals and recipe boxes.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '695262900', ratio: '1920 / 920', title: 'The ChefTime home page on desktop: Real food for your all moments, over a plate of mushroom risotto' },
     {

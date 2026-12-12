@@ -19,6 +19,7 @@ export const chevyEv: CaseStudy = {
     description: 'A support tool for Chevrolet dealers to showcase the EV universe: the electric models, their ecosystem and its benefits.',
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '912329837', title: 'Showroom Chevrolet: pages of the EV site on mobile and desktop, laid out at an angle', ratio: '1920 / 800' },
     {

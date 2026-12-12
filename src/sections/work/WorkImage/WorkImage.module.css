@@ -51,7 +51,7 @@
   }
 
   :global([data-mobile-bleed]) .image,
-  :global([data-mobile-bleed]) .imageJoined {
-    border-radius: 0;
+  :global([data-mobile-bleed]) .groupItem .imageJoined {
+    border-radius: var(--radius-none);
   }
 }

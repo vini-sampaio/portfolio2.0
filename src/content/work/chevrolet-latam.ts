@@ -22,6 +22,7 @@ export const chevroletLatam: CaseStudy = {
     description: "Chevrolet's Digital Retail Platform: one car page structure, designed for Brazil and adapted for Colombia, Chile and Argentina.",
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'image', image: img.cover, alt: 'The Chevrolet Equinox car page on three phones' },
     {

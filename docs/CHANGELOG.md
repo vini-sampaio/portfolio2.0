@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile: Audi, Chevrolet Latin America, The Bar, Chevrolet EV Showroom, ChefTime and Oliver Press images span the page with square corners too (mobileBleed), image groups included. Every case study now uses it.
 - Mobile: work videos have smaller corners (radius/md, 16) on every case study.
 - Mobile Lix: every image spans the page with square corners (mobileBleed).
 - Other Projects (every case study): the dots under the cards are buttons too, named by their project, that bring the card into view, as on the home skills. MyWork takes dotLabels and dotsLabel.

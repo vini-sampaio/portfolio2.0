@@ -42,7 +42,7 @@ export function HomeSkills() {
             {word}
           </span>
         ))}
-        <SkillsCards label={copy.listLabel}>
+        <SkillsCards label={copy.listLabel} dotLabels={home.skills.map((skill) => skill.label)} dotsLabel={copy.dotsLabel}>
           {home.skills.map((skill) => (
             <CardHomeSkills key={skill.label} label={skill.label} suit={skill.suit}>
               <Artwork art={skill.art} />

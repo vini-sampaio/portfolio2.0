@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile home: the skill card dots are buttons (named by their card, aria-current on the active one, 24px targets, so the dots sit 16 apart) that scroll their card into view. CarouselDots takes optional onSelect, labels and label; without them it stays decorative (My work). The swipe row has more room on top, so the tilted cards are no longer clipped.
 - Mobile home: the skill cards sit level (even-card drop 72 to 0) and the dots move up under them, 16 below the row.
 - Fix: the home skill cards restack when you come Back from a case study (Next keeps the page alive with cacheComponents, so the thrown state used to stay). A reload opens at the top through `homeScrollScript` in <head> (scroll restoration off on the home page), not by scrolling up after load. The loading screen now blocks wheel and touch scrolling while it shows.
 - Mobile home: the skill cards swipe row has position dots under it (CarouselDots, white, as in My work on About), following the card in view. The row no longer pulls the next content up, so the dots clear the lowest card.

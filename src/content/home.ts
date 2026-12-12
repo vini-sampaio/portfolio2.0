@@ -42,6 +42,8 @@ export const home = {
     words: ['The', 'cards', 'in my', 'hand'],
     lines: ['The cards', 'in my hand'],
     listLabel: 'Skills',
+    /** Mobile: the group of dots under the cards; each dot is named by its card. */
+    dotsLabel: 'Choose a card',
     statement: fpo('Over 10 ears of experience Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras libero orci, facilisis non.'),
     /** Mobile only in Figma. */
     body: fpo(

@@ -189,6 +189,9 @@
     --_track-inset: calc(var(--inset-md) + var(--skills-mobile-inset));
     --_overflow: var(--scale-24);
 
+    /* room above the row for the tilted cards' raised corners */
+    --_track-top: calc(var(--skills-mobile-inset) + var(--_overflow));
+
     padding-inline: var(--inset-md);
   }
 
@@ -228,7 +231,7 @@
     grid-auto-columns: var(--scale-280);
     grid-auto-flow: column;
     gap: var(--skills-mobile-gap);
-    padding-top: var(--skills-mobile-inset);
+    padding-top: var(--_track-top);
     padding-bottom: var(--_overflow);
     padding-inline: var(--_track-inset);
     margin-inline: var(--_bleed);

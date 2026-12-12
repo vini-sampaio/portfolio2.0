@@ -7,6 +7,7 @@
 }
 
 .dot {
+  display: block;
   width: var(--scale-8);
   height: var(--scale-8);
   background: var(--surface-surface-secondary);
@@ -18,4 +19,29 @@
 
 .dot[data-active] {
   width: var(--scale-32);
+}
+
+/* Buttons: a 24px target around each dot (WCAG 2.5.8), so the dots sit 16 apart instead of 8. */
+.dots[data-interactive] {
+  gap: var(--gap-none);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  min-width: var(--scale-24);
+  height: var(--scale-24);
+  padding: var(--gap-none) var(--gap-sm);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--button-focus-ring-default);
+}
+
+.dots[data-tone='white'] .button:focus-visible {
+  outline-color: var(--button-focus-ring-inverse);
 }

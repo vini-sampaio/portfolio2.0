@@ -13,9 +13,9 @@ import { TiltCard } from './TiltCard';
  * their places once the table scrolls into view (data-thrown; the movement is CSS, see the module).
  * So the throw plays on every load, the home always opens at the top (no scroll restored on reload
  * or Back, unless the URL has a #section; see homeScroll.ts), and the cards wait for the loading screen.
- * Mobile: a swipe row with position dots under it (decorative, as in My work).
+ * Mobile: a swipe row with position dots under it; each dot is a button that brings its card into view.
  */
-export function SkillsCards({ label, children }: { label: string; children: ReactNode }) {
+export function SkillsCards({ label, dotLabels, dotsLabel, children }: { label: string; dotLabels: string[]; dotsLabel: string; children: ReactNode }) {
   const track = useRef<HTMLUListElement>(null);
   const items = Children.toArray(children);
   const [thrown, setThrown] = useState(false);
@@ -64,6 +64,12 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
     };
   }, []);
 
+  const select = (index: number) => {
+    const slide = track.current?.children[index] as HTMLElement | undefined;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slide?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+  };
+
   return (
     <>
       {/* focusable so keyboard users can scroll the mobile row with the arrow keys (the cards aren't links) */}
@@ -76,7 +82,7 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
           </li>
         ))}
       </ul>
-      <CarouselDots className={styles.dots} count={items.length} active={active} tone="white" />
+      <CarouselDots className={styles.dots} count={items.length} active={active} tone="white" onSelect={select} labels={dotLabels} label={dotsLabel} />
     </>
   );
 }

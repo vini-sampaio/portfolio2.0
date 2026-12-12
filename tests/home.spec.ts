@@ -218,3 +218,15 @@ test('the Work link lands with the My work title just under the menu', async ({ 
     });
   await expect.poll(gap, { timeout: 5000 }).toBe(16);
 });
+
+test('mobile: the skill dots are buttons that bring their card into view', async ({ page }, info) => {
+  test.skip(!isMobile(info.project.name), 'mobile swipe row');
+  await page.goto('/');
+  const dots = page.getByRole('group', { name: 'Choose a card' }).getByRole('button');
+  await expect(dots).toHaveCount(4);
+  await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+  await dots.nth(2).click();
+  await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
+  const box = await dots.nth(2).boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(24);
+});

@@ -18,3 +18,10 @@
 .spaceAboveXl {
   padding-top: var(--inset-xl);
 }
+
+/* mobile: smaller corners (radius/md), on every case study */
+@media (--mobile) {
+  .video {
+    border-radius: var(--radius-md);
+  }
+}

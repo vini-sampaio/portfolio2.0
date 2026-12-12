@@ -17,7 +17,7 @@ export const chevroletLatam: CaseStudy = {
   title: "Chevrolet Latin America",
   summary:
     "Chevrolet is the client I've worked with the longest, for years. My team has implemented numerous important projects focused on chevrolet.com.br and CRM strategies. Over 2020 and 2021, as the UI lead on this account, I’ve dedicated my attention almost exclusively to the website, developing projects side by side with UX, UX writing, and planning professionals, an amazing team. Notable projects include the e-commerce platform, which we implemented on the global platform in several South American countries, and the DRP (Digital Retail Platform), which I’ve been closely involved with from the beginning in all phases.\n\nThe DRP project, first implemented in Brazil and then in Colombia, Chile, and Argentina, was an evolution of the website to adapt it to accommodate the new e-commerce. The web flow, texts, UI (which I led) and all other aspects were designed to enhance the user experience and improve e-commerce performance.",
-  meta: ["2022", "UI", "Chevrolet"],
+  meta: ["2022", "UI/UX", "Chevrolet"],
   card: {
     description:
       "Chevrolet's Digital Retail Platform: one car page structure, designed for Brazil and adapted for Colombia, Chile and Argentina.",

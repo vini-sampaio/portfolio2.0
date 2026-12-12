@@ -146,7 +146,7 @@ test.describe('Chevrolet Latin America case study', () => {
   test('hero, chapters in order, images, the other studies', async ({ page }) => {
     await page.goto('/work/chevrolet-latam');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chevrolet Latin America');
-    await expect(page.locator('main header li')).toHaveText(['2022', 'UI', 'Chevrolet']);
+    await expect(page.locator('main header li')).toHaveText(['2022', 'UI/UX', 'Chevrolet']);
     const chapters = await page.locator('main section h2').allTextContents();
     expect(chapters).toEqual(['Style Guide', 'Digital Retail Platform', 'Mockups', 'Other Projects']);
     await expect(page.locator('main figure img')).toHaveCount(6);

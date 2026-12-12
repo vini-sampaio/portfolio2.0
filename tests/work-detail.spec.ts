@@ -167,7 +167,7 @@ test.describe('Chevrolet Latin America case study', () => {
 
 // the studies with images only or few chapters: hero, chapters, images, the next three studies
 for (const study of [
-  { slug: 'the-bar', title: 'Diageo The Bar', meta: ['2022', 'UI / UX / Prototype', 'Diageo'], chapters: [], images: 5, others: ['chevy-ev', 'cheftime', 'oliver-press'] },
+  { slug: 'the-bar', title: 'Diageo The Bar', meta: ['2022', 'UI / UX / Prototype', 'Diageo'], chapters: [], images: 3, others: ['chevy-ev', 'cheftime', 'oliver-press'] },
   {
     slug: 'chevy-ev',
     title: 'Chevrolet EV Showroom',

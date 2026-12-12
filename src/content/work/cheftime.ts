@@ -45,34 +45,33 @@ export const cheftime: CaseStudy = {
       ],
     },
     {
-      type: "image",
-      image: img.userFlow,
-      alt: "The user flow, drawn in orange lines on dark red",
-    },
-    {
-      type: "image",
-      image: img.wireframes,
-      alt: "Mobile wireframes: our contents, order right now, real food for your all moments, the signature menu and the gastronomic journey",
-    },
-    {
-      type: "image",
-      image: img.styleGuide,
-      alt: "The style guide: orange, dark red and greyscale palettes, three font families with their weights, and primary and secondary buttons",
-    },
-    {
-      type: "image",
-      image: img.desktopHome,
-      alt: "The end of the desktop home page: articles and recipes, the newsletter sign up and the footer",
-    },
-    {
-      type: "image",
-      image: img.desktopPages,
-      alt: "Desktop pages: the signature menu, the recipe box page with how it works and the plan simulator, and our contents with recipes, articles, videos and Instagram",
-    },
-    {
-      type: "image",
-      image: img.mobile,
-      alt: "The mobile site on phones: the home page from the hero to the footer, how it works, the menu of the week, the plan simulator, the cities we deliver to, the signature menu and our contents",
+      type: "images",
+      images: [
+        {
+          image: img.userFlow,
+          alt: "The user flow, drawn in orange lines on dark red",
+        },
+        {
+          image: img.wireframes,
+          alt: "Mobile wireframes: our contents, order right now, real food for your all moments, the signature menu and the gastronomic journey",
+        },
+        {
+          image: img.styleGuide,
+          alt: "The style guide: orange, dark red and greyscale palettes, three font families with their weights, and primary and secondary buttons",
+        },
+        {
+          image: img.desktopHome,
+          alt: "The end of the desktop home page: articles and recipes, the newsletter sign up and the footer",
+        },
+        {
+          image: img.desktopPages,
+          alt: "Desktop pages: the signature menu, the recipe box page with how it works and the plan simulator, and our contents with recipes, articles, videos and Instagram",
+        },
+        {
+          image: img.mobile,
+          alt: "The mobile site on phones: the home page from the hero to the footer, how it works, the menu of the week, the plan simulator, the cities we deliver to, the signature menu and our contents",
+        },
+      ],
     },
   ],
 };

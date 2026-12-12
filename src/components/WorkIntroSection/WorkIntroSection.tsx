@@ -1,13 +1,9 @@
-import Image, { type StaticImageData } from "next/image";
-import { WorkLink, type WorkLinkData } from "../WorkLink";
-import styles from "./WorkIntroSection.module.css";
+import Image, { type StaticImageData } from 'next/image';
+import { WorkLink, type WorkLinkData } from '../WorkLink';
+import styles from './WorkIntroSection.module.css';
 
 /** body: blank lines (\n\n) split paragraphs. link: optional, under the body (not in Figma). */
-export type WorkIntroBlock = {
-  title: string;
-  body?: string;
-  link?: WorkLinkData;
-};
+export type WorkIntroBlock = { title: string; body?: string; link?: WorkLinkData };
 
 export type WorkIntroSectionProps = {
   /** Figma "Intro": Display S title, optional body. */
@@ -22,19 +18,9 @@ export type WorkIntroSectionProps = {
 };
 
 /** Figma: work-intro-section (126:4129). Opens a chapter of a case study. */
-export function WorkIntroSection({
-  intro,
-  detail,
-  media,
-  newTab = "",
-  className,
-}: WorkIntroSectionProps) {
+export function WorkIntroSection({ intro, detail, media, newTab = '', className }: WorkIntroSectionProps) {
   return (
-    <section
-      className={[styles.section, media && styles.withMedia, className]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <section className={[styles.section, media && styles.withMedia, className].filter(Boolean).join(' ')}>
       <div className={styles.text}>
         <div className={styles.block}>
           <h2 className={styles.introTitle}>{intro.title}</h2>
@@ -61,12 +47,7 @@ export function WorkIntroSection({
         <ul className={styles.media}>
           {media.map(({ image, alt }) => (
             <li key={image.src}>
-              <Image
-                src={image}
-                alt={alt}
-                sizes="140px"
-                className={styles.mediaImage}
-              />
+              <Image src={image} alt={alt} sizes="140px" className={styles.mediaImage} />
             </li>
           ))}
         </ul>

@@ -94,7 +94,6 @@ import workDetailChevyEvWireframes from "./work-detail/chevy-ev/work-detail-chev
 import workDetailChevyEvQuiz from "./work-detail/chevy-ev/work-detail-chevy-ev-quiz.jpg";
 import workDetailChevyEvMockups from "./work-detail/chevy-ev/work-detail-chevy-ev-mockups.jpg";
 import workDetailChevyEvCard from "./work-detail/chevy-ev/work-detail-chevy-ev-card.jpg";
-import workDetailCheftimeCover from "./work-detail/cheftime/work-detail-cheftime-cover.jpg";
 import workDetailCheftimeUserFlow from "./work-detail/cheftime/work-detail-cheftime-user-flow.png";
 import workDetailCheftimeWireframes from "./work-detail/cheftime/work-detail-cheftime-wireframes.jpg";
 import workDetailCheftimeStyleGuide from "./work-detail/cheftime/work-detail-cheftime-style-guide.jpg";
@@ -119,7 +118,7 @@ export const assets = {
       /** Placeholder gallery image from the Figma project page (2752x1536). */
       gallery01: workDetailTemplateGallery01Fpo,
     },
-    /** GM Live Experience case study, from the live portfolio page (vinisampaio.com/gm-live); cover is the still of its Vimeo video. */
+    /** GM Live Experience case study, from the live portfolio page (vinisampaio.com/gm-live); its Vimeo video replaces the cover still. */
     gmLive: {
       cover: workDetailGmLiveCover,
       brands: workDetailGmLiveBrands,
@@ -136,7 +135,7 @@ export const assets = {
       /** Homepage and Other Projects card: a Cadillac live tour on a tablet in hand. */
       card: workDetailGmLiveCard,
     },
-    /** Lix App case study, from the live portfolio page (vinisampaio.com/lix-app-new); cover is the still of its Vimeo video. */
+    /** Lix App case study, from the live portfolio page (vinisampaio.com/lix-app-new); its Vimeo video replaces the cover still. */
     lixApp: {
       cover: workDetailLixAppCover,
       discovery: workDetailLixAppDiscovery,
@@ -204,9 +203,8 @@ export const assets = {
       /** Homepage and Other Projects card: the home charging page on a phone, at an angle. */
       card: workDetailChevyEvCard,
     },
-    /** ChefTime case study, from the live portfolio page (vinisampaio.com/cheftime); cover is the still of its Vimeo video. The live page slices long mockups: style-guide joins slices 03 and 04, desktop-home 07 and 08, desktop-pages 09 and 10, mobile 11 to 14. */
+    /** ChefTime case study, from the live portfolio page (vinisampaio.com/cheftime); its Vimeo video replaces the cover still. The live page slices long mockups: style-guide joins slices 03 and 04, desktop-home 07 and 08, desktop-pages 09 and 10, mobile 11 to 14. */
     cheftime: {
-      cover: workDetailCheftimeCover,
       userFlow: workDetailCheftimeUserFlow,
       wireframes: workDetailCheftimeWireframes,
       styleGuide: workDetailCheftimeStyleGuide,
@@ -216,7 +214,7 @@ export const assets = {
       /** Homepage and Other Projects card: the Real Food hero on dark red, with risotto and mushrooms. */
       card: workDetailCheftimeCard,
     },
-    /** Oliver Press case study, from the live portfolio page (vinisampaio.com/oliver-press); cover is the still of its Vimeo video. The live page slices long mockups: home joins slices 01 to 10, internal 11 to 13. */
+    /** Oliver Press case study, from the live portfolio page (vinisampaio.com/oliver-press); its Vimeo video replaces the cover still. The live page slices long mockups: home joins slices 01 to 10, internal 11 to 13. */
     oliverPress: {
       cover: workDetailOliverPressCover,
       home: workDetailOliverPressHome,

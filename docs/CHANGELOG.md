@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- The Bar's three images below the videos (mobile, desktop, palette) form one group: revealed together, joined with only the outer corners rounded.
 - The Bar plays its two Vimeo videos (685217854 navigation, 685854579 menu) instead of the stills, with XL space between them and below the second. The stills are deleted.
 - Chevrolet's four Mockups images form one group: revealed together, stacked with no gap and rounded only on the outer corners so they read as one image. Inset image groups now join this way.
 - Intro sections take optional `media`: small images beside the text in one row (Figma 588:1615), up to 140 wide (`--work-media-item-width`), stacked under it on mobile. Chevrolet's Digital Retail Platform shows the flags of Brazil, Argentina, Colombia and Chile (Figma 588:1604).

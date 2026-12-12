@@ -36,20 +36,22 @@ export const theBar: CaseStudy = {
       spaceAbove: "xl",
     },
     {
-      type: "image",
-      image: img.mobile,
+      type: "images",
       spaceAbove: "xl",
-      alt: "The mobile flow on six phones: the Blue Friday banner, a whisky product page, drinks by celebration mood, the bartender secrets, a Tom Collins recipe with a barbecue playlist and the Mojito Zacapa",
-    },
-    {
-      type: "image",
-      image: img.desktop,
-      alt: "The full desktop home page: the Blue Friday banner, the original brands carousel, drinks and recipes by celebration mood, campaign stories and videos, and the Diageo footer",
-    },
-    {
-      type: "image",
-      image: img.palette,
-      alt: "The palette: navy #2D3142, lavender grey #ABA9BF, light grey #EEF0F2, mint #D3F3EE, gold #B9975B and pink #DC2865",
+      images: [
+        {
+          image: img.mobile,
+          alt: "The mobile flow on six phones: the Blue Friday banner, a whisky product page, drinks by celebration mood, the bartender secrets, a Tom Collins recipe with a barbecue playlist and the Mojito Zacapa",
+        },
+        {
+          image: img.desktop,
+          alt: "The full desktop home page: the Blue Friday banner, the original brands carousel, drinks and recipes by celebration mood, campaign stories and videos, and the Diageo footer",
+        },
+        {
+          image: img.palette,
+          alt: "The palette: navy #2D3142, lavender grey #ABA9BF, light grey #EEF0F2, mint #D3F3EE, gold #B9975B and pink #DC2865",
+        },
+      ],
     },
   ],
 };

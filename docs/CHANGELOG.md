@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- The home always opens at the top (no scroll restored on reload or Back, unless the URL has a #section), and the skill cards wait for the loading screen to go before they can be thrown, so the throw is seen on every load. Loading sets html[data-loaded] and fires `site:loaded` when it goes.
 - Oliver Press's images below the video form one group with XL space above: revealed together, joined with only the outer corners rounded.
 - Oliver Press plays its prototype Vimeo video (682954283) instead of the cover still, which is deleted.
 - ChefTime: the top of the desktop home page (`work-detail-cheftime-desktop-home-top.jpg`) joins the image group, above the end of the home page.

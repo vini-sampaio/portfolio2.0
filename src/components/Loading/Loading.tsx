@@ -10,6 +10,8 @@ import { playPageTransition } from '../PageTransition';
 import styles from './Loading.module.css';
 
 const key = 'site-loaded';
+/** Fired on window when the loading screen has gone and the site is visible. */
+export const loadedEvent = 'site:loaded';
 
 /**
  * Runs before the first paint (in <head>): when this session has already loaded the site, mark
@@ -77,6 +79,9 @@ export function Loading() {
         try {
           sessionStorage.setItem(key, '1');
         } catch {}
+        // tells the page the site is visible (SkillsCards waits for it before throwing the cards)
+        document.documentElement.dataset.loaded = '';
+        window.dispatchEvent(new Event(loadedEvent));
         setGone(true);
       });
     };

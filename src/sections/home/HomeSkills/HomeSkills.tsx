@@ -1,17 +1,18 @@
 import { Button } from '@/components/Button';
 import { CardHomeSkills } from '@/components/CardHomeSkills';
 import { home } from '@/content/home';
-import { CodeArtwork, ComponentsArtwork, KettleArtwork } from './artwork';
+import { BlocksArtwork, CodeArtwork, ComponentsArtwork, EyeArtwork } from './artwork';
 import styles from './HomeSkills.module.css';
 import { SkillsCards } from './SkillsCards';
 
 const copy = home.skillsSection;
 
-/** The image-slot artwork per card (Figma); cards without one show the default artwork. */
-function Artwork({ art }: { art: 'kettle' | 'components' | 'code' }) {
+/** The image-slot artwork per card (Figma), at its Figma width. */
+function Artwork({ art }: { art: 'eye' | 'blocks' | 'components' | 'code' }) {
+  if (art === 'eye') return <EyeArtwork className={styles.artEye} />;
+  if (art === 'blocks') return <BlocksArtwork className={styles.artBlocks} />;
   if (art === 'components') return <ComponentsArtwork className={styles.artWide} />;
-  if (art === 'code') return <CodeArtwork className={styles.artWide} />;
-  return <KettleArtwork className={styles.art} />;
+  return <CodeArtwork className={styles.artWide} />;
 }
 
 /**
@@ -44,7 +45,7 @@ export function HomeSkills() {
         <SkillsCards label={copy.listLabel}>
           {home.skills.map((skill) => (
             <CardHomeSkills key={skill.label} label={skill.label} suit={skill.suit}>
-              {'art' in skill && skill.art ? <Artwork art={skill.art} /> : undefined}
+              <Artwork art={skill.art} />
             </CardHomeSkills>
           ))}
         </SkillsCards>

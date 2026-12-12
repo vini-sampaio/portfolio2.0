@@ -123,10 +123,19 @@
   z-index: var(--z-index-raised);
 }
 
-.art,
+.artEye,
+.artBlocks,
 .artWide {
-  width: var(--scale-112);
   fill: var(--body-body-inverted);
+}
+
+/* the eye and blocks artwork are 203 and 146 wide in Figma */
+.artEye {
+  width: var(--scale-200);
+}
+
+.artBlocks {
+  width: var(--scale-144);
 }
 
 /* the components and code artwork are 158 and 161 wide in Figma */

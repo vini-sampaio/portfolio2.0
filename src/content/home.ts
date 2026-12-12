@@ -30,11 +30,11 @@ export const home = {
   },
   /** Skill cards (Figma Desktop-home > Hero Image, card-home-skills). Order as in Figma, back to front. art: the image-slot artwork when it isn't the default. */
   skills: [
-    { label: 'Visual Design', suit: 'spades' },
-    { label: 'UX/UI', suit: 'hearts', art: 'kettle' },
+    { label: 'Visual Design', suit: 'spades', art: 'eye' },
+    { label: 'UX/UI', suit: 'hearts', art: 'blocks' },
     { label: 'Design System', suit: 'clubs', art: 'components' },
     { label: 'Design Engineer', suit: 'diamonds', art: 'code' },
-  ] satisfies { label: string; suit: Suit; art?: 'kettle' | 'components' | 'code' }[],
+  ] satisfies { label: string; suit: Suit; art: 'eye' | 'blocks' | 'components' | 'code' }[],
   skillsSection: {
     /** The h2 as read by screen readers. */
     title: 'The cards in my hand',

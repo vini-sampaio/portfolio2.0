@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Home skill cards: Visual Design shows the eye and UX/UI the linked blocks, exported from Figma (126:1867, 126:1872) upright, at their Figma widths. The kettle artwork is removed.
 - The home always opens at the top (no scroll restored on reload or Back, unless the URL has a #section), and the skill cards wait for the loading screen to go before they can be thrown, so the throw is seen on every load. Loading sets html[data-loaded] and fires `site:loaded` when it goes.
 - Oliver Press's images below the video form one group with XL space above: revealed together, joined with only the outer corners rounded.
 - Oliver Press plays its prototype Vimeo video (682954283) instead of the cover still, which is deleted.

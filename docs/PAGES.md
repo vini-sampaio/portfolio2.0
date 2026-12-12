@@ -60,4 +60,5 @@ Later. Route reserved in `src/content/site.ts` (menu link hidden until it exists
 |---|---|
 | `/components` style guide | foundations done (Phase 1), components added in Phase 2 |
 | `/components/preview` | page-width section demos at full width, noindex (Phase 2, batch 4) |
-| 404, sitemap, robots, OG images | Launch phase |
+| 404 (`src/app/not-found.tsx`) | done: blue page, Display XXL 404 with the home hero eye as the 0 (follows the pointer), a short line and a Back to home button. No Figma frame yet. |
+| sitemap, robots, OG images | Launch phase |

@@ -13,6 +13,15 @@ export const site = {
     // Lab is planned. Set enabled to true when the page exists.
     { id: 'lab', label: 'Lab', href: '/lab', enabled: false },
   ],
+  /** 404 page. digit is drawn on each side of the eye (4, eye, 4); heading is what screen readers read instead. */
+  notFound: {
+    digit: '4',
+    metaTitle: 'Page not found',
+    heading: '404, page not found',
+    text: 'This page doesn’t exist, or it moved.',
+    cta: 'Back to home',
+    ctaHref: '/',
+  },
   /** Loading screen (first visit of a session): accessible name of its progress bar. */
   loading: { label: 'Loading the site', percent: '{n}%' },
   contact: {

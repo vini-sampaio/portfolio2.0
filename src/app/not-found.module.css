@@ -1,0 +1,45 @@
+/*
+ * 404: blue page (Background/background-secondary), the content centred in the screen below the
+ * menu. The 0 of 404 is the home hero eye, sized in em of the digits (composition/not-found).
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--background-background-secondary);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-lg);
+  padding: var(--inset-xl) var(--layout-margin-min);
+  text-align: center;
+}
+
+.code {
+  composes: type-display-xxl from global;
+  margin: 0;
+  color: var(--titles-titles-inverted);
+}
+
+.digits {
+  display: flex;
+  align-items: center;
+}
+
+.eye {
+  width: var(--not-found-eye-width);
+  margin-inline: var(--not-found-eye-gap);
+}
+
+.text {
+  composes: type-body-l from global;
+  text-wrap: balance;
+  margin: 0 0 var(--gap-md);
+  color: var(--body-body-inverted);
+}

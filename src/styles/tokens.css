@@ -442,6 +442,8 @@
   --about-refs-float-7-y: 1.062em;
   --about-refs-float-8-x: -7.612em;
   --about-refs-float-8-y: -0.446em;
+  --not-found-eye-width: 1.1em;
+  --not-found-eye-gap: 0.06em;
   --skills-throw-delay: 500ms;
   --skills-table-height: 1059px;
   --skills-statement-width: var(--scale-776);

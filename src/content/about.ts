@@ -87,15 +87,15 @@ export const about = {
   },
   references: {
     intro: fpo('On top of my professional path, I still think'),
-    /** Desktop and mobile word the statement differently in Figma; each is read once by screen readers. */
+    /** Same wording on desktop and mobile (mobile follows desktop); only the line breaks differ. Each is read once by screen readers. */
     desktop: {
       statement: fpo('my references are products of my experiences'),
       /** Figma's spaces are kept (they place the lines); slots hold the inline images. */
       lines: [['   my', { slot: 1 }, 'references'], ['are products', { slot: 2 }], ['of', { slot: 3 }, 'my '], ['experiences']] satisfies RefsLinePart[][],
     },
     mobile: {
-      statement: fpo('I’m product of my experiences, which are my references'),
-      lines: [['I’m', { slot: 1 }, 'product'], ['of my', { slot: 2 }], [{ slot: 3 }, 'experiences,'], ['which are my'], ['references', { slot: 4 }]] satisfies RefsLinePart[][],
+      statement: fpo('my references are products of my experiences'),
+      lines: [['my', { slot: 1 }], ['references', { slot: 2 }], ['are products'], [{ slot: 3 }, 'of my'], ['experiences', { slot: 4 }]] satisfies RefsLinePart[][],
     },
   },
   hero: {

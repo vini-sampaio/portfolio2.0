@@ -14,7 +14,8 @@
   overflow-x: clip;
 }
 
-.desktop {
+.desktop,
+.mobileBlock {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -42,10 +43,13 @@
   color: var(--titles-titles-inverted);
 }
 
+.mobileBlock {
+  display: none;
+}
+
 .mobile {
   composes: type-display-m from global;
-  display: none;
-  color: var(--titles-titles-secondary);
+  color: var(--titles-titles-inverted);
 }
 
 .line {
@@ -157,16 +161,15 @@
 /* ---------- mobile ---------- */
 
 @media (--mobile) {
-  .section {
-    background: var(--background-background-primary);
-  }
-
   .desktop {
     display: none;
   }
 
-  .mobile {
+  .mobileBlock {
     display: flex;
+  }
+
+  .mobile {
     line-height: var(--about-refs-line-height-mobile);
   }
 }

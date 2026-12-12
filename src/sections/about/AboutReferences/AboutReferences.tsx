@@ -107,8 +107,8 @@ function Lines({ lines, images }: { lines: RefsLinePart[][]; images: (slot: numb
 /**
  * Figma: Desktop-about > personal references (152:7571), Mobile-about (165:999).
  * Desktop: an intro line and a Display XL statement on blue, with three images in the gaps between
- * the words and eight more scattered around it. Mobile: a Display M statement in blue on white,
- * worded differently, with four images. Each statement is read once by screen readers; the
+ * the words and eight more scattered around it. Mobile: as desktop (intro, white statement on blue,
+ * same wording), in Display M with its own line breaks and four images. Each statement is read once by screen readers; the
  * images are a mood collage (decorative). Images from Figma 427:6034: the three fixed ones sit in
  * the statement and stay; the eight scattered spots rotate through the eighteen random ones
  * (review: random, at most 8s each) and float. Everything pops in one by one when the statement
@@ -134,10 +134,13 @@ export function AboutReferences() {
           </span>
         </motion.h2>
       </div>
-      <motion.h2 className={styles.mobile} variants={stagger('slow')} initial="hidden" whileInView="visible" viewport={inView}>
-        <span className="visually-hidden">{copy.mobile.statement}</span>
-        <Lines lines={copy.mobile.lines} images={(slot) => mobileImages[slot - 1]} />
-      </motion.h2>
+      <div className={styles.mobileBlock}>
+        <p className={styles.intro}>{copy.intro}</p>
+        <motion.h2 className={styles.mobile} variants={stagger('slow')} initial="hidden" whileInView="visible" viewport={inView}>
+          <span className="visually-hidden">{copy.mobile.statement}</span>
+          <Lines lines={copy.mobile.lines} images={(slot) => mobileImages[slot - 1]} />
+        </motion.h2>
+      </div>
     </section>
   );
 }

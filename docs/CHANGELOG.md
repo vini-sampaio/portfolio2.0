@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile About: the references section follows desktop: the intro line, the same wording ("my references are products of my experiences"), white on blue, in Display M with mobile line breaks and four images.
 - Project cards (home My work and Other Projects on case studies): the button reads "See <project title>" (was the placeholder "More About Me"), and that label is also the card link's accessible name, so what you see is what a screen reader or voice control hears (WCAG 2.5.3).
 - Mobile home: the paragraph above More About Me is removed, as on desktop.
 - Mobile home: the skill card dots are buttons (named by their card, aria-current on the active one, 24px targets, so the dots sit 16 apart) that scroll their card into view. CarouselDots takes optional onSelect, labels and label; without them it stays decorative (My work). The swipe row has more room on top, so the tilted cards are no longer clipped.

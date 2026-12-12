@@ -228,7 +228,7 @@ test.describe('About references', () => {
     await page.goto('/about');
     await page.locator(`${section} h2`).first().scrollIntoViewIfNeeded();
     await expect(page.getByRole('heading', { level: 2, name: 'my references are products of my experiences' })).toBeVisible();
-    await expect(page.locator(`${section} p`)).toHaveText('On top of my professional path, I still think');
+    await expect(page.locator(`${section} p:visible`)).toHaveText('On top of my professional path, I still think');
     const inline = page.locator(`${section} h2:visible [data-slot] img`);
     await expect(inline).toHaveCount(3);
     expect(await inline.evaluateAll((imgs) => imgs.map((i) => /references-fixed-0(\d)/.exec(decodeURIComponent((i as HTMLImageElement).src))?.[1]))).toEqual(['1', '2', '3']);
@@ -278,14 +278,14 @@ test.describe('About references', () => {
     expect(result.repeats).toBe(0);
   });
 
-  test('mobile: blue statement on white with 4 images; the desktop version is hidden', async ({ page }, info) => {
+  test('mobile: as desktop, intro and white statement on blue, with 4 images; one statement read', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile', 'mobile layout');
     await page.goto('/about');
     await page.locator(section).scrollIntoViewIfNeeded();
-    await expect(page.getByRole('heading', { level: 2, name: 'I’m product of my experiences, which are my references' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'my references are products of my experiences' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'my references are products of my experiences' })).toHaveCount(1);
+    await expect(page.locator(`${section} p:visible`)).toHaveText('On top of my professional path, I still think');
     await expect(page.locator(`${section} h2:visible [data-slot] img`)).toHaveCount(4);
-    expect(await page.locator(section).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+    expect(await page.locator(section).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(0, 0, 255)');
   });
 
   test('the held hero never shows behind the references section', async ({ page }) => {

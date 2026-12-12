@@ -143,8 +143,8 @@
   width: var(--scale-160);
 }
 
-/* position dots: mobile only */
-.dots {
+/* position dots: mobile only (scoped to .skills so it wins over CarouselDots' own display) */
+.skills .dots {
   display: none;
 }
 
@@ -239,7 +239,7 @@
     scrollbar-width: none;
   }
 
-  .dots {
+  .skills .dots {
     display: flex;
     justify-content: center;
     margin-top: var(--gap-md);

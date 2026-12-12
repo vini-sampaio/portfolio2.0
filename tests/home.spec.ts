@@ -230,3 +230,9 @@ test('mobile: the skill dots are buttons that bring their card into view', async
   const box = await dots.nth(2).boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(24);
 });
+
+test('desktop: the skill dots are hidden (mobile only)', async ({ page }, info) => {
+  test.skip(isMobile(info.project.name), 'desktop');
+  await page.goto('/');
+  await expect(page.locator('[data-section="skills"] [data-dots]')).toBeHidden();
+});

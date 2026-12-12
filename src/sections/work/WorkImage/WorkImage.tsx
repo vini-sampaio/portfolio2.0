@@ -38,7 +38,7 @@ export function WorkImageGroup({
     <motion.div className={className} variants={reveal} initial="hidden" whileInView="visible" viewport={inView}>
       {images.map(({ image, alt }) => (
         <figure key={image.src} className={styles.groupItem}>
-          <Image src={image} alt={alt} sizes="100vw" placeholder="blur" className={bleed ? styles.imageSquare : styles.image} />
+          <Image src={image} alt={alt} sizes="100vw" placeholder="blur" className={bleed ? styles.imageSquare : `${styles.imageSquare} ${styles.imageJoined}`} />
         </figure>
       ))}
     </motion.div>

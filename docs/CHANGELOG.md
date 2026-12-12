@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Chevrolet's four Mockups images form one group: revealed together, stacked with no gap and rounded only on the outer corners so they read as one image. Inset image groups now join this way.
 - Intro sections take optional `media`: small images beside the text in one row (Figma 588:1615), up to 140 wide (`--work-media-item-width`), stacked under it on mobile. Chevrolet's Digital Retail Platform shows the flags of Brazil, Argentina, Colombia and Chile (Figma 588:1604).
 - Video sections take `spaceAbove` too. XL space under Chevrolet's Style Guide, Digital Retail Platform and Mockups text.
 - Chevrolet's Style Guide chapter plays its Vimeo video (730609408) instead of the still.

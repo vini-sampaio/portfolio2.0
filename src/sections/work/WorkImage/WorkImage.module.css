@@ -17,7 +17,7 @@
   border-radius: var(--radius-xl);
 }
 
-/* WorkImageGroup: images stacked with no gap, revealed together. */
+/* WorkImageGroup: images stacked with no gap, revealed together (used by GM Live and Chevrolet Mockups). */
 .groupItem {
   margin: 0;
 }
@@ -31,4 +31,15 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Inset group: the images read as one, rounded only on the outer corners. */
+.groupItem:first-child .imageJoined {
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+}
+
+.groupItem:last-child .imageJoined {
+  border-end-start-radius: var(--radius-xl);
+  border-end-end-radius: var(--radius-xl);
 }

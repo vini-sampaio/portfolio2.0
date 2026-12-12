@@ -5,6 +5,7 @@ import '@/styles/typography.css';
 import '@/styles/globals.css';
 import { Footer } from '@/components/Footer';
 import { Loading, loadingScript } from '@/components/Loading';
+import { homeScrollScript } from '@/sections/home/HomeSkills/homeScroll';
 import { Menu } from '@/components/Menu';
 import { PageTransition } from '@/components/PageTransition';
 import { site } from '@/content/site';
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <head>
         {/* hides the loading screen before the first paint when this session already loaded the site */}
         <script dangerouslySetInnerHTML={{ __html: loadingScript }} />
+        <script dangerouslySetInnerHTML={{ __html: homeScrollScript }} />
         <noscript>
           <style>{noScriptStyle}</style>
         </noscript>

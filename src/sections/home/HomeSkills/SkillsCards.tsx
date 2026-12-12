@@ -1,7 +1,7 @@
 'use client';
 
-import { useLenis } from 'lenis/react';
 import { Children, type ReactNode, useEffect, useRef, useState } from 'react';
+import { CarouselDots, useActiveSlide } from '@/components/CarouselDots';
 import { loadedEvent } from '@/components/Loading/Loading';
 import { motion } from '@/tokens/tokens';
 import styles from './HomeSkills.module.css';
@@ -12,26 +12,26 @@ import { TiltCard } from './TiltCard';
  * Desktop (Figma annotation on the cards): they start stacked at the centre and are thrown out to
  * their places once the table scrolls into view (data-thrown; the movement is CSS, see the module).
  * So the throw plays on every load, the home always opens at the top (no scroll restored on reload
- * or Back, unless the URL has a #section), and the cards wait for the loading screen to go.
- * Mobile: a swipe row.
+ * or Back, unless the URL has a #section; see homeScroll.ts), and the cards wait for the loading screen.
+ * Mobile: a swipe row with position dots under it (decorative, as in My work).
  */
 export function SkillsCards({ label, children }: { label: string; children: ReactNode }) {
   const track = useRef<HTMLUListElement>(null);
   const items = Children.toArray(children);
   const [thrown, setThrown] = useState(false);
-  const lenis = useLenis();
+  const active = useActiveSlide(track, items.length);
 
-  // start every home load from the top, so the cards are stacked and the throw is seen
+  // in-app visits (Back from a case study, the menu) also open at the top; a reload already does
+  // (homeScrollScript). Skipped while the loading screen is up: the page is at the top anyway.
   useEffect(() => {
     if (window.location.hash) return;
     const previous = history.scrollRestoration;
     history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true, force: true });
+    if (window.scrollY > 0 && document.documentElement.hasAttribute('data-loaded')) window.scrollTo(0, 0);
     return () => {
       history.scrollRestoration = previous;
     };
-  }, [lenis]);
+  }, []);
 
   useEffect(() => {
     const list = track.current;
@@ -45,13 +45,22 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
       },
       { threshold: motion.reveal.amount },
     );
-    const watch = () => observer.observe(list);
+    // two frames later, once the page has settled at the top (Back can land scrolled for a moment)
+    let frame = 0;
+    const watch = () => {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => observer.observe(list));
+      });
+    };
     // behind the loading screen the throw would play unseen: wait for it to go
     if (html.hasAttribute('data-loaded')) watch();
     else window.addEventListener(loadedEvent, watch, { once: true });
     return () => {
       window.removeEventListener(loadedEvent, watch);
+      cancelAnimationFrame(frame);
       observer.disconnect();
+      // Next keeps the page alive when you leave (cacheComponents) and re-runs this on Back: restack
+      setThrown(false);
     };
   }, []);
 
@@ -67,6 +76,7 @@ export function SkillsCards({ label, children }: { label: string; children: Reac
           </li>
         ))}
       </ul>
+      <CarouselDots className={styles.dots} count={items.length} active={active} tone="white" />
     </>
   );
 }

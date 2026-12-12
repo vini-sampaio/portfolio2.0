@@ -143,6 +143,11 @@
   width: var(--scale-160);
 }
 
+/* position dots: mobile only */
+.dots {
+  display: none;
+}
+
 /* ---------- statement and About button ---------- */
 
 .about {
@@ -183,7 +188,6 @@
     --_bleed: calc(var(--inset-md) * -1);
     --_track-inset: calc(var(--inset-md) + var(--skills-mobile-inset));
     --_overflow: var(--scale-24);
-    --_overflow-back: calc(var(--scale-24) * -1);
 
     padding-inline: var(--inset-md);
   }
@@ -228,12 +232,17 @@
     padding-bottom: var(--_overflow);
     padding-inline: var(--_track-inset);
     margin-inline: var(--_bleed);
-    margin-bottom: var(--_overflow-back);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-inline: var(--_track-inset);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--gap-xl);
   }
 
   .cards::-webkit-scrollbar {

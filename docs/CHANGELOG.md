@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Fix: the home skill cards restack when you come Back from a case study (Next keeps the page alive with cacheComponents, so the thrown state used to stay). A reload opens at the top through `homeScrollScript` in <head> (scroll restoration off on the home page), not by scrolling up after load. The loading screen now blocks wheel and touch scrolling while it shows.
+- Mobile home: the skill cards swipe row has position dots under it (CarouselDots, white, as in My work on About), following the card in view. The row no longer pulls the next content up, so the dots clear the lowest card.
 - Mobile home: the right curve moves down (top 314.9 to 620 frame px) so it no longer overlaps the hero headline.
 - Meta: GM Live is UI/UX / Design System / Prototype, Lix UI/UX / Design Engineer, Chevrolet EV Showroom UI/UX / Prototype.
 - Home skill cards: Visual Design shows the eye and UX/UI the linked blocks, exported from Figma (126:1867, 126:1872) upright, at their Figma widths. The kettle artwork is removed.

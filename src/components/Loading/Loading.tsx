@@ -47,6 +47,23 @@ export function Loading() {
     else lenis.stop();
   }, [lenis, gone]);
 
+  // and the page stays at the top: wheel and touch scrolling are blocked before anything else sees
+  // them (window capture runs first, so smooth scroll never gets them either)
+  useEffect(() => {
+    if (gone || document.documentElement.hasAttribute('data-loaded')) return;
+    const block = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const options = { capture: true, passive: false };
+    window.addEventListener('wheel', block, options);
+    window.addEventListener('touchmove', block, options);
+    return () => {
+      window.removeEventListener('wheel', block, options);
+      window.removeEventListener('touchmove', block, options);
+    };
+  }, [gone]);
+
   useEffect(() => {
     if (document.documentElement.hasAttribute('data-loaded')) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Button } from '@/components/Button';
 import { HomeEye } from '@/components/HomeEye';
-import { MenuSpacer } from '@/components/Menu';
 import { site } from '@/content/site';
 import styles from './not-found.module.css';
 
@@ -12,12 +11,11 @@ export const metadata: Metadata = { title: copy.metaTitle };
 /**
  * 404 (no Figma frame yet; built from the site's parts): on blue, a Display XXL "404" whose 0 is
  * the home hero eye (it follows the pointer, like on the home page), a short line and a button
- * home. The heading reads "404, page not found"; the drawn digits are decorative.
+ * home, and no menu (the button is the way out). The heading reads "404, page not found"; the drawn digits are decorative.
  */
 export default function NotFound() {
   return (
-    <main id="main" className={styles.page}>
-      <MenuSpacer />
+    <main id="main" className={styles.page} data-no-menu>
       <div className={styles.content}>
         <h1 className={styles.code}>
           <span className="visually-hidden">{copy.heading}</span>

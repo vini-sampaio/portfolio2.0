@@ -3,6 +3,11 @@
  * menu. The 0 of 404 is the home hero eye, sized in em of the digits (composition/not-found).
  */
 
+/* no menu on this page: the site header hides while this page is shown */
+:global(body:has(main[data-no-menu]) > header) {
+  display: none;
+}
+
 .page {
   display: flex;
   flex-direction: column;

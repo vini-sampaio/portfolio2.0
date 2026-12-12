@@ -43,3 +43,15 @@
   border-end-start-radius: var(--radius-xl);
   border-end-end-radius: var(--radius-xl);
 }
+
+/* mobileBleed (CaseStudy): on mobile, every image spans the page with square corners. */
+@media (--mobile) {
+  :global([data-mobile-bleed]) .frame {
+    padding-inline: 0;
+  }
+
+  :global([data-mobile-bleed]) .image,
+  :global([data-mobile-bleed]) .imageJoined {
+    border-radius: 0;
+  }
+}

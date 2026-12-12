@@ -19,6 +19,7 @@ export const gmLive: CaseStudy = {
     description: "General Motors' virtual showroom: brand specialists guide customers through every model over live video and chat.",
     image: img.card,
   },
+  mobileBleed: true,
   sections: [
     { type: 'video', vimeoId: '1174934539', title: 'GM Live Experience: a live tour on desktop', ratio: '16 / 9' },
     {

@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Mobile GM Live: every image spans the page with square corners. Case studies take `mobileBleed` (sets data-mobile-bleed on <main>; WorkImage drops the gutter and radius on mobile).
 - Mobile About: the references section follows desktop: the intro line, the same wording ("my references are products of my experiences"), white on blue, in Display M with mobile line breaks and four images.
 - Project cards (home My work and Other Projects on case studies): the button reads "See <project title>" (was the placeholder "More About Me"), and that label is also the card link's accessible name, so what you see is what a screen reader or voice control hears (WCAG 2.5.3).
 - Mobile home: the paragraph above More About Me is removed, as on desktop.

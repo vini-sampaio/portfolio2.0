@@ -63,7 +63,7 @@ export default async function WorkPage({ params }: Props) {
   const cards = otherProjects(study);
 
   return (
-    <main id="main">
+    <main id="main" data-mobile-bleed={study.mobileBleed || undefined}>
       <MenuSpacer />
       <WorkHero title={study.title} description={study.summary} meta={study.meta} metaLabel={workDetail.metaLabel} link={study.link} newTab={workDetail.newTab} />
       {study.sections.map((section, i) => (

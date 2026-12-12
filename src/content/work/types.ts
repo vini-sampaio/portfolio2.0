@@ -34,4 +34,6 @@ export type CaseStudy = {
   sections: CaseStudySection[];
   /** Keep out of search engines (the template). */
   noindex?: boolean;
+  /** Mobile: every image spans the full page width with square corners. */
+  mobileBleed?: boolean;
 };

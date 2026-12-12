@@ -88,7 +88,6 @@ import workDetailTheBarMobile from "./work-detail/the-bar/work-detail-the-bar-mo
 import workDetailTheBarDesktop from "./work-detail/the-bar/work-detail-the-bar-desktop.jpg";
 import workDetailTheBarPalette from "./work-detail/the-bar/work-detail-the-bar-palette.jpg";
 import workDetailTheBarCard from "./work-detail/the-bar/work-detail-the-bar-card.jpg";
-import workDetailChevyEvCover from "./work-detail/chevy-ev/work-detail-chevy-ev-cover.jpg";
 import workDetailChevyEvSitemap from "./work-detail/chevy-ev/work-detail-chevy-ev-sitemap.jpg";
 import workDetailChevyEvContentStacks from "./work-detail/chevy-ev/work-detail-chevy-ev-content-stacks.jpg";
 import workDetailChevyEvWireframes from "./work-detail/chevy-ev/work-detail-chevy-ev-wireframes.jpg";
@@ -196,9 +195,8 @@ export const assets = {
       /** Homepage and Other Projects card: the Blue Friday banner with a Blue Label bottle breaking out of the page. */
       card: workDetailTheBarCard,
     },
-    /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); cover, quiz and charging are the stills of its Vimeo videos. */
+    /** Chevrolet EV Showroom case study, from the live portfolio page (vinisampaio.com/chevy-ev); quiz and charging are the stills of its Vimeo videos (the intro video replaces the cover). */
     chevyEv: {
-      cover: workDetailChevyEvCover,
       sitemap: workDetailChevyEvSitemap,
       contentStacks: workDetailChevyEvContentStacks,
       wireframes: workDetailChevyEvWireframes,

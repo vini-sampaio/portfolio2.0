@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Chevrolet EV Showroom plays its intro Vimeo video (912329837) instead of the cover still, which is deleted.
 - The Bar's three images below the videos (mobile, desktop, palette) form one group: revealed together, joined with only the outer corners rounded.
 - The Bar plays its two Vimeo videos (685217854 navigation, 685854579 menu) instead of the stills, with XL space between them and below the second. The stills are deleted.
 - Chevrolet's four Mockups images form one group: revealed together, stacked with no gap and rounded only on the outer corners so they read as one image. Inset image groups now join this way.

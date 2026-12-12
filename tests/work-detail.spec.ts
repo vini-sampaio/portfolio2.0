@@ -177,7 +177,7 @@ for (const study of [
     others: ['cheftime', 'oliver-press', 'gm-live'],
   },
   { slug: 'cheftime', title: 'ChefTime', meta: ['2020', 'UI / UX / Prototype', 'Pão de Açúcar'], chapters: [], images: 7, others: ['oliver-press', 'gm-live', 'lix-app'] },
-  { slug: 'oliver-press', title: 'Oliver Press', meta: ['2020', 'UI / UX / Prototype', 'Personal Project'], chapters: [], images: 3, others: ['gm-live', 'lix-app', 'audi'] },
+  { slug: 'oliver-press', title: 'Oliver Press', meta: ['2020', 'UI / UX / Prototype', 'Personal Project'], chapters: [], images: 2, others: ['gm-live', 'lix-app', 'audi'] },
 ]) {
   test(`${study.title} case study: hero, chapters, images, the next three studies`, async ({ page }) => {
     await page.goto(`/work/${study.slug}`);

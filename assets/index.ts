@@ -102,7 +102,6 @@ import workDetailCheftimeDesktopHome from "./work-detail/cheftime/work-detail-ch
 import workDetailCheftimeDesktopPages from "./work-detail/cheftime/work-detail-cheftime-desktop-pages.jpg";
 import workDetailCheftimeMobile from "./work-detail/cheftime/work-detail-cheftime-mobile.jpg";
 import workDetailCheftimeCard from "./work-detail/cheftime/work-detail-cheftime-card.jpg";
-import workDetailOliverPressCover from "./work-detail/oliver-press/work-detail-oliver-press-cover.jpg";
 import workDetailOliverPressHome from "./work-detail/oliver-press/work-detail-oliver-press-home.jpg";
 import workDetailOliverPressInternal from "./work-detail/oliver-press/work-detail-oliver-press-internal.jpg";
 import workDetailOliverPressCard from "./work-detail/oliver-press/work-detail-oliver-press-card.jpg";
@@ -219,7 +218,6 @@ export const assets = {
     },
     /** Oliver Press case study, from the live portfolio page (vinisampaio.com/oliver-press); its Vimeo video replaces the cover still. The live page slices long mockups: home joins slices 01 to 10, internal 11 to 13. */
     oliverPress: {
-      cover: workDetailOliverPressCover,
       home: workDetailOliverPressHome,
       internal: workDetailOliverPressInternal,
       /** Homepage and Other Projects card: the home page framed by colorful brand shapes. */

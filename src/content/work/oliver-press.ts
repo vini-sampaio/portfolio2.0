@@ -29,14 +29,18 @@ export const oliverPress: CaseStudy = {
         "The Oliver Press home page on desktop: a group of smiling women under the headline about diverse perspectives in communication",
     },
     {
-      type: "image",
-      image: img.home,
-      alt: "The full home page on desktop and mobile: the hero, who we are, services, leadership, clients, cases, blog, the contact form and the footer",
-    },
-    {
-      type: "image",
-      image: img.internal,
-      alt: "Internal pages on desktop and mobile, at an angle: the blog list and an article",
+      type: "images",
+      spaceAbove: "xl",
+      images: [
+        {
+          image: img.home,
+          alt: "The full home page on desktop and mobile: the hero, who we are, services, leadership, clients, cases, blog, the contact form and the footer",
+        },
+        {
+          image: img.internal,
+          alt: "Internal pages on desktop and mobile, at an angle: the blog list and an article",
+        },
+      ],
     },
   ],
 };

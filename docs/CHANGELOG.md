@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Oliver Press's images below the video form one group with XL space above: revealed together, joined with only the outer corners rounded.
 - Oliver Press plays its prototype Vimeo video (682954283) instead of the cover still, which is deleted.
 - ChefTime: the top of the desktop home page (`work-detail-cheftime-desktop-home-top.jpg`) joins the image group, above the end of the home page.
 - ChefTime's six images below The Problem and The Solution form one group: revealed together, joined with only the outer corners rounded.

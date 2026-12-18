@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- About references (desktop): the first line follows Figma 152:7572: no leading spaces before "my", two trailing spaces after "references", so it starts at the left edge instead of sitting off to the right.
 - About references section: rounded top corners (radius/xl), rising radius/xl over the skills section; the skills section gets radius/xl of room at the bottom (white on mobile) and its graph stops above the curve, so no node is covered.
 - About skills section (the graph): rounded top corners (radius/xl) over the hero, like Home My work and the footer. On mobile the section clips the pinned card, so the corners scroll away instead of staying at the top of the screen.
 - Footer: rounded top corners (radius/xl) on every page, like Home My work; it rises radius/xl over the section above, so the corners show that section's color.

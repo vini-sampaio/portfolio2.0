@@ -91,7 +91,7 @@ export const about = {
     desktop: {
       statement: fpo('my references are products of my experiences'),
       /** Figma's spaces are kept (they place the lines); slots hold the inline images. */
-      lines: [['   my', { slot: 1 }, 'references'], ['are products', { slot: 2 }], ['of', { slot: 3 }, 'my '], ['experiences']] satisfies RefsLinePart[][],
+      lines: [['my', { slot: 1 }, 'references  '], ['are products', { slot: 2 }], ['of', { slot: 3 }, 'my '], ['experiences']] satisfies RefsLinePart[][],
     },
     mobile: {
       statement: fpo('my references are products of my experiences'),

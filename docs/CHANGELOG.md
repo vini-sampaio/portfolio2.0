@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Home My work: the top corners are rounded (radius/xl, Figma 74:1248 and 133:267), so the section curves over the blue stage as it slides up.
 - Home skills statement: real copy replaces the placeholder: "Over a decade crafting digital products for global brands, with an eye for visual detail and the skills to ship in code."
 - 404: no menu, on desktop and mobile (the site header hides while the page shows; Back to home is the way out).
 - Mobile 404: the 404 is larger (scale/120, about 290 wide).

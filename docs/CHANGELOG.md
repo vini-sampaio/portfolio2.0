@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Menu links (Work, About): the label is optically centred in its pill: 1px less padding above, 1px more below (the pill stays 40 tall). The ink was centred, but the lowercase mass sat low, so the top looked roomier.
 - Mobile About references: more space under "experiences" (bottom padding scale/64 to scale/128, about 96 clear once the footer rises over it).
 - About references (desktop): the first line follows Figma 152:7572: no leading spaces before "my", two trailing spaces after "references", so it starts at the left edge instead of sitting off to the right.
 - About references section: rounded top corners (radius/xl), rising radius/xl over the skills section; the skills section gets radius/xl of room at the bottom (white on mobile) and its graph stops above the curve, so no node is covered.

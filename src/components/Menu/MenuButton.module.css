@@ -1,12 +1,19 @@
 /* _button-menu (190:7865): white label on the blue menu; hover fills black, focus shows a white ring 1px outside. */
 
 .button {
+  --_pad-block: var(--inset-xs);
+
+  /* optical centring (review): the label's ink is centred, but its lowercase mass sits low, so the
+     top looked roomier; 1px less padding above and 1px more below, same 40px pill */
+  --_pad-top: calc(var(--_pad-block) - var(--scale-1));
+  --_pad-bottom: calc(var(--_pad-block) + var(--scale-1));
+
   composes: type-label from global;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--inset-xs) var(--scale-12);
+  padding: var(--_pad-top) var(--scale-12) var(--_pad-bottom);
   border-radius: var(--radius-xl);
   isolation: isolate;
   color: var(--button-primary-label-default);
@@ -62,7 +69,8 @@
    keeps the pill 40 tall, 4px from the bar edges as on desktop (review: Figma had 8, a 32px pill). */
 @media (--mobile) {
   .button {
-    padding-block: var(--scale-12);
+    --_pad-block: var(--scale-12);
+
     font-size: var(--label-s-font-size);
     font-weight: var(--label-s-font-weight);
     letter-spacing: var(--label-s-letter-spacing);

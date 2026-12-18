@@ -13,6 +13,9 @@
 
   position: relative;
   height: var(--_height);
+
+  /* room under the graph for the references section, which rises radius/xl over this one */
+  padding-bottom: var(--radius-xl);
 }
 
 .pin {
@@ -247,6 +250,9 @@
   .topics {
     overflow: clip;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+
+    /* white under the pinned card's last stop, where the references section's corners sit */
+    background: var(--surface-surface-primary);
   }
 
   .pin {
@@ -354,9 +360,10 @@
     pointer-events: auto;
   }
 
-  /* the graph runs the full height of the section and sticks while the blocks scroll */
+  /* the graph runs the full height of the section and sticks while the blocks scroll; it stops
+     radius/xl short of the bottom, above the references section's rounded top */
   .graph {
-    inset: calc(var(--about-topics-graph-offset) * -1) auto 0 var(--about-topics-graph-x);
+    inset: calc(var(--about-topics-graph-offset) * -1) auto var(--radius-xl) var(--about-topics-graph-x);
     width: var(--about-topics-graph-width);
     pointer-events: none;
   }

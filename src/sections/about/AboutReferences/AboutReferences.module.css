@@ -7,11 +7,18 @@
 
 /* its own background above the held hero (StickyStage), so the hero never shows through */
 .section {
+  --_overlap: calc(var(--radius-xl) * -1);
+
   position: relative;
   z-index: var(--z-index-raised);
   background: var(--background-background-secondary);
   padding: var(--about-refs-top) var(--layout-margin-min) var(--about-refs-bottom);
+
+  /* rounded top corners (radius/xl, like the skills section and the footer): the section rises
+     radius/xl over the skills section, so the corners show its white */
+  margin-top: var(--_overlap);
   overflow-x: clip;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 
 .desktop,

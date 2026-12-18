@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- About references section: rounded top corners (radius/xl), rising radius/xl over the skills section; the skills section gets radius/xl of room at the bottom (white on mobile) and its graph stops above the curve, so no node is covered.
 - About skills section (the graph): rounded top corners (radius/xl) over the hero, like Home My work and the footer. On mobile the section clips the pinned card, so the corners scroll away instead of staying at the top of the screen.
 - Footer: rounded top corners (radius/xl) on every page, like Home My work; it rises radius/xl over the section above, so the corners show that section's color.
 - Home My work: the top corners are rounded (radius/xl, Figma 74:1248 and 133:267), so the section curves over the blue stage as it slides up.

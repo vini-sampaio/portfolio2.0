@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- About skills section (the graph): rounded top corners (radius/xl) over the hero, like Home My work and the footer. On mobile the section clips the pinned card, so the corners scroll away instead of staying at the top of the screen.
 - Footer: rounded top corners (radius/xl) on every page, like Home My work; it rises radius/xl over the section above, so the corners show that section's color.
 - Home My work: the top corners are rounded (radius/xl, Figma 74:1248 and 133:267), so the section curves over the blue stage as it slides up.
 - Home skills statement: real copy replaces the placeholder: "Over a decade crafting digital products for global brands, with an eye for visual detail and the skills to ship in code."

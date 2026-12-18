@@ -241,6 +241,14 @@
 /* ---------- mobile: full width, text on top, graph below ---------- */
 
 @media (--mobile) {
+  /* rounded top corners over the hero (radius/xl, like Home My work and the footer). The section
+     clips the pinned card to them, so the corners scroll away with the section's top instead of
+     staying at the top of the screen while the card is pinned (overflow clip keeps sticky working) */
+  .topics {
+    overflow: clip;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
   .pin {
     place-items: start stretch;
     padding-inline: 0;
@@ -301,6 +309,9 @@
     z-index: var(--z-index-raised);
     height: auto;
     overflow-x: clip;
+
+    /* rounded top corners over the hero (radius/xl, like Home My work and the footer) */
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     background: var(--surface-surface-primary);
   }
 

@@ -1,10 +1,18 @@
 /* Footer (202:9685) */
 
 .footer {
+  --_overlap: calc(var(--radius-xl) * -1);
+
+  /* rounded top corners (radius/xl, like Home My work): the footer rises radius/xl over the page
+     above it, so the corners show that page's color on every page */
+  position: relative;
+  z-index: var(--z-index-raised);
   display: grid;
   gap: var(--gap-xl);
   padding: var(--gap-xxl) var(--layout-grid-margin) var(--scale-200);
+  margin-top: var(--_overlap);
   overflow: clip;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background: var(--background-background-tertiary);
 }
 

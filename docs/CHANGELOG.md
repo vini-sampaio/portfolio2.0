@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- Favicon: the hero eye on the blue (Figma Favicon page, component 624:1242, an instance of _home_eye on Background/background-secondary). src/app/icon.svg (modern browsers), favicon.ico (32px, legacy) and apple-icon.png (180px, iOS home screen); Next adds the tags.
 - Footer: LinkedIn links to https://www.linkedin.com/in/vinicius-sampaio (no trailing slash).
 - About skills section: every block shows its number (01/04 to 04/04) above the title, as in Figma 415:5869: H5 in titles-primary, gap/xs to the title, on desktop and mobile.
 - Menu links (Work, About): the label is optically centred in its pill: 1px less padding above, 1px more below (the pill stays 40 tall). The ink was centred, but the lowercase mass sat low, so the top looked roomier.

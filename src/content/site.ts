@@ -35,7 +35,7 @@ export const site = {
     newTab: 'opens in a new tab',
     /** enabled: false hides a link (Resume, until the file is ready). */
     links: [
-      { id: 'linkedin', label: 'Linkedin', href: 'https://www.linkedin.com/in/vinicius-sampaio/', newTab: true, enabled: true },
+      { id: 'linkedin', label: 'Linkedin', href: 'https://www.linkedin.com/in/vinicius-sampaio', newTab: true, enabled: true },
       { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/viniplayground', newTab: true, enabled: true },
       { id: 'resume', label: 'Resume', href: fpo('/media/shared/shared-resume-fpo.pdf'), newTab: false, enabled: false },
     ],

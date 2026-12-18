@@ -11,7 +11,7 @@ test.describe('Footer', () => {
     // Resume is hidden for now
     await expect(footer.getByRole('link', { name: /Resume/ })).toHaveCount(0);
     for (const [name, href] of [
-      ['Linkedin, opens in a new tab', 'https://www.linkedin.com/in/vinicius-sampaio/'],
+      ['Linkedin, opens in a new tab', 'https://www.linkedin.com/in/vinicius-sampaio'],
       ['Instagram, opens in a new tab', 'https://www.instagram.com/viniplayground'],
     ]) {
       const link = footer.getByRole('link', { name });

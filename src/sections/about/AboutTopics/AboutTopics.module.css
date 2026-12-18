@@ -93,10 +93,12 @@
 }
 
 .topic {
+  --_gap: var(--gap-lg);
+
   display: flex;
   flex-direction: column;
   grid-area: 1 / 1;
-  gap: var(--gap-lg);
+  gap: var(--_gap);
   visibility: hidden;
   transform: translateY(100cqh);
   pointer-events: none;
@@ -119,8 +121,15 @@
   pointer-events: auto;
 }
 
+/* the block's number (Figma 415:5869): H5 in titles-primary, gap/xs above the title */
 .counter {
-  display: none;
+  --_to-title: calc(var(--gap-xs) - var(--_gap));
+
+  composes: type-h5 from global;
+
+  /* gap/xs to the title: the block's gap, pulled back to gap/xs */
+  margin: 0 0 var(--_to-title);
+  color: var(--titles-titles-primary);
 }
 
 .title {
@@ -279,16 +288,7 @@
   }
 
   .topic {
-    gap: var(--gap-md);
-  }
-
-  .counter {
-    display: block;
-    color: var(--body-body-secondary);
-    font-size: var(--body-s-font-size);
-    font-weight: var(--body-s-font-weight);
-    line-height: var(--body-s-line-height);
-    letter-spacing: var(--body-s-letter-spacing);
+    --_gap: var(--gap-md);
   }
 
   .title {

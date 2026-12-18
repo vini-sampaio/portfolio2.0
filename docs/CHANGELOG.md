@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- About skills section: every block shows its number (01/04 to 04/04) above the title, as in Figma 415:5869: H5 in titles-primary, gap/xs to the title, on desktop and mobile.
 - Menu links (Work, About): the label is optically centred in its pill: 1px less padding above, 1px more below (the pill stays 40 tall). The ink was centred, but the lowercase mass sat low, so the top looked roomier.
 - Mobile About references: more space under "experiences" (bottom padding scale/64 to scale/128, about 96 clear once the footer rises over it).
 - About references (desktop): the first line follows Figma 152:7572: no leading spaces before "my", two trailing spaces after "references", so it starts at the left edge instead of sitting off to the right.

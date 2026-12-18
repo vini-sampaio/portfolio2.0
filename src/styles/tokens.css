@@ -545,7 +545,7 @@
     --loading-eye-width: var(--scale-120);
     --loading-gap: var(--scale-24);
     --about-refs-top: var(--scale-64);
-    --about-refs-bottom: var(--scale-64);
+    --about-refs-bottom: var(--scale-128);
     --about-refs-image-size: 1.167em;
     --about-refs-slot-1-width: 1.538em;
     --about-refs-slot-1-inset: 0.225em;

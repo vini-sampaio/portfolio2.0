@@ -135,10 +135,10 @@
       "gap": { "desktop": "{scale/40}", "mobile": "{scale/24}" }
     },
     "about-refs": {
-      "$comment": "About personal references (Figma Desktop-about 152:7571, Mobile-about 165:999). Images sit in slots in the statement lines (em of the statement, measured in Figma): slot-N width, inset from the slot start, top from the line top; mobile slots 2 and 4 hang outside the text (width 0). Floating images (desktop only): float-N-x/y is the centre of each image in em of the statement, from the statement's top centre, so they scale with the fluid type. line-height-mobile: Figma overrides Display M to 1.2 (57.6px) on mobile; nearest scale variable.",
+      "$comment": "About personal references (Figma Desktop-about 152:7571, Mobile-about 165:999). Images sit in slots in the statement lines (em of the statement, measured in Figma): slot-N width, inset from the slot start, top from the line top; mobile slots 2 and 4 hang outside the text (width 0). Floating images (desktop only): float-N-x/y is the centre of each image in em of the statement, from the statement's top centre, so they scale with the fluid type. line-height-mobile: Figma overrides Display M to 1.2 (57.6px) on mobile; nearest scale variable. bottom mobile: scale/128 (review), so about 96 stays clear under the last line once the footer rises radius/xl over it.",
       "top": { "desktop": "{scale/360}", "mobile": "{scale/64}" },
       "intro-gap": "{scale/12}",
-      "bottom": { "desktop": "{scale/368}", "mobile": "{scale/64}" },
+      "bottom": { "desktop": "{scale/368}", "mobile": "{scale/128}" },
       "image-size": { "desktop": "0.992em", "mobile": "1.167em" },
       "slot-1-width": { "desktop": "1.403em", "mobile": "1.538em" },
       "slot-1-inset": { "desktop": "0.198em", "mobile": "0.225em" },
